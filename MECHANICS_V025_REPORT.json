@@ -1,0 +1,32 @@
+{
+  "rotatableLevelIds": [
+    981,
+    985,
+    989,
+    993,
+    997
+  ],
+  "difficultyAdjustedLevelIds": [
+    951,
+    953,
+    955,
+    957,
+    959,
+    961,
+    963,
+    965,
+    967,
+    969,
+    981,
+    985,
+    989,
+    993,
+    997
+  ],
+  "locales": 30,
+  "newKeys": [
+    "breakableTutorial",
+    "rotatingTutorial"
+  ],
+  "validation": "Static JSON, placeholder and asset integrity; Dart/Flutter solver and device tests not executed"
+}

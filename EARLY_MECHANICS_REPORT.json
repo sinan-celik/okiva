@@ -1,0 +1,126 @@
+{
+  "forcedCombinations": [
+    {
+      "level": 48,
+      "rotatingArrow": 3,
+      "permanentStone": [
+        5,
+        1
+      ],
+      "breakableStone": [
+        5,
+        5
+      ]
+    },
+    {
+      "level": 55,
+      "rotatingArrow": 6,
+      "permanentStone": [
+        0,
+        5
+      ],
+      "breakableStone": [
+        4,
+        5
+      ]
+    },
+    {
+      "level": 110,
+      "rotatingArrow": 8,
+      "permanentStone": [
+        0,
+        6
+      ],
+      "breakableStone": [
+        3,
+        6
+      ]
+    },
+    {
+      "level": 125,
+      "rotatingArrow": 6,
+      "permanentStone": [
+        2,
+        0
+      ],
+      "breakableStone": [
+        6,
+        4
+      ]
+    },
+    {
+      "level": 205,
+      "rotatingArrow": 1,
+      "permanentStone": [
+        3,
+        1
+      ],
+      "breakableStone": [
+        0,
+        4
+      ]
+    },
+    {
+      "level": 270,
+      "rotatingArrow": 4,
+      "permanentStone": [
+        3,
+        6
+      ],
+      "breakableStone": [
+        0,
+        3
+      ]
+    },
+    {
+      "level": 470,
+      "rotatingArrow": 8,
+      "permanentStone": [
+        1,
+        0
+      ],
+      "breakableStone": [
+        6,
+        0
+      ]
+    },
+    {
+      "level": 520,
+      "rotatingArrow": 9,
+      "permanentStone": [
+        1,
+        5
+      ],
+      "breakableStone": [
+        6,
+        0
+      ]
+    }
+  ],
+  "breakOnly": [
+    20,
+    26,
+    38,
+    72,
+    95,
+    165,
+    235,
+    310,
+    360,
+    410,
+    600,
+    760
+  ],
+  "rotateOnly": [
+    32,
+    44,
+    85,
+    140,
+    190,
+    330,
+    450,
+    650,
+    820
+  ],
+  "notes": "Geometry unchanged. Forced combo requires rotating target because permanent stone blocks its original exit; reverse exit contains a breakable stone. Requires Dart solver and device tests."
+}

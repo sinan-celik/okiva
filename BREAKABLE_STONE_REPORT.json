@@ -1,0 +1,76 @@
+{
+  "levels": [
+    {
+      "id": 951,
+      "stone": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": 953,
+      "stone": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": 955,
+      "stone": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": 957,
+      "stone": [
+        4,
+        8
+      ]
+    },
+    {
+      "id": 959,
+      "stone": [
+        10,
+        1
+      ]
+    },
+    {
+      "id": 961,
+      "stone": [
+        9,
+        3
+      ]
+    },
+    {
+      "id": 963,
+      "stone": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 965,
+      "stone": [
+        8,
+        0
+      ]
+    },
+    {
+      "id": 967,
+      "stone": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 969,
+      "stone": [
+        7,
+        6
+      ]
+    }
+  ],
+  "rule": "Each breakable stone is in at least one forward exit ray, not overlapping arrows; after two taps the original puzzle geometry is restored.",
+  "validation": "Static geometry only, Flutter/Dart solver not run"
+}

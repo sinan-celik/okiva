@@ -1,0 +1,11 @@
+# Never commit private production configurations or credentials.
+config/ads.prod.json
+.dart_tool/
+build/
+*.jks
+*.keystore
+
+config/play_games.local.json
+config/local.json
+config/revenuecat.local.json
+config/firebase.local.json
