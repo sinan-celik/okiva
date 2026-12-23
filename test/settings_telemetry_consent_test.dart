@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:okiva/core/localization/generated/app_localizations.dart';
+import 'package:okiva/core/localization/localization_delegates.dart';
 import 'package:okiva/core/settings/app_preferences.dart';
 import 'package:okiva/features/settings/presentation/settings_screen.dart';
 import 'package:okiva/services/app_telemetry.dart';
@@ -14,7 +15,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await AppPreferences.instance.load();
     await tester.pumpWidget(MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: okivaLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const SettingsScreen(),
     ));

@@ -1,14 +1,16 @@
-> **Current status (v0.41.0+43, 23 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. Firebase Analytics and Crashlytics event plumbing is prepared behind an explicit, default-off consent setting. No Firebase project is configured, so no telemetry is sent. See [current status](docs/development/CURRENT_STATUS.md), [Firebase setup and event contract](docs/development/FIREBASE_ANALYTICS_V041.md), and [v0.40 billing notes](docs/development/MARKET_BILLING_V040.md).
+> **Current status (v0.41.1+44, 23 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. Firebase Analytics and Crashlytics event plumbing is prepared behind an explicit, default-off consent setting. Material widgets use the standalone `material_ui` package. No Firebase project is configured, so no telemetry is sent. See [current status](docs/development/CURRENT_STATUS.md), [Firebase setup and event contract](docs/development/FIREBASE_ANALYTICS_V041.md), and [v0.40 billing notes](docs/development/MARKET_BILLING_V040.md).
 
-# OKIVA v0.41.0 | Fizosoft
+# OKIVA v0.41.1 | Fizosoft
 
 Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
-`com.fizosoft.okiva`. The current source version is `0.41.0+43`.
+`com.fizosoft.okiva`. The current source version is `0.41.1+44`.
 
 ## Current project snapshot
 
 - 1,500 levels in 15 asset packs, with 6x6 through 12x12 boards.
 - 30 selectable locales and 84 ARB keys; native-speaker QA is still required.
+- Material widgets use the standalone `material_ui` package; minimum Dart SDK
+  is 3.13.
 - 20 local achievement reward milestones and a callback-gated Market.
 - Google Play consumable purchases use RevenueCat and remain disabled without a
   configured public SDK key and matching store products. The local transaction
@@ -67,6 +69,19 @@ See [AGENTS.md](AGENTS.md) for handoff rules, [PROJECT_SPEC.md](docs/development
 - Firebase project options, Android Crashlytics Gradle symbol upload, live
   event verification, and privacy-policy review remain pending. See
   [Firebase setup and event contract](docs/development/FIREBASE_ANALYTICS_V041.md).
+
+## v0.41.1
+
+- Migrated all app/test Material imports to the official standalone
+  `material_ui` package to address Flutter 3.50 deprecations.
+- Runtime localization delegates now come from `material_ui`; generated
+  `gen-l10n` source retains a scoped deprecation ignore because Flutter's
+  generator still emits its legacy delegate list.
+- Minimum Dart SDK is now 3.13, matching the selected package version.
+- All 72 Flutter tests, `flutter analyze`, and the Android debug build passed
+  on the available Flutter 3.47.0 / Dart 3.13.0 toolchain. The exact Flutter
+  3.50 SDK from the reported analyzer output was not available for a rerun.
+  See [the migration note](docs/releases/V0411_MATERIAL_UI_MIGRATION.md).
 
 ## Historical v0.10.0 package snapshot
 

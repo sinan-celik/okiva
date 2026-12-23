@@ -1,17 +1,27 @@
 # OKIVA: authoritative current project status
 
-**Source version:** `0.41.0+43` (23 December 2026). The package version is
+**Source version:** `0.41.1+44` (23 December 2026). The package version is
 defined in `pubspec.yaml`. Historical release notes describe their own versions;
 this file is the current status authority.
 
 ## Verified in this workspace
 
 - Flutter **3.47.0**, Dart **3.13.0**.
-- `dart format --output=none --set-exit-if-changed lib test integration_test`
-  passed (102 files, no changes); `flutter analyze` reported no issues;
-  `flutter test` passed all **72 tests**; and `flutter build apk --debug`
-  succeeded. The build warns that `games_services` uses the Kotlin Gradle
-  Plugin, which Flutter plans to stop supporting in a future release.
+- Migrated app/test Material imports to standalone `material_ui` and runtime
+  localization delegates to its `GlobalMaterialLocalizations.delegates`.
+  Minimum Dart SDK is now 3.13. `l10n.yaml` adds a generated-file-only
+  deprecation suppression because the upstream `gen-l10n` template still emits
+  the legacy delegates.
+- `flutter gen-l10n`, `flutter analyze` (no issues), all **72 Flutter tests**,
+  and `flutter build apk --debug` succeeded. The supplied Flutter 3.50 analyzer
+  environment is not installed here; verification used Flutter 3.47.0 / Dart
+  3.13.0. The build warns that `games_services` uses the Kotlin Gradle Plugin,
+  which Flutter plans to stop supporting in a future release.
+- Changed Dart files were formatted with the workspace Dart formatter. The
+  local Dart 3.13 CLI's read-only format check still reports style differences
+  (16 migrated files; 55 files across the workspace); no unrelated project-wide
+  reformat was applied. Recheck formatting with the same SDK/formatter used by
+  the Flutter 3.50 environment.
 - A physical device integration smoke test passed on a Samsung SM A546E
   (Android 16 / API 36), including both tap targets in the level 1001
   synchronized pair. This is a focused gameplay test, not broad device QA.
@@ -79,19 +89,22 @@ this file is the current status authority.
    the local build. Configure Crashlytics Gradle symbol upload and update the
    privacy notice before release. Verify that consent-off sends no events and
    consent revocation disables collection.
-4. **Device/store QA:** extend beyond the verified level 1001 chain smoke test:
+4. **Toolchain follow-up:** rerun `flutter analyze` with Flutter 3.50 or later
+   and remove the generated-code deprecation suppression when upstream
+   `gen-l10n` emits the standalone Material delegates.
+5. **Device/store QA:** extend beyond the verified level 1001 chain smoke test:
    test ad lifecycle and consent, purchase test-track cases, progress/economy
    migration, other level families, RTL/small screens, accessibility and
    low-end performance on physical Android devices.
-5. **Localization:** native-speaker review of all 30 locales, including RTL,
+6. **Localization:** native-speaker review of all 30 locales, including RTL,
    pluralization, CJK rendering and narrow-screen overflow. Key parity is not
    linguistic validation.
-6. **Solver confidence:** the Dart solver/game rules now replay all
+7. **Solver confidence:** the Dart solver/game rules now replay all
    chain-enabled levels, but do not yet have a full 1,500-level parity run.
-7. **Difficulty/content:** difficulty remains provisional and has no human
+8. **Difficulty/content:** difficulty remains provisional and has no human
    completion-rate calibration. Do not add levels until a content/test plan
    establishes quality.
-8. **Toolchain maintenance:** verify Kotlin Gradle Plugin compatibility for
+9. **Toolchain maintenance:** verify Kotlin Gradle Plugin compatibility for
    remaining Android plugins on the next Flutter toolchain update.
 
 ## Commands

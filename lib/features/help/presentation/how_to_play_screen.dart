@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/localization/generated/app_localizations.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/theme/surfaces.dart';

@@ -1,7 +1,8 @@
 import 'dart:async';
 
 import 'package:okiva/core/localization/generated/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import '../core/localization/localization_delegates.dart';
 import '../core/settings/app_preferences.dart';
 import '../core/theme/palette.dart';
 import '../features/home/presentation/home_screen.dart';
@@ -39,7 +40,7 @@ class _OkivaAppState extends State<OkivaApp> {
           debugShowCheckedModeBanner: false,
           locale: AppPreferences.instance.locale,
           supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: okivaLocalizationsDelegates,
           themeMode: AppPreferences.instance.themeMode,
           theme: ThemeData(
             useMaterial3: true,

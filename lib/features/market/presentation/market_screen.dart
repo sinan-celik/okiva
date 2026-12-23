@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Market UI contract. The host must supply the authoritative EconomyStore
 /// balances and refresh them after successful rewarded-ad or purchase grants.

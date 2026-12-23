@@ -4,3 +4,5 @@ output-localization-file: app_localizations.dart
 output-class: AppLocalizations
 output-dir: lib/core/localization/generated
 nullable-getter: false
+header: |
+  // ignore_for_file: deprecated_member_use

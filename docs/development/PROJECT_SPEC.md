@@ -1,6 +1,6 @@
 # OKIVA | Fizosoft - living project specification
 
-**Current version:** `0.41.0+43`  
+**Current version:** `0.41.1+44`  
 **Package:** `okiva`  
 **Android ID:** `com.fizosoft.okiva`  
 **Current status and verification:** [CURRENT_STATUS.md](CURRENT_STATUS.md)
@@ -23,6 +23,9 @@
   and the EconomyStore remain local SharedPreferences data.
 - 30 selectable locales use 84 ARB keys. Key parity is checked; linguistic,
   RTL, CJK and small-screen review remain release work.
+- Material widgets use the standalone `material_ui` package. Minimum Dart SDK
+  is 3.13. Runtime Material localization delegates also use the new package;
+  generated l10n legacy delegate deprecation is scoped to the generated file.
 - There are 20 local achievement reward milestones. Market consumable purchases
   use RevenueCat's Flutter SDK and remain fail-closed until a public Android SDK
   key and matching store products are configured. Local transaction-ID claims
@@ -36,8 +39,9 @@
 
 ## Current verification
 
-- Flutter 3.47.0 / Dart 3.13.0: localization generation, formatting check,
-  analyzer, all 72 tests and Android debug APK build passed in this workspace.
+- Flutter 3.47.0 / Dart 3.13.0: localization generation, analyzer, all 72
+  tests and Android debug APK build passed after the Material UI migration.
+  Flutter 3.50 itself was not available for validation in this workspace.
 - Independent Python solver solved all 1,500 packaged levels. This is not a
   full Dart-solver parity proof or a real-device test.
 - Dart game rules and solver replay all 334 shipped chain-enabled levels / 361
@@ -76,6 +80,16 @@
 - Added 2 consent strings across all 30 ARBs (84 message keys). Translation
   parity is tested; native proofreading remains pending.
 - See [Firebase Analytics and Crashlytics setup](FIREBASE_ANALYTICS_V041.md).
+
+## v0.41.1 update
+
+- Migrated app/test Material imports to standalone `material_ui` and the
+  runtime localization delegate list to its Material delegates.
+- Raised minimum Dart SDK to 3.13 to satisfy `material_ui` 1.14.0.
+- `flutter gen-l10n` still emits a deprecated legacy delegate property; a
+  generated-file-only suppression is configured in `l10n.yaml`. Remove it when
+  Flutter's generator emits standalone delegates.
+- See [Material UI migration note](../releases/V0411_MATERIAL_UI_MIGRATION.md).
 
 ## v0.40.0 update
 

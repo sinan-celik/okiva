@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:okiva/core/localization/generated/app_localizations.dart';
+import 'package:okiva/core/localization/localization_delegates.dart';
 import 'package:okiva/features/game/presentation/arrow_hit_tester.dart';
 import 'package:okiva/features/game/presentation/board_painter.dart';
 import 'package:okiva/features/game/presentation/game_screen.dart';
@@ -25,7 +26,7 @@ void main() {
       for (final memberIndex in [0, 1]) {
         final key = ValueKey('chain-member-$memberIndex');
         await tester.pumpWidget(MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: okivaLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: GameScreen(key: key, initialLevel: 1001),
         ));

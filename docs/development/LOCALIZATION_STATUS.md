@@ -1,4 +1,4 @@
-# Localization status v0.41.0
+# Localization status v0.41.1
 
 - The app exposes 30 locales through Flutter `gen_l10n`; each ARB file has 84
   matching message keys.
@@ -15,3 +15,8 @@
   Flutter rendering on devices.
 - Runtime localization is generated from `l10n/app_*.arb`; do not treat
   `lib/core/localization/strings.dart` as the source of truth.
+- Runtime Material/Cupertino/Widgets delegates come from
+  `material_ui`'s `GlobalMaterialLocalizations.delegates`. The generated file
+  still contains an unused legacy delegate list because Flutter's current
+  `gen-l10n` template has not migrated; `l10n.yaml` scopes its deprecation
+  suppression to generated code.

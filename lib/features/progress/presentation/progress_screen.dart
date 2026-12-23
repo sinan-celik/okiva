@@ -1,6 +1,6 @@
 import 'package:okiva/services/play_games/play_games_gateway.dart';
 import 'package:okiva/core/config/game_config.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/theme/surfaces.dart';
 import '../../../core/localization/generated/app_localizations.dart';
