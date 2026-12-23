@@ -13,45 +13,49 @@ class AppPreferences extends ChangeNotifier {
     if (_loaded) return;
     final prefs = await SharedPreferences.getInstance();
     final theme = prefs.getString('themeMode') ?? 'system';
-    themeMode = ThemeMode.values
-        .firstWhere((e) => e.name == theme, orElse: () => ThemeMode.system);
+    themeMode = ThemeMode.values.firstWhere(
+      (e) => e.name == theme,
+      orElse: () => ThemeMode.system,
+    );
     final language = prefs.getString('language') ?? 'tr';
     locale = (language == 'zh_Hant'
         ? const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')
-        : Locale([
-            'tr',
-            'en',
-            'de',
-            'fr',
-            'es',
-            'pt',
-            'it',
-            'nl',
-            'pl',
-            'ru',
-            'ar',
-            'ja',
-            'ko',
-            'zh',
-            'hi',
-            'th',
-            'vi',
-            'id',
-            'ms',
-            'zh_Hant',
-            'bn',
-            'ur',
-            'mr',
-            'te',
-            'ta',
-            'fa',
-            'sw',
-            'uk',
-            'fil',
-            'ro'
-          ].contains(language)
-            ? language
-            : 'tr'));
+        : Locale(
+            [
+                  'tr',
+                  'en',
+                  'de',
+                  'fr',
+                  'es',
+                  'pt',
+                  'it',
+                  'nl',
+                  'pl',
+                  'ru',
+                  'ar',
+                  'ja',
+                  'ko',
+                  'zh',
+                  'hi',
+                  'th',
+                  'vi',
+                  'id',
+                  'ms',
+                  'zh_Hant',
+                  'bn',
+                  'ur',
+                  'mr',
+                  'te',
+                  'ta',
+                  'fa',
+                  'sw',
+                  'uk',
+                  'fil',
+                  'ro',
+                ].contains(language)
+                ? language
+                : 'tr',
+          ));
     _loaded = true;
     notifyListeners();
   }
@@ -94,8 +98,9 @@ class AppPreferences extends ChangeNotifier {
       'sw',
       'uk',
       'fil',
-      'ro'
-    ].contains(language)) return;
+      'ro',
+    ].contains(language))
+      return;
     locale = language == 'zh_Hant'
         ? const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')
         : Locale(language);

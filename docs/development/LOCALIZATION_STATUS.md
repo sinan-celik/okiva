@@ -1,4 +1,4 @@
-# Localization status v0.41.1
+# Localization status v0.41.2
 
 - The app exposes 30 locales through Flutter `gen_l10n`; each ARB file has 84
   matching message keys.

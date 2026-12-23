@@ -28,14 +28,18 @@ class PuzzleSolver {
     final game = PuzzleGame(level);
     final ids = game.remaining.keys.toList()..sort();
     final bits = <int, BigInt>{
-      for (var i = 0; i < ids.length; i++) ids[i]: BigInt.one << i
+      for (var i = 0; i < ids.length; i++) ids[i]: BigInt.one << i,
     };
     final seen = <(BigInt, BigInt, BigInt, BigInt)>{};
     final actions = <int>[];
     var exceeded = false;
 
     bool visit(
-        BigInt present, BigInt thawed, BigInt damage, BigInt orientation) {
+      BigInt present,
+      BigInt thawed,
+      BigInt damage,
+      BigInt orientation,
+    ) {
       if (game.isComplete) return true;
       final state = (present, thawed, damage, orientation);
       if (seen.contains(state)) return false;
@@ -116,8 +120,8 @@ class PuzzleSolver {
       solved
           ? SolveStatus.solved
           : exceeded
-              ? SolveStatus.limitReached
-              : SolveStatus.impossible,
+          ? SolveStatus.limitReached
+          : SolveStatus.impossible,
       solved ? List<int>.unmodifiable(actions) : const [],
       seen.length,
     );

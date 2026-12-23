@@ -10,15 +10,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('telemetry consent is off by default and can be revoked',
-      (tester) async {
+  testWidgets('telemetry consent is off by default and can be revoked', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     await AppPreferences.instance.load();
-    await tester.pumpWidget(MaterialApp(
-      localizationsDelegates: okivaLocalizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: const SettingsScreen(),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: okivaLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const SettingsScreen(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     final consentSwitch = find.byType(Switch).last;
@@ -28,16 +31,18 @@ void main() {
     await tester.tap(consentSwitch);
     await tester.pumpAndSettle();
     expect(
-      (await SharedPreferences.getInstance())
-          .getBool(AppTelemetry.consentPreferenceKey),
+      (await SharedPreferences.getInstance()).getBool(
+        AppTelemetry.consentPreferenceKey,
+      ),
       isTrue,
     );
 
     await tester.tap(consentSwitch);
     await tester.pumpAndSettle();
     expect(
-      (await SharedPreferences.getInstance())
-          .getBool(AppTelemetry.consentPreferenceKey),
+      (await SharedPreferences.getInstance()).getBool(
+        AppTelemetry.consentPreferenceKey,
+      ),
       isFalse,
     );
   });

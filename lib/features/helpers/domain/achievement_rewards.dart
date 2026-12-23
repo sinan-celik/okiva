@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../../progress/data/progress_repository.dart';
 import 'help_card.dart';
 import 'economy_store.dart';
@@ -8,17 +9,22 @@ import '../../../core/config/game_config.dart';
 /// separate balance increment, so replaying or restarting cannot mint cards.
 class RewardMilestone {
   const RewardMilestone(
-      this.id, this.category, this.target, this.card, this.amount);
+    this.id,
+    this.category,
+    this.target,
+    this.card,
+    this.amount,
+  );
   final String id, category;
   final int target, amount;
   final HelpCard card;
   int progress(ProgressSnapshot snapshot) => switch (category) {
-        'levels' => snapshot.completedCount,
-        'break' => snapshot.brokenLevels.length,
-        'rotate' => snapshot.rotatedLevels.length,
-        'combo' => snapshot.comboLevels.length,
-        _ => 0,
-      };
+    'levels' => snapshot.completedCount,
+    'break' => snapshot.brokenLevels.length,
+    'rotate' => snapshot.rotatedLevels.length,
+    'combo' => snapshot.comboLevels.length,
+    _ => 0,
+  };
 }
 
 abstract final class AchievementRewards {
@@ -57,12 +63,16 @@ abstract final class AchievementRewards {
   }
 
   static Future<bool> claim(
-      RewardMilestone milestone, ProgressSnapshot snapshot) async {
+    RewardMilestone milestone,
+    ProgressSnapshot snapshot,
+  ) async {
     if (GameConfig.adminEnabled ||
         milestone.progress(snapshot) < milestone.target ||
-        !milestones.any((m) => identical(m, milestone))) return false;
-    final saved =
-        await EconomyStore.update((state) => state.claims.add(milestone.id));
+        !milestones.any((m) => identical(m, milestone)))
+      return false;
+    final saved = await EconomyStore.update(
+      (state) => state.claims.add(milestone.id),
+    );
     if (saved) balanceRevision.value++;
     return saved;
   }

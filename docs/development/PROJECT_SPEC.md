@@ -1,6 +1,6 @@
 # OKIVA | Fizosoft - living project specification
 
-**Current version:** `0.41.1+44`  
+**Current version:** `0.41.2+45`  
 **Package:** `okiva`  
 **Android ID:** `com.fizosoft.okiva`  
 **Current status and verification:** [CURRENT_STATUS.md](CURRENT_STATUS.md)
@@ -39,9 +39,10 @@
 
 ## Current verification
 
-- Flutter 3.47.0 / Dart 3.13.0: localization generation, analyzer, all 72
-  tests and Android debug APK build passed after the Material UI migration.
-  Flutter 3.50 itself was not available for validation in this workspace.
+- Flutter 3.47.0 / Dart 3.13.0: localization generation, format check across
+  103 Dart files, analyzer, all 72 tests and Android debug APK build passed
+  after the Material UI migration. Flutter 3.50 itself was not available for
+  validation in this workspace.
 - Independent Python solver solved all 1,500 packaged levels. This is not a
   full Dart-solver parity proof or a real-device test.
 - Dart game rules and solver replay all 334 shipped chain-enabled levels / 361
@@ -90,6 +91,12 @@
   generated-file-only suppression is configured in `l10n.yaml`. Remove it when
   Flutter's generator emits standalone delegates.
 - See [Material UI migration note](../releases/V0411_MATERIAL_UI_MIGRATION.md).
+
+## v0.41.2 update
+
+- Formatted all Dart source, tests, and integration tests using the project's
+  formatter; the non-writing `dart format` gate now passes with no changes.
+- No gameplay, localization data, persistence, or level assets changed.
 
 ## v0.40.0 update
 

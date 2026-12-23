@@ -14,7 +14,10 @@ abstract final class MarketGrants {
   }
 
   static Future<bool> grantOnce(
-      String receiptId, HelpCard card, int count) async {
+    String receiptId,
+    HelpCard card,
+    int count,
+  ) async {
     if (receiptId.isEmpty || count <= 0 || count > 100) return false;
     // A receipt is an idempotency key. Claims and balance persist in one snapshot.
     for (var attempt = 0; attempt < 3; attempt++) {

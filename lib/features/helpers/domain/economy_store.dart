@@ -1,5 +1,7 @@
 import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
+
 import 'help_card.dart';
 
 /// One serialized document for local economy state. A single preference write
@@ -15,11 +17,11 @@ class EconomySnapshot {
   int used(HelpCard card) => spent[card.name] ?? 0;
 
   String encode() => jsonEncode({
-        'schema': 1,
-        'balances': balances,
-        'claims': claims.toList()..sort(),
-        'spent': spent,
-      });
+    'schema': 1,
+    'balances': balances,
+    'claims': claims.toList()..sort(),
+    'spent': spent,
+  });
 
   factory EconomySnapshot.decode(String raw) {
     final data = jsonDecode(raw) as Map<String, dynamic>;
@@ -30,13 +32,14 @@ class EconomySnapshot {
     return EconomySnapshot(
       {
         for (final c in HelpCard.values)
-          c.name:
-              ((balances[c.name] as num?)?.toInt() ?? 0).clamp(0, 999).toInt()
+          c.name: ((balances[c.name] as num?)?.toInt() ?? 0)
+              .clamp(0, 999)
+              .toInt(),
       },
       Set<String>.from(data['claims'] as List),
       {
         for (final c in HelpCard.values)
-          c.name: ((spent[c.name] as num?)?.toInt() ?? 0).clamp(0, 999).toInt()
+          c.name: ((spent[c.name] as num?)?.toInt() ?? 0).clamp(0, 999).toInt(),
       },
     );
   }
@@ -56,7 +59,8 @@ abstract final class EconomyStore {
     final balances = <String, int>{};
     for (final card in HelpCard.values) {
       final existing = prefs.getInt('help_${card.name}');
-      final extra = !welcomeApplied &&
+      final extra =
+          !welcomeApplied &&
               existing != null &&
               (card == HelpCard.eraser || card == HelpCard.pathClearer)
           ? 3
@@ -71,7 +75,7 @@ abstract final class EconomyStore {
         for (final c in HelpCard.values)
           c.name: (prefs.getInt('achievement_reward_spent_${c.name}') ?? 0)
               .clamp(0, 999)
-              .toInt()
+              .toInt(),
       },
     );
     if (!await prefs.setString(key, state.encode())) {

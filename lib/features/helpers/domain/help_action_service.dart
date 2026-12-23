@@ -14,7 +14,9 @@ class HelpActionResult {
 /// The UI owns animation, notifications and progress counters.
 abstract final class HelpActionService {
   static Future<HelpActionResult> hint(
-      PuzzleGame game, HelpInventory inventory) async {
+    PuzzleGame game,
+    HelpInventory inventory,
+  ) async {
     final target = HelpLogic.hint(game);
     if (target == null)
       return const HelpActionResult(HelpActionStatus.noTarget);
@@ -24,8 +26,12 @@ abstract final class HelpActionService {
     return HelpActionResult(HelpActionStatus.applied, targetId: target);
   }
 
-  static Future<HelpActionResult> apply(PuzzleGame game,
-      HelpInventory inventory, HelpCard card, int target) async {
+  static Future<HelpActionResult> apply(
+    PuzzleGame game,
+    HelpInventory inventory,
+    HelpCard card,
+    int target,
+  ) async {
     if (!game.remaining.containsKey(target)) {
       return const HelpActionResult(HelpActionStatus.noTarget);
     }

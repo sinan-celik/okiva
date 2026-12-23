@@ -1,4 +1,5 @@
 import 'dart:ui' as ui;
+
 import 'package:flutter/animation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:okiva/features/game/domain/puzzle.dart';
@@ -6,31 +7,46 @@ import 'package:okiva/features/game/presentation/board_painter.dart';
 
 void main() {
   test('in-place game mutations trigger a repaint via revision', () {
-    final game =
-        PuzzleGame(const PuzzleLevel(1, 6, [ArrowPiece(1, 1, 1, 1, 0, 2)]));
+    final game = PuzzleGame(
+      const PuzzleLevel(1, 6, [ArrowPiece(1, 1, 1, 1, 0, 2)]),
+    );
     final before = BoardPainter(
-        game, null, null, null, const AlwaysStoppedAnimation<double>(0), 1);
+      game,
+      null,
+      null,
+      null,
+      const AlwaysStoppedAnimation<double>(0),
+      1,
+    );
     game.forceRemove(1);
     final after = BoardPainter(
-        game, null, null, null, const AlwaysStoppedAnimation<double>(0), 2);
+      game,
+      null,
+      null,
+      null,
+      const AlwaysStoppedAnimation<double>(0),
+      2,
+    );
     expect(after.shouldRepaint(before), true);
   });
 
   test('synchronized pair connector paints visible blue dashes', () async {
-    final game = PuzzleGame(const PuzzleLevel(
-      1,
-      6,
-      [
-        ArrowPiece(1, 0, 1, 1, 0, 2),
-        ArrowPiece(2, 0, 4, 1, 0, 2),
-        ArrowPiece(3, 4, 0, 0, 1, 2),
-        ArrowPiece(4, 4, 4, 0, 1, 2),
-      ],
-      chainGroups: [
-        [1, 2],
-        [3, 4],
-      ],
-    ));
+    final game = PuzzleGame(
+      const PuzzleLevel(
+        1,
+        6,
+        [
+          ArrowPiece(1, 0, 1, 1, 0, 2),
+          ArrowPiece(2, 0, 4, 1, 0, 2),
+          ArrowPiece(3, 4, 0, 0, 1, 2),
+          ArrowPiece(4, 4, 4, 0, 1, 2),
+        ],
+        chainGroups: [
+          [1, 2],
+          [3, 4],
+        ],
+      ),
+    );
     final painter = BoardPainter(
       game,
       null,

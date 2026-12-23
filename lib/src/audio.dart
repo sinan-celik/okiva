@@ -29,7 +29,9 @@ class GameAudio with WidgetsBindingObserver {
         await player.setReleaseMode(ReleaseMode.stop);
         await player.setVolume(0.55);
       }
-    } catch (_) {/* Audio is noncritical. */}
+    } catch (_) {
+      /* Audio is noncritical. */
+    }
   }
 
   Future<void> playTrack(String name) async {
@@ -39,7 +41,9 @@ class GameAudio with WidgetsBindingObserver {
       await _music.stop();
       if (generation != _generation || !musicEnabled) return;
       await _music.play(AssetSource('audio/$name'));
-    } catch (_) {/* Continue silently on unsupported audio devices. */}
+    } catch (_) {
+      /* Continue silently on unsupported audio devices. */
+    }
   }
 
   Future<void> toggleMusic() async {
@@ -66,7 +70,9 @@ class GameAudio with WidgetsBindingObserver {
     try {
       await player.stop();
       await player.play(AssetSource('audio/$name'));
-    } catch (_) {/* Gameplay always continues. */}
+    } catch (_) {
+      /* Gameplay always continues. */
+    }
   }
 
   @override

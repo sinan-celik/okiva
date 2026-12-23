@@ -1,6 +1,7 @@
 import 'package:okiva/services/play_games/play_games_gateway.dart';
 import 'package:okiva/core/config/game_config.dart';
 import 'package:material_ui/material_ui.dart';
+
 import '../../../core/theme/palette.dart';
 import '../../../core/theme/surfaces.dart';
 import '../../../core/localization/generated/app_localizations.dart';
@@ -72,11 +73,12 @@ class _ProgressScreenState extends State<ProgressScreen> {
             ),
         ],
         title: Text(
-            (GameConfig.adminEnabled ? '[DEV] ' : '') +
-                (widget.initialTab == 0
-                    ? AppLocalizations.of(context).levels
-                    : AppLocalizations.of(context).achievements),
-            style: const TextStyle(fontWeight: FontWeight.w800)),
+          (GameConfig.adminEnabled ? '[DEV] ' : '') +
+              (widget.initialTab == 0
+                  ? AppLocalizations.of(context).levels
+                  : AppLocalizations.of(context).achievements),
+          style: const TextStyle(fontWeight: FontWeight.w800),
+        ),
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       ),
       body: FutureBuilder<ProgressSnapshot>(
@@ -85,8 +87,10 @@ class _ProgressScreenState extends State<ProgressScreen> {
           if (!snapshot.hasData) {
             if (snapshot.hasError)
               return Center(
-                  child: Text(
-                      '${AppLocalizations.of(context).progressError}: ${snapshot.error}'));
+                child: Text(
+                  '${AppLocalizations.of(context).progressError}: ${snapshot.error}',
+                ),
+              );
             return const Center(child: CircularProgressIndicator());
           }
           final progress = snapshot.data!;
@@ -102,10 +106,14 @@ class _ProgressScreenState extends State<ProgressScreen> {
   }
 
   Widget _levels(
-      ProgressSnapshot progress, Map<int, DifficultyRating> ratings) {
+    ProgressSnapshot progress,
+    Map<int, DifficultyRating> ratings,
+  ) {
     final ids = List<int>.generate(GameConfig.levelCount, (i) => i + 1)
-        .where((id) =>
-            _selectedTier == 0 || (ratings[id]?.tier ?? 1) == _selectedTier)
+        .where(
+          (id) =>
+              _selectedTier == 0 || (ratings[id]?.tier ?? 1) == _selectedTier,
+        )
         .toList(growable: false);
     final tierNames = [
       AppLocalizations.of(context).allTiers,
@@ -113,78 +121,104 @@ class _ProgressScreenState extends State<ProgressScreen> {
       '2 · ${AppLocalizations.of(context).tier2}',
       '3 · ${AppLocalizations.of(context).tier3}',
       '4 · ${AppLocalizations.of(context).tier4}',
-      '5 · ${AppLocalizations.of(context).tier5}'
+      '5 · ${AppLocalizations.of(context).tier5}',
     ];
-    return Column(children: [
-      Padding(
+    return Column(
+      children: [
+        Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
           child: Text(
-              '${progress.completedCount} / ${GameConfig.levelCount} · ${AppLocalizations.of(context).levels}',
-              style: TextStyle(
-                  color: Surfaces.ink(context), fontWeight: FontWeight.w800))),
-      SizedBox(
+            '${progress.completedCount} / ${GameConfig.levelCount} · ${AppLocalizations.of(context).levels}',
+            style: TextStyle(
+              color: Surfaces.ink(context),
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+        SizedBox(
           height: 52,
           child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              separatorBuilder: (_, __) => const SizedBox(width: 6),
-              itemCount: tierNames.length,
-              itemBuilder: (context, index) => ChoiceChip(
-                  label: Text(tierNames[index]),
-                  selected: _selectedTier == index,
-                  onSelected: (_) => setState(() => _selectedTier = index)))),
-      Expanded(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            separatorBuilder: (_, __) => const SizedBox(width: 6),
+            itemCount: tierNames.length,
+            itemBuilder: (context, index) => ChoiceChip(
+              label: Text(tierNames[index]),
+              selected: _selectedTier == index,
+              onSelected: (_) => setState(() => _selectedTier = index),
+            ),
+          ),
+        ),
+        Expanded(
           child: GridView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        itemCount: ids.length,
-        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 82, mainAxisSpacing: 10, crossAxisSpacing: 10),
-        itemBuilder: (context, index) {
-          final id = ids[index];
-          final unlocked = GameConfig.adminEnabled || id <= progress.unlocked;
-          final done = progress.completed.contains(id);
-          return Material(
-            color: done
-                ? const Color(0xFFD7F7EC)
-                : unlocked
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            itemCount: ids.length,
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 82,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+            ),
+            itemBuilder: (context, index) {
+              final id = ids[index];
+              final unlocked =
+                  GameConfig.adminEnabled || id <= progress.unlocked;
+              final done = progress.completed.contains(id);
+              return Material(
+                color: done
+                    ? const Color(0xFFD7F7EC)
+                    : unlocked
                     ? Palette.lilac
                     : const Color(0xFFE6E9F1),
-            borderRadius: BorderRadius.circular(16),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(16),
-              onTap: unlocked
-                  ? () async {
-                      await Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                              builder: (_) => GameScreen(initialLevel: id)));
-                      if (!mounted) return;
-                      setState(_reload);
-                    }
-                  : null,
-              child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
+                borderRadius: BorderRadius.circular(16),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: unlocked
+                      ? () async {
+                          await Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (_) => GameScreen(initialLevel: id),
+                            ),
+                          );
+                          if (!mounted) return;
+                          setState(_reload);
+                        }
+                      : null,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
                         done
                             ? Icons.check_circle_rounded
                             : unlocked
-                                ? Icons.play_circle_outline
-                                : Icons.lock_outline,
+                            ? Icons.play_circle_outline
+                            : Icons.lock_outline,
                         size: 19,
-                        color: unlocked ? Palette.violet : Palette.muted),
-                    Text('$id',
+                        color: unlocked ? Palette.violet : Palette.muted,
+                      ),
+                      Text(
+                        '$id',
                         style: TextStyle(
-                            fontWeight: FontWeight.w800, color: Palette.navy)),
-                    Text('●' * (ratings[id]?.tier ?? 1),
+                          fontWeight: FontWeight.w800,
+                          color: Palette.navy,
+                        ),
+                      ),
+                      Text(
+                        '●' * (ratings[id]?.tier ?? 1),
                         style: const TextStyle(
-                            fontSize: 9, color: Palette.violet)),
-                  ]),
-            ),
-          );
-        },
-      )),
-    ]);
+                          fontSize: 9,
+                          color: Palette.violet,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
   }
 
   String _rewardCategory(String category) {
@@ -208,7 +242,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
   }
 
   Future<void> _claimReward(
-      RewardMilestone milestone, ProgressSnapshot snapshot) async {
+    RewardMilestone milestone,
+    ProgressSnapshot snapshot,
+  ) async {
     if (_claiming || GameConfig.adminEnabled) return;
     setState(() => _claiming = true);
     final ok = await AchievementRewards.claim(milestone, snapshot);
@@ -236,38 +272,58 @@ class _ProgressScreenState extends State<ProgressScreen> {
           borderRadius: BorderRadius.circular(24),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 30),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.emoji_events_rounded,
-                  color: Palette.yellow, size: 56),
-              const SizedBox(height: 14),
-              Text(label,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.emoji_events_rounded,
+                  color: Palette.yellow,
+                  size: 56,
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  label,
                   style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                      color: Surfaces.ink(dialogContext))),
-              const SizedBox(height: 8),
-              Text('+${reward.amount} $cardLabel',
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Surfaces.ink(dialogContext),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '+${reward.amount} $cardLabel',
                   style: TextStyle(
-                      fontSize: 18, color: Surfaces.ink(dialogContext))),
-              const SizedBox(height: 12),
-              TextButton(
+                    fontSize: 18,
+                    color: Surfaces.ink(dialogContext),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextButton(
                   onPressed: () => Navigator.of(dialogContext).pop(),
-                  child: const Icon(Icons.check_circle_outline_rounded)),
-            ]),
+                  child: const Icon(Icons.check_circle_outline_rounded),
+                ),
+              ],
+            ),
           ),
         ),
       ),
       transitionBuilder: (_, animation, __, child) => FadeTransition(
-          opacity: animation,
-          child: ScaleTransition(
-              scale: Tween<double>(begin: 0.82, end: 1).animate(CurvedAnimation(
-                  parent: animation, curve: Curves.easeOutBack)),
-              child: child)),
+        opacity: animation,
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 0.82, end: 1).animate(
+            CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+          ),
+          child: child,
+        ),
+      ),
     );
   }
 
-  Widget _rewardRow(RewardMilestone milestone, ProgressSnapshot snapshot,
-      Set<String> claimed) {
+  Widget _rewardRow(
+    RewardMilestone milestone,
+    ProgressSnapshot snapshot,
+    Set<String> claimed,
+  ) {
     final progress = milestone.progress(snapshot);
     final eligible = progress >= milestone.target;
     final isClaimed = claimed.contains(milestone.id);
@@ -275,48 +331,74 @@ class _ProgressScreenState extends State<ProgressScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-          gradient: LinearGradient(colors: [
+        gradient: LinearGradient(
+          colors: [
             Palette.lilac.withValues(alpha: 0.28),
-            Surfaces.panel(context)
-          ]),
-          border: Border.all(
-              color: eligible ? Palette.yellow : Palette.lilac,
-              width: eligible ? 2 : 1),
-          borderRadius: BorderRadius.circular(20)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Icon(isClaimed ? Icons.verified_rounded : Icons.emoji_events_rounded,
-              color: eligible ? Palette.yellow : Palette.aqua, size: 30),
-          const SizedBox(width: 10),
-          Expanded(
-              child: Text(
+            Surfaces.panel(context),
+          ],
+        ),
+        border: Border.all(
+          color: eligible ? Palette.yellow : Palette.lilac,
+          width: eligible ? 2 : 1,
+        ),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                isClaimed ? Icons.verified_rounded : Icons.emoji_events_rounded,
+                color: eligible ? Palette.yellow : Palette.aqua,
+                size: 30,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
                   '${_rewardCategory(milestone.category)} · ${milestone.target}',
                   style: TextStyle(
-                      color: Surfaces.ink(context),
-                      fontWeight: FontWeight.w800))),
-        ]),
-        const SizedBox(height: 5),
-        Text('+${milestone.amount} ${_rewardCard(milestone.card)}',
-            style: TextStyle(color: Surfaces.muted(context))),
-        const SizedBox(height: 8),
-        Row(children: [
-          Expanded(
-              child: LinearProgressIndicator(
+                    color: Surfaces.ink(context),
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 5),
+          Text(
+            '+${milestone.amount} ${_rewardCard(milestone.card)}',
+            style: TextStyle(color: Surfaces.muted(context)),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: LinearProgressIndicator(
                   value: (progress / milestone.target).clamp(0.0, 1.0),
                   backgroundColor: Palette.lilac,
-                  color: Palette.aqua)),
-          const SizedBox(width: 12),
-          Text('${progress.clamp(0, milestone.target)}/${milestone.target}'),
-          const SizedBox(width: 8),
-          TextButton(
-            onPressed:
-                eligible && !isClaimed && !_claiming && !GameConfig.adminEnabled
+                  color: Palette.aqua,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                '${progress.clamp(0, milestone.target)}/${milestone.target}',
+              ),
+              const SizedBox(width: 8),
+              TextButton(
+                onPressed:
+                    eligible &&
+                        !isClaimed &&
+                        !_claiming &&
+                        !GameConfig.adminEnabled
                     ? () => _claimReward(milestone, snapshot)
                     : null,
-            child: Text(isClaimed ? t.rewardClaimed : t.claimReward),
+                child: Text(isClaimed ? t.rewardClaimed : t.claimReward),
+              ),
+            ],
           ),
-        ]),
-      ]),
+        ],
+      ),
     );
   }
 
@@ -326,91 +408,91 @@ class _ProgressScreenState extends State<ProgressScreen> {
         AppLocalizations.of(context).achievementFirst,
         AppLocalizations.of(context).achievementFirstDetail,
         p.completedCount,
-        1
+        1,
       ),
       (
         AppLocalizations.of(context).achievementWarmup,
         AppLocalizations.of(context).achievementWarmupDetail,
         p.completedCount,
-        25
+        25,
       ),
       (
         '50 · ${AppLocalizations.of(context).levels}',
         '50 · ${AppLocalizations.of(context).levels}',
         p.completedCount,
-        50
+        50,
       ),
       (
         AppLocalizations.of(context).achievementMaster,
         AppLocalizations.of(context).achievementMasterDetail,
         p.completedCount,
-        100
+        100,
       ),
       (
         '150 · ${AppLocalizations.of(context).levels}',
         '150 · ${AppLocalizations.of(context).levels}',
         p.completedCount,
-        150
+        150,
       ),
       (
         AppLocalizations.of(context).achievementPersistent,
         AppLocalizations.of(context).achievementPersistentDetail,
         p.completedCount,
-        250
+        250,
       ),
       (
         AppLocalizations.of(context).achievementFourHundred,
         AppLocalizations.of(context).achievementFourHundredDetail,
         p.completedCount,
-        400
+        400,
       ),
       (
         AppLocalizations.of(context).achievementSixHundred,
         AppLocalizations.of(context).achievementSixHundredDetail,
         p.completedCount,
-        600
+        600,
       ),
       (
         '750 · ${AppLocalizations.of(context).levels}',
         '750 · ${AppLocalizations.of(context).levels}',
         p.completedCount,
-        750
+        750,
       ),
       (
         '900 · ${AppLocalizations.of(context).levels}',
         '900 · ${AppLocalizations.of(context).levels}',
         p.completedCount,
-        900
+        900,
       ),
       (
         AppLocalizations.of(context).achievementMoves,
         AppLocalizations.of(context).achievementMovesDetail,
         p.moves,
-        500
+        500,
       ),
       (
         AppLocalizations.of(context).achievementHints,
         AppLocalizations.of(context).achievementHintsDetail,
         p.hintsUsed,
-        10
+        10,
       ),
       (
         AppLocalizations.of(context).achievementStoneBreaker,
         AppLocalizations.of(context).breakableTutorial,
         p.brokenLevels.length,
-        1
+        1,
       ),
       (
         AppLocalizations.of(context).achievementArrowTurner,
         AppLocalizations.of(context).rotatingTutorial,
         p.rotatedLevels.length,
-        3
+        3,
       ),
       (
         AppLocalizations.of(context).achievementCombo,
         '${AppLocalizations.of(context).breakableTutorial} ${AppLocalizations.of(context).rotatingTutorial}',
         p.comboLevels.length,
-        2
+        2,
       ),
     ];
     return FutureBuilder<Set<String>>(
@@ -431,39 +513,56 @@ class _ProgressScreenState extends State<ProgressScreen> {
             return Container(
               padding: const EdgeInsets.all(17),
               decoration: BoxDecoration(
-                  color: Surfaces.panel(context),
-                  borderRadius: BorderRadius.circular(18)),
-              child: Row(children: [
-                Icon(
+                color: Surfaces.panel(context),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Row(
+                children: [
+                  Icon(
                     done
                         ? Icons.emoji_events_rounded
                         : Icons.emoji_events_outlined,
                     color: done ? Palette.yellow : Palette.muted,
-                    size: 34),
-                const SizedBox(width: 14),
-                Expanded(
+                    size: 34,
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
                     child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                      Text(title,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
                           style: TextStyle(
-                              color: Surfaces.ink(context),
-                              fontWeight: FontWeight.w800)),
-                      Text(description,
+                            color: Surfaces.ink(context),
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        Text(
+                          description,
                           style: TextStyle(
-                              color: Surfaces.muted(context), fontSize: 12)),
-                      const SizedBox(height: 6),
-                      LinearProgressIndicator(
+                            color: Surfaces.muted(context),
+                            fontSize: 12,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        LinearProgressIndicator(
                           value: (value / target).clamp(0.0, 1.0),
                           backgroundColor: Palette.lilac,
-                          color: Palette.aqua),
-                    ])),
-                const SizedBox(width: 10),
-                Text('${value.clamp(0, target)}/$target',
+                          color: Palette.aqua,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    '${value.clamp(0, target)}/$target',
                     style: TextStyle(
-                        color: Surfaces.ink(context),
-                        fontWeight: FontWeight.w700)),
-              ]),
+                      color: Surfaces.ink(context),
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
             );
           },
         );

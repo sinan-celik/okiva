@@ -1,4 +1,4 @@
-> **GÜNCEL DURUM (v0.41.1+44, 23 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. Material widget'ları standalone `material_ui` paketine taşındı (Dart tabanı 3.13). RevenueCat satın alma akışı henüz proje/ürün anahtarları bekliyor. Firebase Analytics/Crashlytics olay bağlantıları eklendi; kullanıcı izni varsayılan kapalı ve Firebase projesi yapılandırılmadı. Ayrıntı: `docs/development/CURRENT_STATUS.md`, `docs/development/FIREBASE_ANALYTICS_V041.md`, `docs/releases/V0411_MATERIAL_UI_MIGRATION.md`.
+> **GÜNCEL DURUM (v0.41.2+45, 23 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. Material widget'ları standalone `material_ui` paketine taşındı (Dart tabanı 3.13). `lib`, `test` ve `integration_test` format denetimleri temiz. RevenueCat satın alma akışı henüz proje/ürün anahtarları bekliyor. Firebase Analytics/Crashlytics olay bağlantıları eklendi; kullanıcı izni varsayılan kapalı ve Firebase projesi yapılandırılmadı. Ayrıntı: `docs/development/CURRENT_STATUS.md`, `docs/development/FIREBASE_ANALYTICS_V041.md`, `docs/releases/V0411_MATERIAL_UI_MIGRATION.md`, `docs/releases/V0412_FORMATTING.md`.
 
 # OKIVA: Agent handoff and single-source project ledger
 
@@ -14,12 +14,12 @@
 - **30 locale choices** use Flutter ARB/gen_l10n with 84 keys. Key parity is checked; native linguistic review, RTL and small-screen QA remain required.
 - Market supports callback-gated rewarded helper-card grants and RevenueCat consumables. Purchases remain fail-closed until a RevenueCat public Android SDK key and matching products are configured; local claims do not provide cross-device recovery or refund reconciliation. Do not award fake ad rewards. Preserve performance, small memory footprint and first-tap arrow hit accuracy.
 
-## Current version and status (v0.41.1+44)
+## Current version and status (v0.41.2+45)
 - **1,500** level assets in 15 packs. Board-size ranges: 1-100 (6x6), 101-400 (7x7), 401-700 (8x8), 701-800 (9x9), 801-900 (10x10), 901-1250 (11x11), 1251-1500 (12x12).
 - Active mechanics include key/lock, ice, linked prerequisites, fixed and breakable stones, rotation, and synchronized two-arrow chains. Preserve all level IDs and progress/economy keys.
 - `assets/levels/validation_report.json` now summarizes all 1,500 levels. Independent Python solving passed 1,500/1,500 (24,034 states); Python replay proof also covers new levels 1001-1500.
 - `l10n/` and generated `lib/core/localization/generated/` contain 30 locales with 84 ARB keys. `strings.dart` is legacy and is not the runtime source of truth.
-- Verified on Flutter 3.47.0 / Dart 3.13.0: `flutter gen-l10n`, `flutter analyze`, 72 Flutter tests and `flutter build apk --debug` passed after the `material_ui` migration. The exact Flutter 3.50 SDK from the supplied analyzer output is not installed in this workspace. The build warns that `games_services` uses Kotlin Gradle Plugin, which Flutter plans to stop supporting in a future release. A physical-device integration smoke test tapped both members of the level 1001 synchronized group and verified both were removed. This does not verify broader gameplay/readability or production services.
+- Verified on Flutter 3.47.0 / Dart 3.13.0: `flutter gen-l10n`, `dart format lib test integration_test` (103 files, 0 remaining changes), `flutter analyze`, 72 Flutter tests and `flutter build apk --debug` passed after the `material_ui` migration and formatting alignment. The exact Flutter 3.50 SDK from the supplied analyzer output is not installed in this workspace. The build warns that `games_services` uses Kotlin Gradle Plugin, which Flutter plans to stop supporting in a future release. A physical-device integration smoke test tapped both members of the level 1001 synchronized group and verified both were removed. This does not verify broader gameplay/readability or production services.
 - RevenueCat `purchases_flutter` replaces direct `in_app_purchase`; product prices come from RevenueCat's non-subscription product query. No public key or live products are configured.
 - Firebase Analytics/Crashlytics are gated by an explicit opt-in, default-off consent. Firebase app options are supplied only through ignored local config; no Firebase project is configured.
 - App and test Material imports use `material_ui`; localization delegates use the new package at runtime. Dart minimum is 3.13. The generated localization file's deprecation is narrowly suppressed because the current upstream `gen-l10n` template still emits legacy delegates.
@@ -60,7 +60,7 @@
 | `tool/generate_levels.py`, `tool/analyze_difficulty.py` | generation and analysis |
 | `test/` | Dart and widget regression tests |
 
-## v0.41.1+44 current change log
+## v0.41.2+45 current change log
 - Replaced direct `in_app_purchase` / `MARKET_VERIFY_URL` billing with
   RevenueCat `purchases_flutter`; no API key or products are configured.
 - Added transaction-ID grant idempotency and a local card-capacity gate;
@@ -76,6 +76,8 @@
 - Migrated Material imports to `material_ui`, switched runtime localization
   delegates, and raised the minimum Dart SDK to 3.13. Full local tests/analyzer
   and Android debug build passed; Flutter 3.50 itself remains unverified here.
+- Aligned all 103 Dart files under `lib`, `test`, and `integration_test` with
+  the local Dart formatter; the read-only format gate now reports 0 changes.
 - Automated verification results and non-device blockers are in
   `docs/development/CURRENT_STATUS.md`.
 

@@ -5,7 +5,9 @@ void main() {
   test('Play Games is opt-in and never has fabricated IDs', () {
     expect(PlayGamesConfig.enabled, isFalse);
     expect(PlayGamesConfig.achievementIds.length, 10);
-    expect(PlayGamesConfig.achievementIds.values.every((id) => id.isEmpty),
-        isTrue);
+    expect(
+      PlayGamesConfig.achievementIds.values.every((id) => id.isEmpty),
+      isTrue,
+    );
   });
 }

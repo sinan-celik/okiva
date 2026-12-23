@@ -18,9 +18,11 @@ void main() {
     expect((await EconomyStore.load()).claims, contains('levels_10'));
   });
 
-  test('malformed economy record fails closed rather than resetting purchases',
-      () async {
-    SharedPreferences.setMockInitialValues({EconomyStore.key: '{invalid'});
-    expect(EconomyStore.load(), throwsFormatException);
-  });
+  test(
+    'malformed economy record fails closed rather than resetting purchases',
+    () async {
+      SharedPreferences.setMockInitialValues({EconomyStore.key: '{invalid'});
+      expect(EconomyStore.load(), throwsFormatException);
+    },
+  );
 }

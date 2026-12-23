@@ -1,9 +1,9 @@
-> **Current status (v0.41.1+44, 23 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. Firebase Analytics and Crashlytics event plumbing is prepared behind an explicit, default-off consent setting. Material widgets use the standalone `material_ui` package. No Firebase project is configured, so no telemetry is sent. See [current status](docs/development/CURRENT_STATUS.md), [Firebase setup and event contract](docs/development/FIREBASE_ANALYTICS_V041.md), and [v0.40 billing notes](docs/development/MARKET_BILLING_V040.md).
+> **Current status (v0.41.2+45, 23 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. Firebase Analytics and Crashlytics event plumbing is prepared behind an explicit, default-off consent setting. Material widgets use the standalone `material_ui` package. No Firebase project is configured, so no telemetry is sent. See [current status](docs/development/CURRENT_STATUS.md), [Firebase setup and event contract](docs/development/FIREBASE_ANALYTICS_V041.md), and [v0.40 billing notes](docs/development/MARKET_BILLING_V040.md).
 
-# OKIVA v0.41.1 | Fizosoft
+# OKIVA v0.41.2 | Fizosoft
 
 Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
-`com.fizosoft.okiva`. The current source version is `0.41.1+44`.
+`com.fizosoft.okiva`. The current source version is `0.41.2+45`.
 
 ## Current project snapshot
 
@@ -82,6 +82,15 @@ See [AGENTS.md](AGENTS.md) for handoff rules, [PROJECT_SPEC.md](docs/development
   on the available Flutter 3.47.0 / Dart 3.13.0 toolchain. The exact Flutter
   3.50 SDK from the reported analyzer output was not available for a rerun.
   See [the migration note](docs/releases/V0411_MATERIAL_UI_MIGRATION.md).
+
+## v0.41.2
+
+- Formatted all 103 Dart files under `lib`, `test`, and `integration_test` with
+  the project Flutter/Dart formatter.
+- `dart format --output=none --set-exit-if-changed lib test integration_test`
+  now passes with 0 changes; all 72 Flutter tests and `flutter analyze` pass,
+  and the Android debug APK builds successfully.
+- No gameplay, locale keys, saved data, or level assets changed.
 
 ## Historical v0.10.0 package snapshot
 

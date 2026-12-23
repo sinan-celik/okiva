@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:flutter/foundation.dart';
+
 import 'app_telemetry.dart';
 import '../core/config/ad_config.dart';
 import 'rewarded_ads.dart';
@@ -71,13 +73,17 @@ class AdMobRewardedAds implements RewardedAds {
       },
     );
     try {
-      await ad.show(onUserEarnedReward: (_, reward) {
-        earned = true;
-        unawaited(AppTelemetry.instance.logRewardedAdEarned(
-          rewardType: reward.type,
-          rewardAmount: reward.amount.toInt(),
-        ));
-      });
+      await ad.show(
+        onUserEarnedReward: (_, reward) {
+          earned = true;
+          unawaited(
+            AppTelemetry.instance.logRewardedAdEarned(
+              rewardType: reward.type,
+              rewardAmount: reward.amount.toInt(),
+            ),
+          );
+        },
+      );
     } catch (error, stackTrace) {
       debugPrint('Rewarded ad show failed: $error\n$stackTrace');
       finish();

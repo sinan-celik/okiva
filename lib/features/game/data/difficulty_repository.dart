@@ -1,9 +1,15 @@
 import 'dart:convert';
+
 import 'package:flutter/services.dart';
 
 class DifficultyRating {
-  const DifficultyRating(this.score, this.firstMoves, this.depth,
-      {this.breakActions = 0, this.rotateActions = 0});
+  const DifficultyRating(
+    this.score,
+    this.firstMoves,
+    this.depth, {
+    this.breakActions = 0,
+    this.rotateActions = 0,
+  });
   final double score;
   final int firstMoves;
   final int depth;
@@ -16,12 +22,12 @@ class DifficultyRating {
   int get tier => mechanicAdjustedScore < 16
       ? 1
       : mechanicAdjustedScore < 23
-          ? 2
-          : mechanicAdjustedScore < 32
-              ? 3
-              : mechanicAdjustedScore < 43
-                  ? 4
-                  : 5;
+      ? 2
+      : mechanicAdjustedScore < 32
+      ? 3
+      : mechanicAdjustedScore < 43
+      ? 4
+      : 5;
   String get band =>
       const ['starter', 'easy', 'medium', 'hard', 'expert'][tier - 1];
 }
@@ -30,8 +36,8 @@ class DifficultyRepository {
   const DifficultyRepository();
   Future<Map<int, DifficultyRating>> load() async {
     final json = jsonDecode(
-            await rootBundle.loadString('assets/levels/difficulty_report.json'))
-        as Map<String, dynamic>;
+      await rootBundle.loadString('assets/levels/difficulty_report.json'),
+    ) as Map<String, dynamic>;
     return {
       for (final item in json['levels'] as List<dynamic>)
         (item as Map<String, dynamic>)['id'] as int: DifficultyRating(

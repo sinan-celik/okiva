@@ -64,18 +64,23 @@ void main() {
     expect(purchases.canPurchase(HelpCard.eraser, currentBalance: 3), isFalse);
   });
 
-  test('configured products are disabled when the card balance is full',
-      () async {
-    final purchases = MarketPurchases.forTesting(
-      store: _FakeRevenueCatStore(),
-      apiKey: 'public-sdk-key',
-      supportsPlatform: () => true,
-    );
-    await purchases.start();
+  test(
+    'configured products are disabled when the card balance is full',
+    () async {
+      final purchases = MarketPurchases.forTesting(
+        store: _FakeRevenueCatStore(),
+        apiKey: 'public-sdk-key',
+        supportsPlatform: () => true,
+      );
+      await purchases.start();
 
-    expect(purchases.canPurchase(HelpCard.hint, currentBalance: 994), isTrue);
-    expect(purchases.canPurchase(HelpCard.hint, currentBalance: 995), isFalse);
-  });
+      expect(purchases.canPurchase(HelpCard.hint, currentBalance: 994), isTrue);
+      expect(
+        purchases.canPurchase(HelpCard.hint, currentBalance: 995),
+        isFalse,
+      );
+    },
+  );
 
   test('success is returned only after a deduplicated card grant', () async {
     final store = _FakeRevenueCatStore();
@@ -89,8 +94,10 @@ void main() {
     expect(await purchases.buy('hint'), isTrue);
     expect(await purchases.buy('hint'), isTrue);
     expect((await EconomyStore.load()).balance(HelpCard.hint), 8);
-    expect((await EconomyStore.load()).claims,
-        contains('revenuecat_transaction-123'));
+    expect(
+      (await EconomyStore.load()).claims,
+      contains('revenuecat_transaction-123'),
+    );
     expect(store.purchaseCalls, 2);
   });
 
@@ -108,26 +115,28 @@ void main() {
     expect((await EconomyStore.load()).balance(HelpCard.hint), 3);
   });
 
-  test('purchase is blocked when the local card balance is at capacity',
-      () async {
-    final preferences = await SharedPreferences.getInstance();
-    await preferences.setString(
-      EconomyStore.key,
-      EconomySnapshot(
-        {for (final card in HelpCard.values) card.name: 999},
-        <String>{},
-        {for (final card in HelpCard.values) card.name: 0},
-      ).encode(),
-    );
-    final store = _FakeRevenueCatStore();
-    final purchases = MarketPurchases.forTesting(
-      store: store,
-      apiKey: 'public-sdk-key',
-      supportsPlatform: () => true,
-    );
-    await purchases.start();
+  test(
+    'purchase is blocked when the local card balance is at capacity',
+    () async {
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.setString(
+        EconomyStore.key,
+        EconomySnapshot(
+          {for (final card in HelpCard.values) card.name: 999},
+          <String>{},
+          {for (final card in HelpCard.values) card.name: 0},
+        ).encode(),
+      );
+      final store = _FakeRevenueCatStore();
+      final purchases = MarketPurchases.forTesting(
+        store: store,
+        apiKey: 'public-sdk-key',
+        supportsPlatform: () => true,
+      );
+      await purchases.start();
 
-    expect(await purchases.buy('hint'), isFalse);
-    expect(store.purchaseCalls, 0);
-  });
+      expect(await purchases.buy('hint'), isFalse);
+      expect(store.purchaseCalls, 0);
+    },
+  );
 }

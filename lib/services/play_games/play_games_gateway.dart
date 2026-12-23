@@ -1,12 +1,15 @@
 import 'dart:io' show Platform;
+
 import 'package:flutter/foundation.dart';
 import 'package:games_services/games_services.dart';
 
 /// No credentials are embedded. PGS project ID and achievement IDs are
 /// configured in Play Console and supplied as compile-time public values.
 abstract final class PlayGamesConfig {
-  static const enabled =
-      bool.fromEnvironment('PLAY_GAMES_ENABLED', defaultValue: false);
+  static const enabled = bool.fromEnvironment(
+    'PLAY_GAMES_ENABLED',
+    defaultValue: false,
+  );
   static const achievementIds = <int, String>{
     1: String.fromEnvironment('PGS_ACH_1'),
     25: String.fromEnvironment('PGS_ACH_25'),
@@ -58,10 +61,13 @@ class GooglePlayGamesGateway implements PlayGamesGateway {
       for (final entry in PlayGamesConfig.achievementIds.entries) {
         if (completedCount >= entry.key && entry.value.isNotEmpty) {
           await Achievements.unlock(
-              achievement: Achievement(androidID: entry.value, iOSID: ''));
+            achievement: Achievement(androidID: entry.value, iOSID: ''),
+          );
         }
       }
-    } catch (_) {/* Offline and auth failures never affect local progress. */}
+    } catch (_) {
+      /* Offline and auth failures never affect local progress. */
+    }
   }
 
   @override
@@ -72,17 +78,20 @@ class GooglePlayGamesGateway implements PlayGamesGateway {
       final counts = <String, int>{
         'break': broken,
         'rotate': rotated,
-        'combo': combos
+        'combo': combos,
       };
       const thresholds = <String, int>{'break': 1, 'rotate': 3, 'combo': 2};
       for (final key in counts.keys) {
         final id = PlayGamesConfig.mechanicAchievementIds[key] ?? '';
         if (id.isNotEmpty && counts[key]! >= thresholds[key]!) {
           await Achievements.unlock(
-              achievement: Achievement(androidID: id, iOSID: ''));
+            achievement: Achievement(androidID: id, iOSID: ''),
+          );
         }
       }
-    } catch (_) {/* Offline does not affect local progress. */}
+    } catch (_) {
+      /* Offline does not affect local progress. */
+    }
   }
 
   @override

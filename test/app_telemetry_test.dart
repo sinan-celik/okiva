@@ -55,10 +55,7 @@ void main() {
   test('analytics and crash collection require explicit opt-in', () async {
     final backend = _FakeTelemetryBackend();
     final telemetry = AppTelemetry.forTesting(backend: backend, enabled: true);
-    await telemetry.updateUserContext(
-      appLanguage: 'zh_Hant',
-      country: 'tw',
-    );
+    await telemetry.updateUserContext(appLanguage: 'zh_Hant', country: 'tw');
     await telemetry.initialize();
 
     expect(backend.collectionStates, [false]);
@@ -68,10 +65,10 @@ void main() {
 
     await telemetry.setConsent(true);
     expect(backend.collectionStates, [false, true]);
-    expect(
-      backend.userProperties,
-      [('app_language', 'zh_Hant'), ('country', 'TW')],
-    );
+    expect(backend.userProperties, [
+      ('app_language', 'zh_Hant'),
+      ('country', 'TW'),
+    ]);
     await telemetry.logGameStart();
     expect(backend.events.single.$1, 'game_start');
 
@@ -80,8 +77,9 @@ void main() {
     expect(backend.collectionStates, [false, true, false]);
     expect(backend.events, hasLength(1));
     expect(
-      (await SharedPreferences.getInstance())
-          .getBool(AppTelemetry.consentPreferenceKey),
+      (await SharedPreferences.getInstance()).getBool(
+        AppTelemetry.consentPreferenceKey,
+      ),
       isFalse,
     );
   });
@@ -122,10 +120,7 @@ void main() {
       'reward_type': 'helper_card',
       'reward_amount': 1,
     });
-    expect(
-      backend.purchases,
-      [('okiva_hint_5', 'hint', 5, 1.99, 'USD')],
-    );
+    expect(backend.purchases, [('okiva_hint_5', 'hint', 5, 1.99, 'USD')]);
   });
 
   test('Firebase-disabled builds never initialize or send events', () async {

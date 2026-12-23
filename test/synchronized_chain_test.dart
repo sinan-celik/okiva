@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:okiva/features/game/domain/puzzle.dart';
@@ -10,24 +11,32 @@ void main() {
   const a = ArrowPiece(1, 0, 1, 1, 0, 2);
   const b = ArrowPiece(2, 0, 3, 1, 0, 2);
   test('touch either arrow removes both in one atomic move', () {
-    final game = PuzzleGame(const PuzzleLevel(1, 6, [
-      a,
-      b
-    ], chainGroups: [
-      [1, 2]
-    ]));
+    final game = PuzzleGame(
+      const PuzzleLevel(
+        1,
+        6,
+        [a, b],
+        chainGroups: [
+          [1, 2],
+        ],
+      ),
+    );
     expect(game.canMove(2), isTrue);
     expect(game.remove(2), isTrue);
     expect(game.remaining, isEmpty);
   });
   test('tapping either rendered member resolves to the same atomic move', () {
     for (final tap in [const Offset(40, 60), const Offset(40, 140)]) {
-      final game = PuzzleGame(const PuzzleLevel(1, 6, [
-        a,
-        b
-      ], chainGroups: [
-        [1, 2]
-      ]));
+      final game = PuzzleGame(
+        const PuzzleLevel(
+          1,
+          6,
+          [a, b],
+          chainGroups: [
+            [1, 2],
+          ],
+        ),
+      );
       final selected = ArrowHitTester.hit(game, tap, 240);
 
       expect(selected, isNotNull);
@@ -36,12 +45,14 @@ void main() {
     }
   });
   test('solver removes synchronized chain members in one action', () {
-    const level = PuzzleLevel(1, 6, [
-      a,
-      b
-    ], chainGroups: [
-      [1, 2]
-    ]);
+    const level = PuzzleLevel(
+      1,
+      6,
+      [a, b],
+      chainGroups: [
+        [1, 2],
+      ],
+    );
     final result = const PuzzleSolver().analyze(level);
     expect(result.status, SolveStatus.solved);
     expect(result.actions, [1]);
@@ -53,35 +64,48 @@ void main() {
   });
   test('one blocked member prevents both from moving', () {
     const blocker = ArrowPiece(3, 3, 3, 0, 1, 2);
-    final game = PuzzleGame(const PuzzleLevel(2, 6, [
-      a,
-      b,
-      blocker
-    ], chainGroups: [
-      [1, 2]
-    ]));
+    final game = PuzzleGame(
+      const PuzzleLevel(
+        2,
+        6,
+        [a, b, blocker],
+        chainGroups: [
+          [1, 2],
+        ],
+      ),
+    );
     expect(game.canMove(1), isFalse);
     expect(game.remove(1), isFalse);
     expect(game.remaining.length, 3);
   });
   test('invalid or overlapping groups are rejected', () {
     expect(
-        () => PuzzleGame(const PuzzleLevel(3, 6, [
-              a,
-              b
-            ], chainGroups: [
-              [1, 2],
-              [1, 2]
-            ])),
-        throwsFormatException);
+      () => PuzzleGame(
+        const PuzzleLevel(
+          3,
+          6,
+          [a, b],
+          chainGroups: [
+            [1, 2],
+            [1, 2],
+          ],
+        ),
+      ),
+      throwsFormatException,
+    );
     expect(
-        () => PuzzleGame(const PuzzleLevel(4, 6, [
-              a,
-              b
-            ], chainGroups: [
-              [1]
-            ])),
-        throwsFormatException);
+      () => PuzzleGame(
+        const PuzzleLevel(
+          4,
+          6,
+          [a, b],
+          chainGroups: [
+            [1],
+          ],
+        ),
+      ),
+      throwsFormatException,
+    );
   });
 
   test('Dart game rules solve every shipped chain-enabled level', () async {
@@ -115,13 +139,19 @@ void main() {
       expect(result.status, SolveStatus.solved, reason: 'level $id');
       final game = PuzzleGame(level);
       for (final action in result.actions) {
-        expect(game.remaining.containsKey(action), isTrue,
-            reason: 'level $id action $action');
+        expect(
+          game.remaining.containsKey(action),
+          isTrue,
+          reason: 'level $id action $action',
+        );
         if (game.isFrozen(action)) {
           expect(game.thaw(action), isTrue, reason: 'level $id thaw $action');
         } else {
-          expect(game.remove(action), isTrue,
-              reason: 'level $id remove $action');
+          expect(
+            game.remove(action),
+            isTrue,
+            reason: 'level $id remove $action',
+          );
         }
       }
       expect(game.isComplete, isTrue, reason: 'level $id');

@@ -1,17 +1,19 @@
 import 'dart:convert';
 import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 
 class ArrowPiece {
   const ArrowPiece(this.id, this.x, this.y, this.dx, this.dy, this.length);
   final int id, x, y, dx, dy, length;
   factory ArrowPiece.fromJson(Map<String, dynamic> j) => ArrowPiece(
-      j['id'] as int,
-      j['x'] as int,
-      j['y'] as int,
-      j['dx'] as int,
-      j['dy'] as int,
-      j['length'] as int);
+    j['id'] as int,
+    j['x'] as int,
+    j['y'] as int,
+    j['dx'] as int,
+    j['dy'] as int,
+    j['length'] as int,
+  );
   Iterable<(int, int)> get cells sync* {
     for (var i = 0; i < length; i++) {
       yield (x + dx * i, y + dy * i);
@@ -24,11 +26,12 @@ class PuzzleLevel {
   final int id, size;
   final List<ArrowPiece> pieces;
   factory PuzzleLevel.fromJson(Map<String, dynamic> j) => PuzzleLevel(
-      j['id'] as int,
-      j['size'] as int,
-      (j['pieces'] as List)
-          .map((p) => ArrowPiece.fromJson(p as Map<String, dynamic>))
-          .toList());
+    j['id'] as int,
+    j['size'] as int,
+    (j['pieces'] as List)
+        .map((p) => ArrowPiece.fromJson(p as Map<String, dynamic>))
+        .toList(),
+  );
 }
 
 // Board coordinates are cell centers. Strokes have radius 0.11 cells,
@@ -46,10 +49,12 @@ class _Point {
 class CollisionGeometry {
   static const clearance = 0.22;
   static (_Point, _Point) segment(ArrowPiece p) => (
-        _Point(p.x.toDouble(), p.y.toDouble()),
-        _Point((p.x + p.dx * (p.length - 1)).toDouble(),
-            (p.y + p.dy * (p.length - 1)).toDouble())
-      );
+    _Point(p.x.toDouble(), p.y.toDouble()),
+    _Point(
+      (p.x + p.dx * (p.length - 1)).toDouble(),
+      (p.y + p.dy * (p.length - 1)).toDouble(),
+    ),
+  );
 
   static double _pointDistance(_Point p, _Point a, _Point b) {
     final v = b - a;
@@ -103,11 +108,13 @@ class PuzzleGame {
           p.dx.abs() > 1 ||
           p.dy.abs() > 1 ||
           (p.dx == 0 && p.dy == 0) ||
-          p.cells.any((c) =>
-              c.$1 < 0 ||
-              c.$1 >= level.size ||
-              c.$2 < 0 ||
-              c.$2 >= level.size)) {
+          p.cells.any(
+            (c) =>
+                c.$1 < 0 ||
+                c.$1 >= level.size ||
+                c.$2 < 0 ||
+                c.$2 >= level.size,
+          )) {
         throw FormatException('Invalid arrow ${p.id} in level ${level.id}');
       }
     }
@@ -125,8 +132,10 @@ class PuzzleGame {
   bool canMove(int id) {
     final p = remaining[id];
     if (p == null) return false;
-    return !remaining.values.any((other) =>
-        other.id != id && CollisionGeometry.exitBlocked(p, other, level.size));
+    return !remaining.values.any(
+      (other) =>
+          other.id != id && CollisionGeometry.exitBlocked(p, other, level.size),
+    );
   }
 
   bool remove(int id) {

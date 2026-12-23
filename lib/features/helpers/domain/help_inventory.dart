@@ -12,11 +12,12 @@ class HelpInventory {
     final state = await EconomyStore.load();
     return HelpInventory._({
       for (final card in HelpCard.values)
-        card: state.balance(card) +
+        card:
+            state.balance(card) +
             (AchievementRewards.totalGranted(card, state.claims) -
                     state.used(card))
                 .clamp(0, 999)
-                .toInt()
+                .toInt(),
     });
   }
 
@@ -25,7 +26,8 @@ class HelpInventory {
   Future<bool> consume(HelpCard card) async {
     final saved = await EconomyStore.update((state) {
       final base = state.balance(card);
-      final bonus = AchievementRewards.totalGranted(card, state.claims) -
+      final bonus =
+          AchievementRewards.totalGranted(card, state.claims) -
           state.used(card);
       if (base + bonus <= 0) return false;
       if (base > 0) {

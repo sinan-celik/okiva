@@ -1,6 +1,8 @@
 import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:okiva/core/config/game_config.dart';
+
 import '../domain/puzzle.dart';
 
 class LevelRepository {
@@ -25,8 +27,9 @@ class LevelRepository {
           jsonDecode(await rootBundle.loadString(name)) as Map<String, dynamic>;
       return {
         for (final item in data['levels'] as List<dynamic>)
-          (item as Map<String, dynamic>)['id'] as int:
-              PuzzleLevel.fromJson(item),
+          (item as Map<String, dynamic>)['id'] as int: PuzzleLevel.fromJson(
+            item,
+          ),
       };
     } catch (_) {
       // Failed loads must be retryable, not cached forever.

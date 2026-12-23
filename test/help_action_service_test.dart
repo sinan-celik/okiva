@@ -20,8 +20,12 @@ void main() {
     final game = PuzzleGame(const PuzzleLevel(1, 6, []));
     final inventory = await HelpInventory.load();
     final before = inventory.count(HelpCard.eraser);
-    final result =
-        await HelpActionService.apply(game, inventory, HelpCard.eraser, 999);
+    final result = await HelpActionService.apply(
+      game,
+      inventory,
+      HelpCard.eraser,
+      999,
+    );
     expect(result.status, HelpActionStatus.noTarget);
     expect((await HelpInventory.load()).count(HelpCard.eraser), before);
   });

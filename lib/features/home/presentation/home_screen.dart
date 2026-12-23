@@ -1,4 +1,5 @@
 import 'package:okiva/core/config/game_config.dart';
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -49,15 +50,15 @@ class _HomeScreenState extends State<HomeScreen>
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
     setState(() {
-      _level =
-          (prefs.getInt('level') ?? 1).clamp(1, GameConfig.levelCount).toInt();
+      _level = (prefs.getInt('level') ?? 1)
+          .clamp(1, GameConfig.levelCount)
+          .toInt();
     });
   }
 
   Future<void> _play() async {
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute(builder: (_) => const GameScreen()),
-    );
+    await Navigator.of(context)
+        .push<void>(MaterialPageRoute(builder: (_) => const GameScreen()));
     if (!mounted) return;
     await GameAudio.instance.playTrack('menu.wav');
     await _refresh();
@@ -181,50 +182,77 @@ class _HomeScreenState extends State<HomeScreen>
           onPressed: _play,
         ),
         const SizedBox(height: 12),
-        Row(children: [
-          Expanded(
+        Row(
+          children: [
+            Expanded(
               child: _settingButton(
-                  Icons.grid_view_rounded, AppLocalizations.of(context).levels,
-                  () async {
-            await Navigator.push(context,
-                MaterialPageRoute<void>(builder: (_) => const LevelsScreen()));
-            if (mounted) await _refresh();
-          })),
-          const SizedBox(width: 12),
-          Expanded(
-              child: _settingButton(Icons.emoji_events_rounded,
-                  AppLocalizations.of(context).achievements, () async {
-            await Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                    builder: (_) => const AchievementsScreen()));
-            if (mounted) await _refresh();
-          })),
-        ]),
+                Icons.grid_view_rounded,
+                AppLocalizations.of(context).levels,
+                () async {
+                  await Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => const LevelsScreen(),
+                    ),
+                  );
+                  if (mounted) await _refresh();
+                },
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _settingButton(
+                Icons.emoji_events_rounded,
+                AppLocalizations.of(context).achievements,
+                () async {
+                  await Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AchievementsScreen(),
+                    ),
+                  );
+                  if (mounted) await _refresh();
+                },
+              ),
+            ),
+          ],
+        ),
         const SizedBox(height: 12),
         _settingButton(
-            Icons.storefront_rounded, AppLocalizations.of(context).marketTitle,
-            () {
-          Navigator.push(
+          Icons.storefront_rounded,
+          AppLocalizations.of(context).marketTitle,
+          () {
+            Navigator.push(
               context,
               MaterialPageRoute<void>(
-                  builder: (_) => const OkivaMarketScreen()));
-        }),
+                builder: (_) => const OkivaMarketScreen(),
+              ),
+            );
+          },
+        ),
         const SizedBox(height: 12),
         _settingButton(
-            Icons.menu_book_rounded, AppLocalizations.of(context).howToPlay,
-            () {
-          Navigator.push(context,
-              MaterialPageRoute<void>(builder: (_) => const HowToPlayScreen()));
-        }),
+          Icons.menu_book_rounded,
+          AppLocalizations.of(context).howToPlay,
+          () {
+            Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => const HowToPlayScreen()),
+            );
+          },
+        ),
         const SizedBox(height: 12),
         _settingButton(
-            Icons.tune_rounded, AppLocalizations.of(context).settings,
-            () async {
-          await Navigator.push(context,
-              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
-          if (mounted) await _refresh();
-        }),
+          Icons.tune_rounded,
+          AppLocalizations.of(context).settings,
+          () async {
+            await Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+            );
+            if (mounted) await _refresh();
+          },
+        ),
         const SizedBox(height: 18),
         Text(
           'OKIVA  •  ${GameConfig.levelCount}  •  8',
@@ -297,20 +325,29 @@ class _HeroArrows extends StatelessWidget {
             const Positioned(
               left: 27,
               top: 26,
-              child: Icon(Icons.north_east_rounded,
-                  color: Palette.violet, size: 128),
+              child: Icon(
+                Icons.north_east_rounded,
+                color: Palette.violet,
+                size: 128,
+              ),
             ),
             const Positioned(
               right: 15,
               bottom: 18,
-              child: Icon(Icons.south_west_rounded,
-                  color: Palette.aqua, size: 102),
+              child: Icon(
+                Icons.south_west_rounded,
+                color: Palette.aqua,
+                size: 102,
+              ),
             ),
             const Positioned(
               right: 23,
               top: 32,
-              child: Icon(Icons.auto_awesome_rounded,
-                  color: Palette.yellow, size: 36),
+              child: Icon(
+                Icons.auto_awesome_rounded,
+                color: Palette.yellow,
+                size: 36,
+              ),
             ),
             const Positioned(
               left: 37,

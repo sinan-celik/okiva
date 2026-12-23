@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:okiva/core/config/game_config.dart';
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -22,11 +24,12 @@ import 'arrow_hit_tester.dart';
 import 'board_painter.dart';
 
 class GameScreen extends StatefulWidget {
-  const GameScreen(
-      {super.key,
-      this.repository = const LevelRepository(),
-      this.ads,
-      this.initialLevel});
+  const GameScreen({
+    super.key,
+    this.repository = const LevelRepository(),
+    this.ads,
+    this.initialLevel,
+  });
 
   final LevelRepository repository;
   final RewardedAds? ads;
@@ -61,9 +64,13 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     _movement = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 300));
+      vsync: this,
+      duration: const Duration(milliseconds: 300),
+    );
     _celebration = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 680));
+      vsync: this,
+      duration: const Duration(milliseconds: 680),
+    );
     GameAudio.instance.playTrack('game.wav');
     unawaited(AppTelemetry.instance.logGameStart());
     AchievementRewards.balanceRevision.addListener(_refreshInventory);
@@ -76,9 +83,11 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     _reducedMotion = prefs.getBool('reducedMotion') ?? false;
     if (!mounted) return;
     setState(() => _inventory = inventory);
-    await _load((widget.initialLevel ?? prefs.getInt('level') ?? 1)
-        .clamp(1, GameConfig.levelCount)
-        .toInt());
+    await _load(
+      (widget.initialLevel ?? prefs.getInt('level') ?? 1)
+          .clamp(1, GameConfig.levelCount)
+          .toInt(),
+    );
   }
 
   Future<void> _refreshInventory() async {
@@ -141,8 +150,9 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
       final text = message;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted)
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: Text(text), duration: const Duration(seconds: 6)));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(text), duration: const Duration(seconds: 6)),
+          );
       });
     }
   }
@@ -188,8 +198,10 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
         _blocked = id;
         _highlight = null;
       });
-      await _movement.animateTo(1,
-          duration: Duration(milliseconds: _reducedMotion ? 70 : 210));
+      await _movement.animateTo(
+        1,
+        duration: Duration(milliseconds: _reducedMotion ? 70 : 210),
+      );
       if (!mounted) return;
       _movement.reset();
       setState(() {
@@ -208,9 +220,11 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
       _moving = id;
       _highlight = null;
     });
-    await _movement.animateTo(1,
-        duration: Duration(milliseconds: _reducedMotion ? 90 : 300),
-        curve: Curves.easeInCubic);
+    await _movement.animateTo(
+      1,
+      duration: Duration(milliseconds: _reducedMotion ? 90 : 300),
+      curve: Curves.easeInCubic,
+    );
     if (!mounted) return;
     game.remove(id); // Atomic removal of all arrows in a synchronized chain.
     _revision++;
@@ -227,7 +241,8 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     if (game == null ||
         inventory == null ||
         _actionLocked ||
-        inventory.count(card) <= 0) return;
+        inventory.count(card) <= 0)
+      return;
     if (card == HelpCard.hint) {
       _showHint();
       return;
@@ -295,25 +310,32 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     final game = _game;
     if (game == null || !game.isComplete) return;
     GameAudio.instance.effect('win.wav');
-    await _celebration.animateTo(1,
-        duration: Duration(milliseconds: _reducedMotion ? 120 : 680));
+    await _celebration.animateTo(
+      1,
+      duration: Duration(milliseconds: _reducedMotion ? 120 : 680),
+    );
     if (!mounted) return;
     if (!GameConfig.adminEnabled) {
-      await _progress.complete(_level,
-          usedBreakable: _brokeStoneThisLevel, usedRotation: _rotatedThisLevel);
+      await _progress.complete(
+        _level,
+        usedBreakable: _brokeStoneThisLevel,
+        usedRotation: _rotatedThisLevel,
+      );
     }
     if (!mounted) return;
     await showDialog<void>(
-        context: context,
-        builder: (dialog) => AlertDialog(
-              title: Text(AppLocalizations.of(context).winTitle),
-              content: Text(AppLocalizations.of(context).winBody('$_level')),
-              actions: [
-                TextButton(
-                    onPressed: () => Navigator.pop(dialog),
-                    child: Text(AppLocalizations.of(context).continueButton))
-              ],
-            ));
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(AppLocalizations.of(context).winTitle),
+        content: Text(AppLocalizations.of(context).winBody('$_level')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog),
+            child: Text(AppLocalizations.of(context).continueButton),
+          ),
+        ],
+      ),
+    );
     if (!mounted) return;
     if (_level == GameConfig.levelCount) {
       Navigator.pop(context);
@@ -331,11 +353,12 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
         content: Text(AppLocalizations.of(context).noLivesBody),
         actions: [
           TextButton(
-              onPressed: () {
-                Navigator.pop(dialog);
-                _load(_level);
-              },
-              child: Text(AppLocalizations.of(context).restart)),
+            onPressed: () {
+              Navigator.pop(dialog);
+              _load(_level);
+            },
+            child: Text(AppLocalizations.of(context).restart),
+          ),
           FilledButton(
             onPressed: (widget.ads ?? AdMobRewardedAds.instance).isReady
                 ? () async {
@@ -374,57 +397,74 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     final side = math.min(screen.width - 36, screen.height * .45);
     return Scaffold(
       body: SafeArea(
-        child: Stack(children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-            child: Column(children: [
-              _header(),
-              const SizedBox(height: 14),
-              _instruction(),
-              const Spacer(),
-              if (_loading) const CircularProgressIndicator(),
-              if (_error != null)
-                Text(_error!, style: TextStyle(color: Palette.coral)),
-              if (!_loading && game != null) _board(game, side),
-              const Spacer(),
-              _stats(game),
-              const SizedBox(height: 10),
-              _helpBar(),
-              const SizedBox(height: 10),
-            ]),
-          ),
-          if (_activeHelp != null)
-            Positioned(
-              left: 18,
-              right: 18,
-              top: 110,
-              child: _activeHelpBanner(),
+        child: Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              child: Column(
+                children: [
+                  _header(),
+                  const SizedBox(height: 14),
+                  _instruction(),
+                  const Spacer(),
+                  if (_loading) const CircularProgressIndicator(),
+                  if (_error != null)
+                    Text(_error!, style: TextStyle(color: Palette.coral)),
+                  if (!_loading && game != null) _board(game, side),
+                  const Spacer(),
+                  _stats(game),
+                  const SizedBox(height: 10),
+                  _helpBar(),
+                  const SizedBox(height: 10),
+                ],
+              ),
             ),
-        ]),
+            if (_activeHelp != null)
+              Positioned(
+                left: 18,
+                right: 18,
+                top: 110,
+                child: _activeHelpBanner(),
+              ),
+          ],
+        ),
       ),
     );
   }
 
   Widget _header() {
-    return Row(children: [
-      _iconButton(Icons.arrow_back_rounded, () => Navigator.pop(context)),
-      const Spacer(),
-      Column(children: [
-        Text('OKIVA',
-            style: TextStyle(
+    return Row(
+      children: [
+        _iconButton(Icons.arrow_back_rounded, () => Navigator.pop(context)),
+        const Spacer(),
+        Column(
+          children: [
+            Text(
+              'OKIVA',
+              style: TextStyle(
                 color: Surfaces.muted(context),
                 fontSize: 12,
                 letterSpacing: 2,
-                fontWeight: FontWeight.w800)),
-        Text("${AppLocalizations.of(context).level} $_level",
-            style: TextStyle(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            Text(
+              "${AppLocalizations.of(context).level} $_level",
+              style: TextStyle(
                 color: Surfaces.ink(context),
                 fontSize: 22,
-                fontWeight: FontWeight.w900)),
-      ]),
-      const Spacer(),
-      _iconButton(Icons.refresh_rounded, _loading ? null : () => _load(_level)),
-    ]);
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
+        ),
+        const Spacer(),
+        _iconButton(
+          Icons.refresh_rounded,
+          _loading ? null : () => _load(_level),
+        ),
+      ],
+    );
   }
 
   Widget _iconButton(IconData icon, VoidCallback? action) {
@@ -435,7 +475,10 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
         borderRadius: BorderRadius.circular(16),
         onTap: action,
         child: SizedBox(
-            width: 48, height: 48, child: Icon(icon, color: Palette.navy)),
+          width: 48,
+          height: 48,
+          child: Icon(icon, color: Palette.navy),
+        ),
       ),
     );
   }
@@ -444,17 +487,25 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
       decoration: BoxDecoration(
-          color: Surfaces.accentPanel(context),
-          borderRadius: BorderRadius.circular(20)),
-      child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Icon(Icons.touch_app_rounded, color: Palette.violet, size: 20),
-        SizedBox(width: 8),
-        Flexible(
-            child: Text(AppLocalizations.of(context).instructions,
-                style: TextStyle(
-                    color: Surfaces.ink(context),
-                    fontWeight: FontWeight.w700))),
-      ]),
+        color: Surfaces.accentPanel(context),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.touch_app_rounded, color: Palette.violet, size: 20),
+          SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              AppLocalizations.of(context).instructions,
+              style: TextStyle(
+                color: Surfaces.ink(context),
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -467,137 +518,207 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
       child: Material(
         color: const Color(0xFFFFF0C8),
         borderRadius: BorderRadius.circular(16),
-        child: Row(children: [
-          const SizedBox(width: 12),
-          Expanded(
-              child: Text('$title: ${AppLocalizations.of(context).tapTarget}',
-                  style: TextStyle(
-                      color: Surfaces.ink(context),
-                      fontWeight: FontWeight.w700))),
-          TextButton(
+        child: Row(
+          children: [
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                '$title: ${AppLocalizations.of(context).tapTarget}',
+                style: TextStyle(
+                  color: Surfaces.ink(context),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            TextButton(
               onPressed: () => setState(() => _activeHelp = null),
-              child: Text(AppLocalizations.of(context).cancel)),
-        ]),
+              child: Text(AppLocalizations.of(context).cancel),
+            ),
+          ],
+        ),
       ),
     );
   }
 
   Widget _board(PuzzleGame game, double side) {
     return Center(
-        child: SizedBox(
-      width: side,
-      height: side,
-      child: Listener(
-        behavior: HitTestBehavior.opaque,
-        onPointerDown: (event) {
-          final cell = side / game.level.size;
-          final stone =
-              (event.localPosition.dx ~/ cell, event.localPosition.dy ~/ cell);
-          final center = Offset((stone.$1 + .5) * cell, (stone.$2 + .5) * cell);
-          if (!_actionLocked &&
-              _activeHelp == null &&
-              game.isBreakableIntact(stone) &&
-              (event.localPosition - center).distance < cell * .40) {
-            final wasCracked = game.crackedStones.contains(stone);
-            setState(() {
-              game.hitBreakable(stone);
-              _revision++;
-            });
-            if (wasCracked && game.destroyedStones.contains(stone)) {
-              _brokeStoneThisLevel = true;
-              unawaited(_progress.recordMechanic(_level, 'break'));
+      child: SizedBox(
+        width: side,
+        height: side,
+        child: Listener(
+          behavior: HitTestBehavior.opaque,
+          onPointerDown: (event) {
+            final cell = side / game.level.size;
+            final stone = (
+              event.localPosition.dx ~/ cell,
+              event.localPosition.dy ~/ cell,
+            );
+            final center = Offset(
+              (stone.$1 + .5) * cell,
+              (stone.$2 + .5) * cell,
+            );
+            if (!_actionLocked &&
+                _activeHelp == null &&
+                game.isBreakableIntact(stone) &&
+                (event.localPosition - center).distance < cell * .40) {
+              final wasCracked = game.crackedStones.contains(stone);
+              setState(() {
+                game.hitBreakable(stone);
+                _revision++;
+              });
+              if (wasCracked && game.destroyedStones.contains(stone)) {
+                _brokeStoneThisLevel = true;
+                unawaited(_progress.recordMechanic(_level, 'break'));
+              }
+              GameAudio.instance.effect('move.wav');
+            } else {
+              final id = ArrowHitTester.hit(game, event.localPosition, side);
+              if (id != null) _select(id);
             }
-            GameAudio.instance.effect('move.wav');
-          } else {
-            final id = ArrowHitTester.hit(game, event.localPosition, side);
-            if (id != null) _select(id);
-          }
-        },
-        child: Stack(fit: StackFit.expand, children: [
-          RepaintBoundary(
-              child: CustomPaint(
-                  painter: BoardPainter(game, _moving, _blocked, _highlight,
-                      _movement, _revision))),
-          IgnorePointer(
-              child: RepaintBoundary(
-                  child:
-                      CustomPaint(painter: CelebrationPainter(_celebration)))),
-        ]),
+          },
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              RepaintBoundary(
+                child: CustomPaint(
+                  painter: BoardPainter(
+                    game,
+                    _moving,
+                    _blocked,
+                    _highlight,
+                    _movement,
+                    _revision,
+                  ),
+                ),
+              ),
+              IgnorePointer(
+                child: RepaintBoundary(
+                  child: CustomPaint(painter: CelebrationPainter(_celebration)),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
-    ));
+    );
   }
 
   Widget _stats(PuzzleGame? game) {
-    return Row(children: [
-      Expanded(
-          child: _stat(AppLocalizations.of(context).remaining,
-              '${game?.remaining.length ?? 0}', Palette.aqua)),
-      const SizedBox(width: 12),
-      Expanded(
-          child: _stat(AppLocalizations.of(context).lives,
-              _level <= 20 ? '∞' : '$_lives / 7', Palette.coral)),
-    ]);
+    return Row(
+      children: [
+        Expanded(
+          child: _stat(
+            AppLocalizations.of(context).remaining,
+            '${game?.remaining.length ?? 0}',
+            Palette.aqua,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _stat(
+            AppLocalizations.of(context).lives,
+            _level <= 20 ? '∞' : '$_lives / 7',
+            Palette.coral,
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _stat(String label, String value, Color color) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
-          color: Surfaces.panel(context),
-          borderRadius: BorderRadius.circular(18)),
-      child: Column(children: [
-        Text(label,
+        color: Surfaces.panel(context),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        children: [
+          Text(
+            label,
             style: TextStyle(
-                fontSize: 11,
-                letterSpacing: 1,
-                color: Surfaces.muted(context),
-                fontWeight: FontWeight.w800)),
-        const SizedBox(height: 3),
-        Text(value,
+              fontSize: 11,
+              letterSpacing: 1,
+              color: Surfaces.muted(context),
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            value,
             style: TextStyle(
-                fontSize: 24, color: color, fontWeight: FontWeight.w900)),
-      ]),
+              fontSize: 24,
+              color: color,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _helpBar() {
     final inventory = _inventory;
-    return Row(children: [
-      _helpButton(
-          '💡', AppLocalizations.of(context).hint, HelpCard.hint, inventory),
-      const SizedBox(width: 7),
-      _helpButton('🪄', AppLocalizations.of(context).eraser, HelpCard.eraser,
-          inventory),
-      const SizedBox(width: 7),
-      _helpButton('↗', AppLocalizations.of(context).clear, HelpCard.pathClearer,
-          inventory),
-    ]);
+    return Row(
+      children: [
+        _helpButton(
+          '💡',
+          AppLocalizations.of(context).hint,
+          HelpCard.hint,
+          inventory,
+        ),
+        const SizedBox(width: 7),
+        _helpButton(
+          '🪄',
+          AppLocalizations.of(context).eraser,
+          HelpCard.eraser,
+          inventory,
+        ),
+        const SizedBox(width: 7),
+        _helpButton(
+          '↗',
+          AppLocalizations.of(context).clear,
+          HelpCard.pathClearer,
+          inventory,
+        ),
+      ],
+    );
   }
 
   Widget _helpButton(
-      String symbol, String label, HelpCard card, HelpInventory? inventory) {
+    String symbol,
+    String label,
+    HelpCard card,
+    HelpInventory? inventory,
+  ) {
     final count = inventory?.count(card) ?? 0;
     return Expanded(
-        child: Material(
-      color: _activeHelp == card ? Palette.lilac : Colors.white,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
+      child: Material(
+        color: _activeHelp == card ? Palette.lilac : Colors.white,
         borderRadius: BorderRadius.circular(16),
-        onTap: count > 0 && !_actionLocked ? () => _useHelp(card) : null,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
-          child: Column(children: [
-            Text(symbol, style: TextStyle(fontSize: 21)),
-            const SizedBox(height: 3),
-            Text('$label ×$count',
-                textAlign: TextAlign.center,
-                style: TextStyle(
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: count > 0 && !_actionLocked ? () => _useHelp(card) : null,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
+            child: Column(
+              children: [
+                Text(symbol, style: TextStyle(fontSize: 21)),
+                const SizedBox(height: 3),
+                Text(
+                  '$label ×$count',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
                     fontSize: 12,
                     color: Surfaces.ink(context),
-                    fontWeight: FontWeight.w700)),
-          ]),
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
-    ));
+    );
   }
 }

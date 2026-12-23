@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:okiva/core/localization/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+
 import '../core/localization/localization_delegates.dart';
 import '../core/settings/app_preferences.dart';
 import '../core/theme/palette.dart';
@@ -30,11 +31,13 @@ class _OkivaAppState extends State<OkivaApp> {
         final language = locale.scriptCode == null
             ? locale.languageCode
             : '${locale.languageCode}_${locale.scriptCode}';
-        unawaited(AppTelemetry.instance.updateUserContext(
-          appLanguage: language,
-          country:
-              WidgetsBinding.instance.platformDispatcher.locale.countryCode,
-        ));
+        unawaited(
+          AppTelemetry.instance.updateUserContext(
+            appLanguage: language,
+            country:
+                WidgetsBinding.instance.platformDispatcher.locale.countryCode,
+          ),
+        );
         return MaterialApp(
           title: 'Okiva',
           debugShowCheckedModeBanner: false,
@@ -51,11 +54,13 @@ class _OkivaAppState extends State<OkivaApp> {
             useMaterial3: true,
             scaffoldBackgroundColor: const Color(0xFF101528),
             colorScheme: ColorScheme.fromSeed(
-                seedColor: const Color(0xFFA997FF),
-                brightness: Brightness.dark),
+              seedColor: const Color(0xFFA997FF),
+              brightness: Brightness.dark,
+            ),
             cardColor: const Color(0xFF252B45),
-            dialogTheme:
-                const DialogThemeData(backgroundColor: Color(0xFF252B45)),
+            dialogTheme: const DialogThemeData(
+              backgroundColor: Color(0xFF252B45),
+            ),
           ),
           home: const HomeScreen(),
         );

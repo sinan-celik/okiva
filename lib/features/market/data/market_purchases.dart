@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+
 import '../../helpers/domain/help_card.dart';
 import '../../../services/app_telemetry.dart';
 import 'market_grants.dart';
@@ -52,7 +54,8 @@ class MarketPurchases {
         !_supportsPlatform() ||
         _apiKey.trim().isEmpty ||
         (kReleaseMode && _apiKey.startsWith('test_')) ||
-        (_configured && _products.length == productCards.length)) return;
+        (_configured && _products.length == productCards.length))
+      return;
     _starting = true;
     try {
       if (!_configured) {
@@ -70,7 +73,8 @@ class MarketPurchases {
       revision.value++;
     } catch (error, stackTrace) {
       debugPrint(
-          'RevenueCat market initialization failed: $error\n$stackTrace');
+        'RevenueCat market initialization failed: $error\n$stackTrace',
+      );
     } finally {
       _starting = false;
     }
@@ -117,24 +121,30 @@ class MarketPurchases {
         return false;
       }
       final receiptKey = 'revenuecat_${transaction.identifier}';
-      final granted =
-          await MarketGrants.grantOnce(receiptKey, card, productCount);
+      final granted = await MarketGrants.grantOnce(
+        receiptKey,
+        card,
+        productCount,
+      );
       final alreadyGranted =
           !granted && (await EconomyStore.load()).claims.contains(receiptKey);
       if (!granted && !alreadyGranted) {
         debugPrint(
-            'RevenueCat transaction was purchased but the local grant failed.');
+          'RevenueCat transaction was purchased but the local grant failed.',
+        );
         return false;
       }
       if (granted) {
         final product = _products[productId]!;
-        unawaited(AppTelemetry.instance.logPurchase(
-          productId: productId,
-          cardType: card.name,
-          quantity: productCount,
-          value: product.price,
-          currency: product.currencyCode,
-        ));
+        unawaited(
+          AppTelemetry.instance.logPurchase(
+            productId: productId,
+            cardType: card.name,
+            quantity: productCount,
+            value: product.price,
+            currency: product.currencyCode,
+          ),
+        );
       }
       revision.value++;
       return true;

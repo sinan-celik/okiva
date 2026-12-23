@@ -1,6 +1,6 @@
 # OKIVA: authoritative current project status
 
-**Source version:** `0.41.1+44` (23 December 2026). The package version is
+**Source version:** `0.41.2+45` (23 December 2026). The package version is
 defined in `pubspec.yaml`. Historical release notes describe their own versions;
 this file is the current status authority.
 
@@ -17,11 +17,8 @@ this file is the current status authority.
   environment is not installed here; verification used Flutter 3.47.0 / Dart
   3.13.0. The build warns that `games_services` uses the Kotlin Gradle Plugin,
   which Flutter plans to stop supporting in a future release.
-- Changed Dart files were formatted with the workspace Dart formatter. The
-  local Dart 3.13 CLI's read-only format check still reports style differences
-  (16 migrated files; 55 files across the workspace); no unrelated project-wide
-  reformat was applied. Recheck formatting with the same SDK/formatter used by
-  the Flutter 3.50 environment.
+- `dart format lib test integration_test` formatted 55 files. The required
+  read-only check then passed: **103 files, 0 changes**.
 - A physical device integration smoke test passed on a Samsung SM A546E
   (Android 16 / API 36), including both tap targets in the level 1001
   synchronized pair. This is a focused gameplay test, not broad device QA.

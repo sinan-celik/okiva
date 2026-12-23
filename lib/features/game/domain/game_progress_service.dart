@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import '../../progress/data/progress_repository.dart';
 import '../../../services/play_games/play_games_gateway.dart';
 
@@ -13,8 +14,11 @@ class GameProgressService {
   Future<void> recordMechanic(int level, String mechanic) =>
       repository.recordMechanic(level, mechanic);
 
-  Future<void> complete(int level,
-      {required bool usedBreakable, required bool usedRotation}) async {
+  Future<void> complete(
+    int level, {
+    required bool usedBreakable,
+    required bool usedRotation,
+  }) async {
     if (usedBreakable && usedRotation) {
       await repository.recordMechanic(level, 'combo');
     }
@@ -28,8 +32,11 @@ class GameProgressService {
     try {
       final gateway = GooglePlayGamesGateway.instance;
       await gateway.syncCompleted(snapshot.completedCount);
-      await gateway.syncMechanics(snapshot.brokenLevels.length,
-          snapshot.rotatedLevels.length, snapshot.comboLevels.length);
+      await gateway.syncMechanics(
+        snapshot.brokenLevels.length,
+        snapshot.rotatedLevels.length,
+        snapshot.comboLevels.length,
+      );
     } catch (_) {
       // Offline or unavailable Play Games must not block local completion.
     }

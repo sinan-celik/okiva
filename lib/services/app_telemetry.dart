@@ -30,8 +30,9 @@ class AppTelemetry {
     required bool enabled,
   }) : this._(backend, enabled: enabled);
 
-  static const bool _firebaseEnabled =
-      bool.fromEnvironment('OKIVA_FIREBASE_ENABLED');
+  static const bool _firebaseEnabled = bool.fromEnvironment(
+    'OKIVA_FIREBASE_ENABLED',
+  );
   static final AppTelemetry instance = AppTelemetry._(
     FirebaseTelemetryBackend(),
     enabled: _firebaseEnabled,
@@ -113,30 +114,21 @@ class AppTelemetry {
   Future<void> logGameStart() =>
       _logEvent('game_start', const <String, Object>{});
 
-  Future<void> logLevelStart(int levelId) => _logEvent(
-        'level_start',
-        <String, Object>{'level_id': levelId},
-      );
+  Future<void> logLevelStart(int levelId) =>
+      _logEvent('level_start', <String, Object>{'level_id': levelId});
 
   Future<void> logRewardedAdImpression() => _logEvent(
-        'ad_impression',
-        const <String, Object>{
-          'ad_format': 'rewarded',
-          'ad_platform': 'admob',
-        },
-      );
+    'ad_impression',
+    const <String, Object>{'ad_format': 'rewarded', 'ad_platform': 'admob'},
+  );
 
   Future<void> logRewardedAdEarned({
     required String rewardType,
     required int rewardAmount,
-  }) =>
-      _logEvent(
-        'rewarded_ad_earned',
-        <String, Object>{
-          'reward_type': rewardType,
-          'reward_amount': rewardAmount,
-        },
-      );
+  }) => _logEvent('rewarded_ad_earned', <String, Object>{
+    'reward_type': rewardType,
+    'reward_amount': rewardAmount,
+  });
 
   Future<void> logPurchase({
     required String productId,
@@ -149,20 +141,23 @@ class AppTelemetry {
     final includePrice =
         value != null && value.isFinite && value >= 0 && currency != null;
     await _run(
-        'purchase event',
-        () => _backend.logPurchase(
-              productId: productId,
-              cardType: cardType,
-              quantity: quantity,
-              value: includePrice ? value : null,
-              currency: includePrice ? currency : null,
-            ));
+      'purchase event',
+      () => _backend.logPurchase(
+        productId: productId,
+        cardType: cardType,
+        quantity: quantity,
+        value: includePrice ? value : null,
+        currency: includePrice ? currency : null,
+      ),
+    );
   }
 
   Future<void> recordNonFatal(Object error, StackTrace stackTrace) async {
     if (!_canCollect) return;
-    await _run('non-fatal error report',
-        () => _backend.recordError(error, stackTrace));
+    await _run(
+      'non-fatal error report',
+      () => _backend.recordError(error, stackTrace),
+    );
   }
 
   Future<void> _logEvent(String name, Map<String, Object> parameters) async {
@@ -199,14 +194,16 @@ class FirebaseTelemetryBackend implements TelemetryBackend {
   Future<void> initialize() async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
       throw UnsupportedError(
-          'Firebase telemetry is currently configured for Android only.');
+        'Firebase telemetry is currently configured for Android only.',
+      );
     }
     if (_firebaseOptions.apiKey.isEmpty ||
         _firebaseOptions.appId.isEmpty ||
         _firebaseOptions.messagingSenderId.isEmpty ||
         _firebaseOptions.projectId.isEmpty) {
       throw StateError(
-          'Firebase is enabled but its local app options are incomplete.');
+        'Firebase is enabled but its local app options are incomplete.',
+      );
     }
     if (Firebase.apps.isEmpty) {
       await Firebase.initializeApp(options: _firebaseOptions);
@@ -280,20 +277,19 @@ class FirebaseTelemetryBackend implements TelemetryBackend {
     required int quantity,
     double? value,
     String? currency,
-  }) =>
-      _requireAnalytics().logPurchase(
-        value: value,
-        currency: currency,
-        items: [
-          AnalyticsEventItem(
-            itemId: productId,
-            itemCategory: 'helper_card',
-            itemName: cardType,
-            quantity: quantity,
-          ),
-        ],
-        parameters: const {'provider': 'revenuecat'},
-      );
+  }) => _requireAnalytics().logPurchase(
+    value: value,
+    currency: currency,
+    items: [
+      AnalyticsEventItem(
+        itemId: productId,
+        itemCategory: 'helper_card',
+        itemName: cardType,
+        quantity: quantity,
+      ),
+    ],
+    parameters: const {'provider': 'revenuecat'},
+  );
 
   @override
   Future<void> setUserProperty(String name, String? value) async {

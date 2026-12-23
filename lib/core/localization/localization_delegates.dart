@@ -4,6 +4,6 @@ import 'generated/app_localizations.dart';
 
 const List<LocalizationsDelegate<dynamic>> okivaLocalizationsDelegates =
     <LocalizationsDelegate<dynamic>>[
-  AppLocalizations.delegate,
-  ...GlobalMaterialLocalizations.delegates,
-];
+      AppLocalizations.delegate,
+      ...GlobalMaterialLocalizations.delegates,
+    ];

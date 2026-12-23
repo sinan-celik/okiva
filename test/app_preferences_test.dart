@@ -36,7 +36,7 @@ void main() {
       'ja',
       'ko',
       'zh',
-      'hi'
+      'hi',
     ]) {
       expect(S.values[language]!.keys.toSet(), reference);
     }

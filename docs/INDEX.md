@@ -50,3 +50,4 @@
 - [RevenueCat and chain QA v0.40](releases/V040_REVENUECAT_AND_CHAIN_QA.md)
 - [Firebase telemetry v0.41](releases/V041_FIREBASE_TELEMETRY.md)
 - [Standalone Material UI migration v0.41.1](releases/V0411_MATERIAL_UI_MIGRATION.md)
+- [Dart formatting alignment v0.41.2](releases/V0412_FORMATTING.md)

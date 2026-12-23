@@ -17,23 +17,35 @@ void main() {
 
   test('linked prerequisite is enforced', () {
     final game = PuzzleGame(
-        const PuzzleLevel(150, 6, [key, dependent], linkedArrows: {2: 1}));
+      const PuzzleLevel(150, 6, [key, dependent], linkedArrows: {2: 1}),
+    );
     expect(game.canMove(2), isFalse);
     expect(game.remove(1), isTrue);
     expect(game.canMove(2), isTrue);
   });
 
   test('solver handles combined key lock ice and links', () {
-    const level = PuzzleLevel(200, 6, [key, dependent],
-        keyArrow: 1, lockedArrow: 2, frozenArrows: [1], linkedArrows: {2: 1});
+    const level = PuzzleLevel(
+      200,
+      6,
+      [key, dependent],
+      keyArrow: 1,
+      lockedArrow: 2,
+      frozenArrows: [1],
+      linkedArrows: {2: 1},
+    );
     expect(const PuzzleSolver().solve(level), [1, 1, 2]);
   });
 
   solverStatusTests();
 
   test('cyclic prerequisites cannot be solved', () {
-    const level =
-        PuzzleLevel(201, 6, [key, dependent], linkedArrows: {1: 2, 2: 1});
+    const level = PuzzleLevel(
+      201,
+      6,
+      [key, dependent],
+      linkedArrows: {1: 2, 2: 1},
+    );
     expect(const PuzzleSolver().solve(level), isNull);
   });
 }
@@ -46,7 +58,9 @@ void solverStatusTests() {
     const level = PuzzleLevel(1, 6, [first, second]);
     final solver = PuzzleSolver();
     expect(
-        solver.analyze(level, maxStates: 0).status, SolveStatus.limitReached);
+      solver.analyze(level, maxStates: 0).status,
+      SolveStatus.limitReached,
+    );
     expect(solver.analyze(level).status, SolveStatus.solved);
     expect(solver.analyze(level).actions.length, 2);
   });

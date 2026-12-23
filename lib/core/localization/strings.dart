@@ -6,10 +6,11 @@ import 'package:flutter/widgets.dart';
 class S {
   const S(this.language);
   final String language;
-  static S of(BuildContext context) =>
-      S(Localizations.localeOf(context).scriptCode == 'Hant'
-          ? 'zh_Hant'
-          : Localizations.localeOf(context).languageCode);
+  static S of(BuildContext context) => S(
+    Localizations.localeOf(context).scriptCode == 'Hant'
+        ? 'zh_Hant'
+        : Localizations.localeOf(context).languageCode,
+  );
 
   static const Map<String, Map<String, String>> values = {
     'bn': {
@@ -17,16 +18,14 @@ class S {
       'winTitle': '🎉 দারুণ হয়েছে!',
       'winBody': 'লেভেল {level} শেষ! পরের অভিযানের জন্য প্রস্তুত?',
       'noLivesTitle': 'একটু বিরতি নিন 💜',
-      'noLivesBody':
-          'জীবন শেষ। বিনামূল্যে আবার শুরু করুন অথবা পুরস্কারের বিজ্ঞাপন দেখে ৩টি জীবন পান।',
+      'noLivesBody': 'জীবন শেষ। বিনামূল্যে আবার শুরু করুন অথবা পুরস্কারের বিজ্ঞাপন দেখে ৩টি জীবন পান।',
       'restart': 'আবার শুরু',
       'watchAd': 'বিজ্ঞাপন দেখুন +3',
       'tapTarget': 'বোর্ডে নির্দিষ্ট তীরে চাপ দিন',
       'progressError': 'অগ্রগতি লোড করা যায়নি',
       'musicDetail': 'মেনু ও খেলার সঙ্গীত',
       'effectsDetail': 'তীর চলা ও উদ্‌যাপনের শব্দ',
-      'storageNotice':
-          'OKIVA • Fizosoft\nঅগ্রগতি ও সহায়তা কার্ড এই ডিভাইসে সংরক্ষিত থাকে। বিজ্ঞাপন, কেনাকাটা ও Play Games এখনো চালু নেই।',
+      'storageNotice': 'OKIVA • Fizosoft\nঅগ্রগতি ও সহায়তা কার্ড এই ডিভাইসে সংরক্ষিত থাকে। বিজ্ঞাপন, কেনাকাটা ও Play Games এখনো চালু নেই।',
       'achievementFirst': 'প্রথম পদক্ষেপ',
       'achievementFirstDetail': '1টি লেভেল শেষ করুন',
       'achievementWarmup': 'প্রস্তুতি',
@@ -74,7 +73,7 @@ class S {
       'tier2': 'সহজ',
       'tier3': 'মাঝারি',
       'tier4': 'কঠিন',
-      'tier5': 'বিশেষজ্ঞ'
+      'tier5': 'বিশেষজ্ঞ',
     },
     'ur': {
       'pathAlreadyClear':
@@ -82,16 +81,14 @@ class S {
       'winTitle': '🎉 بہت خوب!',
       'winBody': 'سطح {level} مکمل! کیا آپ اگلے سفر کے لیے تیار ہیں؟',
       'noLivesTitle': 'تھوڑا آرام کریں 💜',
-      'noLivesBody':
-          'جانیں ختم ہو گئی ہیں۔ مفت دوبارہ شروع کریں یا انعامی اشتہار دیکھ کر 3 جانیں حاصل کریں۔',
+      'noLivesBody': 'جانیں ختم ہو گئی ہیں۔ مفت دوبارہ شروع کریں یا انعامی اشتہار دیکھ کر 3 جانیں حاصل کریں۔',
       'restart': 'دوبارہ شروع کریں',
       'watchAd': 'اشتہار دیکھیں +3',
       'tapTarget': 'بورڈ پر مطلوبہ تیر کو چھوئیں',
       'progressError': 'پیش رفت لوڈ نہیں ہو سکی',
       'musicDetail': 'مینو اور کھیل کی موسیقی',
       'effectsDetail': 'تیروں کی حرکت اور جشن کی آوازیں',
-      'storageNotice':
-          'OKIVA • Fizosoft\nپیش رفت اور مدد کے کارڈ اس آلے پر محفوظ ہوتے ہیں۔ اشتہارات، خریداریاں اور Play Games ابھی فعال نہیں ہیں۔',
+      'storageNotice': 'OKIVA • Fizosoft\nپیش رفت اور مدد کے کارڈ اس آلے پر محفوظ ہوتے ہیں۔ اشتہارات، خریداریاں اور Play Games ابھی فعال نہیں ہیں۔',
       'achievementFirst': 'پہلا قدم',
       'achievementFirstDetail': '1 سطحیں مکمل کریں',
       'achievementWarmup': 'تیاری',
@@ -139,7 +136,7 @@ class S {
       'tier2': 'آسان',
       'tier3': 'درمیانہ',
       'tier4': 'مشکل',
-      'tier5': 'ماہر'
+      'tier5': 'ماہر',
     },
     'mr': {
       'pathAlreadyClear':
@@ -147,16 +144,14 @@ class S {
       'winTitle': '🎉 छान काम!',
       'winBody': 'पातळी {level} पूर्ण झाली. पुढील साहसासाठी तयार आहात?',
       'noLivesTitle': 'थोडी विश्रांती घ्या 💜',
-      'noLivesBody':
-          'तुमचे जीव संपले आहेत. मोफत पुन्हा सुरू करा किंवा जाहिरात पाहून 3 जीव मिळवा.',
+      'noLivesBody': 'तुमचे जीव संपले आहेत. मोफत पुन्हा सुरू करा किंवा जाहिरात पाहून 3 जीव मिळवा.',
       'restart': 'पुन्हा सुरू करा',
       'watchAd': 'जाहिरात पाहा +3',
       'tapTarget': 'फळ्यावर लक्ष्य बाणावर टॅप करा',
       'progressError': 'प्रगती लोड करता आली नाही',
       'musicDetail': 'मेनू आणि खेळाचे संगीत',
       'effectsDetail': 'बाण हलण्याचे आणि आनंदाचे आवाज',
-      'storageNotice':
-          'OKIVA • Fizosoft\nप्रगती आणि मदत कार्ड या उपकरणावर जतन होतात. जाहिराती, खरेदी आणि Play Games अद्याप सुरू नाहीत.',
+      'storageNotice': 'OKIVA • Fizosoft\nप्रगती आणि मदत कार्ड या उपकरणावर जतन होतात. जाहिराती, खरेदी आणि Play Games अद्याप सुरू नाहीत.',
       'achievementFirst': 'पहिले पाऊल',
       'achievementFirstDetail': '1 पातळ्या पूर्ण करा',
       'achievementWarmup': 'सराव',
@@ -204,7 +199,7 @@ class S {
       'tier2': 'सोपे',
       'tier3': 'मध्यम',
       'tier4': 'कठीण',
-      'tier5': 'तज्ज्ञ'
+      'tier5': 'तज्ज्ञ',
     },
     'te': {
       'pathAlreadyClear':
@@ -212,16 +207,14 @@ class S {
       'winTitle': '🎉 అద్భుతం!',
       'winBody': 'స్థాయి {level} పూర్తయింది. తదుపరి సాహసానికి సిద్ధమా?',
       'noLivesTitle': 'కాసేపు విశ్రాంతి తీసుకోండి 💜',
-      'noLivesBody':
-          'ప్రాణాలు అయిపోయాయి. ఉచితంగా మళ్లీ ప్రారంభించండి లేదా ప్రకటన చూసి 3 ప్రాణాలు పొందండి.',
+      'noLivesBody': 'ప్రాణాలు అయిపోయాయి. ఉచితంగా మళ్లీ ప్రారంభించండి లేదా ప్రకటన చూసి 3 ప్రాణాలు పొందండి.',
       'restart': 'మళ్లీ ప్రారంభించు',
       'watchAd': 'ప్రకటన చూడు +3',
       'tapTarget': 'బోర్డుపై లక్ష్య బాణాన్ని తాకండి',
       'progressError': 'పురోగతిని లోడ్ చేయలేకపోయాం',
       'musicDetail': 'మెనూ మరియు ఆట సంగీతం',
       'effectsDetail': 'బాణాల కదలిక మరియు సంబరాల శబ్దాలు',
-      'storageNotice':
-          'OKIVA • Fizosoft\nపురోగతి మరియు సహాయ కార్డులు ఈ పరికరంలో సేవ్ అవుతాయి. ప్రకటనలు, కొనుగోళ్లు మరియు Play Games ఇంకా ప్రారంభం కాలేదు.',
+      'storageNotice': 'OKIVA • Fizosoft\nపురోగతి మరియు సహాయ కార్డులు ఈ పరికరంలో సేవ్ అవుతాయి. ప్రకటనలు, కొనుగోళ్లు మరియు Play Games ఇంకా ప్రారంభం కాలేదు.',
       'achievementFirst': 'మొదటి అడుగు',
       'achievementFirstDetail': '1 స్థాయిలు పూర్తి చేయండి',
       'achievementWarmup': 'సన్నాహకం',
@@ -269,7 +262,7 @@ class S {
       'tier2': 'సులభం',
       'tier3': 'మధ్యస్థం',
       'tier4': 'కష్టం',
-      'tier5': 'నిపుణుడు'
+      'tier5': 'నిపుణుడు',
     },
     'ta': {
       'pathAlreadyClear':
@@ -277,16 +270,14 @@ class S {
       'winTitle': '🎉 அருமை!',
       'winBody': 'நிலை {level} முடிந்தது. அடுத்த சாகசத்துக்குத் தயாரா?',
       'noLivesTitle': 'சற்று ஓய்வெடுங்கள் 💜',
-      'noLivesBody':
-          'உயிர்கள் தீர்ந்துவிட்டன. இலவசமாக மீண்டும் தொடங்கவும் அல்லது விளம்பரம் பார்த்து 3 உயிர்களைப் பெறவும்.',
+      'noLivesBody': 'உயிர்கள் தீர்ந்துவிட்டன. இலவசமாக மீண்டும் தொடங்கவும் அல்லது விளம்பரம் பார்த்து 3 உயிர்களைப் பெறவும்.',
       'restart': 'மீண்டும் தொடங்கு',
       'watchAd': 'விளம்பரம் பார் +3',
       'tapTarget': 'பலகையில் இலக்கு அம்பைத் தொடவும்',
       'progressError': 'முன்னேற்றத்தை ஏற்ற முடியவில்லை',
       'musicDetail': 'மெனு மற்றும் விளையாட்டு இசை',
       'effectsDetail': 'அம்பு நகர்வு மற்றும் கொண்டாட்ட ஒலிகள்',
-      'storageNotice':
-          'OKIVA • Fizosoft\nமுன்னேற்றமும் உதவி அட்டைகளும் இந்தச் சாதனத்தில் சேமிக்கப்படும். விளம்பரங்கள், வாங்குதல்கள் மற்றும் Play Games இன்னும் இயக்கப்படவில்லை.',
+      'storageNotice': 'OKIVA • Fizosoft\nமுன்னேற்றமும் உதவி அட்டைகளும் இந்தச் சாதனத்தில் சேமிக்கப்படும். விளம்பரங்கள், வாங்குதல்கள் மற்றும் Play Games இன்னும் இயக்கப்படவில்லை.',
       'achievementFirst': 'முதல் அடி',
       'achievementFirstDetail': '1 நிலைகளை முடிக்கவும்',
       'achievementWarmup': 'பயிற்சி',
@@ -334,23 +325,21 @@ class S {
       'tier2': 'எளிது',
       'tier3': 'நடுத்தரம்',
       'tier4': 'கடினம்',
-      'tier5': 'நிபுணர்'
+      'tier5': 'நிபுணர்',
     },
     'th': {
       'pathAlreadyClear': 'ทางของลูกศรนี้ว่างอยู่แล้ว แตะลูกศรอื่น',
       'winTitle': '🎉 เก่งมาก!',
       'winBody': 'ผ่านด่าน {level} แล้ว พร้อมผจญภัยต่อหรือยัง?',
       'noLivesTitle': 'พักสักหน่อย 💜',
-      'noLivesBody':
-          'หัวใจหมดแล้ว เริ่มใหม่ได้ฟรี หรือดูโฆษณารับรางวัลเพื่อรับหัวใจเพิ่ม 3 ดวง',
+      'noLivesBody': 'หัวใจหมดแล้ว เริ่มใหม่ได้ฟรี หรือดูโฆษณารับรางวัลเพื่อรับหัวใจเพิ่ม 3 ดวง',
       'restart': 'เริ่มใหม่',
       'watchAd': 'ดูโฆษณา +3',
       'tapTarget': 'แตะลูกศรเป้าหมายบนกระดาน',
       'progressError': 'โหลดความคืบหน้าไม่ได้',
       'musicDetail': 'เพลงเมนูและเกม',
       'effectsDetail': 'เสียงลูกศรเคลื่อนที่และเสียงฉลอง',
-      'storageNotice':
-          'OKIVA • Fizosoft\nความคืบหน้าและการ์ดช่วยเหลือถูกบันทึกในอุปกรณ์นี้ โฆษณา การซื้อ และ Play Games ยังไม่เปิดใช้งาน',
+      'storageNotice': 'OKIVA • Fizosoft\nความคืบหน้าและการ์ดช่วยเหลือถูกบันทึกในอุปกรณ์นี้ โฆษณา การซื้อ และ Play Games ยังไม่เปิดใช้งาน',
       'achievementFirst': 'ก้าวแรก',
       'achievementFirstDetail': 'ผ่าน 1 ด่าน',
       'achievementWarmup': 'อุ่นเครื่อง',
@@ -404,19 +393,16 @@ class S {
       'pathAlreadyClear':
           'Đường đi của mũi tên này đã thông thoáng. Hãy chạm mũi tên khác.',
       'winTitle': '🎉 Giỏi lắm!',
-      'winBody':
-          'Đã hoàn thành màn {level}. Sẵn sàng cho cuộc phiêu lưu tiếp theo chưa?',
+      'winBody': 'Đã hoàn thành màn {level}. Sẵn sàng cho cuộc phiêu lưu tiếp theo chưa?',
       'noLivesTitle': 'Nghỉ một chút nhé 💜',
-      'noLivesBody':
-          'Bạn đã hết mạng. Chơi lại miễn phí hoặc xem quảng cáo nhận thưởng để có thêm 3 mạng.',
+      'noLivesBody': 'Bạn đã hết mạng. Chơi lại miễn phí hoặc xem quảng cáo nhận thưởng để có thêm 3 mạng.',
       'restart': 'Chơi lại',
       'watchAd': 'Xem quảng cáo +3',
       'tapTarget': 'Chạm vào mũi tên mục tiêu trên bàn chơi',
       'progressError': 'Không thể tải tiến trình',
       'musicDetail': 'Nhạc menu và trò chơi',
       'effectsDetail': 'Âm thanh di chuyển và ăn mừng',
-      'storageNotice':
-          'OKIVA • Fizosoft\nTiến trình và thẻ trợ giúp được lưu trên thiết bị này. Quảng cáo, mua hàng và Play Games chưa được bật.',
+      'storageNotice': 'OKIVA • Fizosoft\nTiến trình và thẻ trợ giúp được lưu trên thiết bị này. Quảng cáo, mua hàng và Play Games chưa được bật.',
       'achievementFirst': 'Bước đầu tiên',
       'achievementFirstDetail': 'Hoàn thành 1 màn',
       'achievementWarmup': 'Khởi động',
@@ -471,16 +457,14 @@ class S {
       'winTitle': '🎉 Hebat!',
       'winBody': 'Level {level} selesai. Siap untuk petualangan berikutnya?',
       'noLivesTitle': 'Istirahat sejenak 💜',
-      'noLivesBody':
-          'Nyawamu habis. Mulai ulang gratis atau tonton iklan berhadiah untuk mendapat 3 nyawa.',
+      'noLivesBody': 'Nyawamu habis. Mulai ulang gratis atau tonton iklan berhadiah untuk mendapat 3 nyawa.',
       'restart': 'Mulai ulang',
       'watchAd': 'Tonton iklan +3',
       'tapTarget': 'Ketuk panah tujuan di papan',
       'progressError': 'Gagal memuat kemajuan',
       'musicDetail': 'Musik menu dan permainan',
       'effectsDetail': 'Suara gerakan panah dan perayaan',
-      'storageNotice':
-          'OKIVA • Fizosoft\nKemajuan dan kartu bantuan disimpan di perangkat ini. Iklan, pembelian, dan Play Games belum diaktifkan.',
+      'storageNotice': 'OKIVA • Fizosoft\nKemajuan dan kartu bantuan disimpan di perangkat ini. Iklan, pembelian, dan Play Games belum diaktifkan.',
       'achievementFirst': 'Langkah pertama',
       'achievementFirstDetail': 'Selesaikan 1 level',
       'achievementWarmup': 'Pemanasan',
@@ -537,16 +521,14 @@ class S {
       'winBody':
           'Tahap {level} selesai. Bersedia untuk pengembaraan seterusnya?',
       'noLivesTitle': 'Berehat sebentar 💜',
-      'noLivesBody':
-          'Nyawa anda telah habis. Mula semula secara percuma atau tonton iklan ganjaran untuk mendapat 3 nyawa.',
+      'noLivesBody': 'Nyawa anda telah habis. Mula semula secara percuma atau tonton iklan ganjaran untuk mendapat 3 nyawa.',
       'restart': 'Mula semula',
       'watchAd': 'Tonton iklan +3',
       'tapTarget': 'Ketik anak panah sasaran pada papan',
       'progressError': 'Tidak dapat memuatkan kemajuan',
       'musicDetail': 'Muzik menu dan permainan',
       'effectsDetail': 'Bunyi pergerakan anak panah dan sambutan',
-      'storageNotice':
-          'OKIVA • Fizosoft\nKemajuan dan kad bantuan disimpan pada peranti ini. Iklan, pembelian dan Play Games belum diaktifkan.',
+      'storageNotice': 'OKIVA • Fizosoft\nKemajuan dan kad bantuan disimpan pada peranti ini. Iklan, pembelian dan Play Games belum diaktifkan.',
       'achievementFirst': 'Langkah pertama',
       'achievementFirstDetail': 'Selesaikan 1 tahap',
       'achievementWarmup': 'Pemanasan',
@@ -664,16 +646,14 @@ class S {
       'winTitle': '🎉 Süpersin!',
       'winBody': '{level}. bölümü tamamladın. Yeni maceraya hazır mısın?',
       'noLivesTitle': 'Bir mola verelim 💜',
-      'noLivesBody':
-          'Canların bitti. Ücretsiz yeniden başlat veya ödüllü reklamla +3 can kazan.',
+      'noLivesBody': 'Canların bitti. Ücretsiz yeniden başlat veya ödüllü reklamla +3 can kazan.',
       'restart': 'Yeniden başlat',
       'watchAd': 'Reklam izle +3',
       'tapTarget': 'Tahtadaki hedef oka dokun',
       'progressError': 'İlerleme okunamadı',
       'musicDetail': 'Menü ve oyun müzikleri',
       'effectsDetail': 'Ok hareketi ve kutlama sesleri',
-      'storageNotice':
-          'OKIVA • Fizosoft\nİlerleme ve yardım kartları bu cihazda saklanır. Reklam, satın alma ve Play Games henüz etkin değildir.',
+      'storageNotice': 'OKIVA • Fizosoft\nİlerleme ve yardım kartları bu cihazda saklanır. Reklam, satın alma ve Play Games henüz etkin değildir.',
       'achievementFirst': 'İlk Adım',
       'achievementFirstDetail': '1 bölüm tamamla',
       'achievementWarmup': 'Isınma Turu',
@@ -737,8 +717,7 @@ class S {
       'progressError': 'Could not load progress',
       'musicDetail': 'Menu and game music',
       'effectsDetail': 'Arrow movement and celebration sounds',
-      'storageNotice':
-          'OKIVA • Fizosoft\nProgress and help cards are saved on this device. Ads, purchases and Play Games are not yet enabled.',
+      'storageNotice': 'OKIVA • Fizosoft\nProgress and help cards are saved on this device. Ads, purchases and Play Games are not yet enabled.',
       'achievementFirst': 'First Step',
       'achievementFirstDetail': 'Complete 1 level',
       'achievementWarmup': 'Warm-up',
@@ -789,21 +768,18 @@ class S {
       'continueButton': 'Continue',
     },
     'de': {
-      'pathAlreadyClear':
-          'Der Weg dieses Pfeils ist bereits frei. Tippe auf einen anderen Pfeil.',
+      'pathAlreadyClear': 'Der Weg dieses Pfeils ist bereits frei. Tippe auf einen anderen Pfeil.',
       'winTitle': '🎉 Super gemacht!',
       'winBody': 'Level {level} geschafft. Bereit für das nächste Abenteuer?',
       'noLivesTitle': 'Mach eine Pause 💜',
-      'noLivesBody':
-          'Keine Leben mehr. Starte kostenlos neu oder sieh dir eine Belohnungsanzeige für +3 Leben an.',
+      'noLivesBody': 'Keine Leben mehr. Starte kostenlos neu oder sieh dir eine Belohnungsanzeige für +3 Leben an.',
       'restart': 'Neustart',
       'watchAd': 'Werbung ansehen +3',
       'tapTarget': 'Tippe auf den Zielpfeil auf dem Spielfeld',
       'progressError': 'Fortschritt konnte nicht geladen werden',
       'musicDetail': 'Menü- und Spielmusik',
       'effectsDetail': 'Pfeilbewegungen und Jubelklänge',
-      'storageNotice':
-          'OKIVA • Fizosoft\nFortschritt und Hilfekarten werden auf diesem Gerät gespeichert. Werbung, Käufe und Play Games sind noch nicht aktiviert.',
+      'storageNotice': 'OKIVA • Fizosoft\nFortschritt und Hilfekarten werden auf diesem Gerät gespeichert. Werbung, Käufe und Play Games sind noch nicht aktiviert.',
       'achievementFirst': 'Erster Schritt',
       'achievementFirstDetail': 'Schließe 1 Level ab',
       'achievementWarmup': 'Aufwärmrunde',
@@ -859,16 +835,14 @@ class S {
       'winTitle': '🎉 Bravo !',
       'winBody': 'Niveau {level} terminé. Prêt pour la prochaine aventure ?',
       'noLivesTitle': 'Faisons une pause 💜',
-      'noLivesBody':
-          'Vous n\'avez plus de vies. Recommencez gratuitement ou regardez une publicité récompensée pour obtenir +3 vies.',
+      'noLivesBody': 'Vous n\'avez plus de vies. Recommencez gratuitement ou regardez une publicité récompensée pour obtenir +3 vies.',
       'restart': 'Recommencer',
       'watchAd': 'Voir une pub +3',
       'tapTarget': 'Touchez la flèche cible sur le plateau',
       'progressError': 'Impossible de charger la progression',
       'musicDetail': 'Musique du menu et du jeu',
       'effectsDetail': 'Sons des flèches et des célébrations',
-      'storageNotice':
-          'OKIVA • Fizosoft\nLa progression et les cartes d\'aide sont enregistrées sur cet appareil. Les publicités, achats et Play Games ne sont pas encore activés.',
+      'storageNotice': 'OKIVA • Fizosoft\nLa progression et les cartes d\'aide sont enregistrées sur cet appareil. Les publicités, achats et Play Games ne sont pas encore activés.',
       'achievementFirst': 'Premier pas',
       'achievementFirstDetail': 'Terminer 1 niveaux',
       'achievementWarmup': 'Échauffement',
@@ -924,16 +898,14 @@ class S {
       'winTitle': '🎉 ¡Excelente!',
       'winBody': 'Nivel {level} completado. ¿Listo para la próxima aventura?',
       'noLivesTitle': 'Tomemos un descanso 💜',
-      'noLivesBody':
-          'Te has quedado sin vidas. Reinicia gratis o mira un anuncio recompensado para obtener +3 vidas.',
+      'noLivesBody': 'Te has quedado sin vidas. Reinicia gratis o mira un anuncio recompensado para obtener +3 vidas.',
       'restart': 'Reiniciar',
       'watchAd': 'Ver anuncio +3',
       'tapTarget': 'Toca la flecha objetivo en el tablero',
       'progressError': 'No se pudo cargar el progreso',
       'musicDetail': 'Música del menú y del juego',
       'effectsDetail': 'Sonidos de flechas y celebraciones',
-      'storageNotice':
-          'OKIVA • Fizosoft\nEl progreso y las cartas de ayuda se guardan en este dispositivo. Los anuncios, las compras y Play Games aún no están habilitados.',
+      'storageNotice': 'OKIVA • Fizosoft\nEl progreso y las cartas de ayuda se guardan en este dispositivo. Los anuncios, las compras y Play Games aún no están habilitados.',
       'achievementFirst': 'Primer paso',
       'achievementFirstDetail': 'Completa 1 niveles',
       'achievementWarmup': 'Calentamiento',
@@ -989,16 +961,14 @@ class S {
       'winTitle': '🎉 Muito bem!',
       'winBody': 'Nível {level} concluído. Pronto para a próxima aventura?',
       'noLivesTitle': 'Vamos fazer uma pausa 💜',
-      'noLivesBody':
-          'Suas vidas acabaram. Reinicie de graça ou assista a um anúncio premiado para ganhar +3 vidas.',
+      'noLivesBody': 'Suas vidas acabaram. Reinicie de graça ou assista a um anúncio premiado para ganhar +3 vidas.',
       'restart': 'Reiniciar',
       'watchAd': 'Ver anúncio +3',
       'tapTarget': 'Toque na seta desejada no tabuleiro',
       'progressError': 'Não foi possível carregar o progresso',
       'musicDetail': 'Música do menu e do jogo',
       'effectsDetail': 'Sons de movimento e comemoração',
-      'storageNotice':
-          'OKIVA • Fizosoft\nO progresso e as cartas de ajuda são salvos neste dispositivo. Anúncios, compras e Play Games ainda não estão ativados.',
+      'storageNotice': 'OKIVA • Fizosoft\nO progresso e as cartas de ajuda são salvos neste dispositivo. Anúncios, compras e Play Games ainda não estão ativados.',
       'achievementFirst': 'Primeiro passo',
       'achievementFirstDetail': 'Conclua 1 níveis',
       'achievementWarmup': 'Aquecimento',
@@ -1049,22 +1019,19 @@ class S {
       'continueButton': 'Continuar',
     },
     'it': {
-      'pathAlreadyClear':
-          'Il percorso di questa freccia è già libero. Tocca un\'altra freccia.',
+      'pathAlreadyClear': 'Il percorso di questa freccia è già libero. Tocca un\'altra freccia.',
       'winTitle': '🎉 Ottimo lavoro!',
       'winBody':
           'Livello {level} completato. Pronto per la prossima avventura?',
       'noLivesTitle': 'Facciamo una pausa 💜',
-      'noLivesBody':
-          'Hai esaurito le vite. Ricomincia gratis o guarda un annuncio con premio per ottenere +3 vite.',
+      'noLivesBody': 'Hai esaurito le vite. Ricomincia gratis o guarda un annuncio con premio per ottenere +3 vite.',
       'restart': 'Ricomincia',
       'watchAd': 'Guarda annuncio +3',
       'tapTarget': 'Tocca la freccia scelta sulla griglia',
       'progressError': 'Impossibile caricare i progressi',
       'musicDetail': 'Musica del menu e del gioco',
       'effectsDetail': 'Suoni delle frecce e dei festeggiamenti',
-      'storageNotice':
-          'OKIVA • Fizosoft\nI progressi e le carte aiuto vengono salvati su questo dispositivo. Annunci, acquisti e Play Games non sono ancora attivi.',
+      'storageNotice': 'OKIVA • Fizosoft\nI progressi e le carte aiuto vengono salvati su questo dispositivo. Annunci, acquisti e Play Games non sono ancora attivi.',
       'achievementFirst': 'Primo passo',
       'achievementFirstDetail': 'Completa 1 livelli',
       'achievementWarmup': 'Riscaldamento',
@@ -1120,16 +1087,14 @@ class S {
       'winTitle': '🎉 Goed gedaan!',
       'winBody': 'Level {level} voltooid. Klaar voor het volgende avontuur?',
       'noLivesTitle': 'Neem even pauze 💜',
-      'noLivesBody':
-          'Je levens zijn op. Begin gratis opnieuw of bekijk een beloningsadvertentie voor +3 levens.',
+      'noLivesBody': 'Je levens zijn op. Begin gratis opnieuw of bekijk een beloningsadvertentie voor +3 levens.',
       'restart': 'Opnieuw beginnen',
       'watchAd': 'Advertentie bekijken +3',
       'tapTarget': 'Tik op de doelpijl op het bord',
       'progressError': 'Voortgang kon niet worden geladen',
       'musicDetail': 'Menu- en spelmuziek',
       'effectsDetail': 'Geluiden van pijlen en vieringen',
-      'storageNotice':
-          'OKIVA • Fizosoft\nVoortgang en hulpkaarten worden op dit apparaat opgeslagen. Advertenties, aankopen en Play Games zijn nog niet actief.',
+      'storageNotice': 'OKIVA • Fizosoft\nVoortgang en hulpkaarten worden op dit apparaat opgeslagen. Advertenties, aankopen en Play Games zijn nog niet actief.',
       'achievementFirst': 'Eerste stap',
       'achievementFirstDetail': 'Voltooi 1 levels',
       'achievementWarmup': 'Opwarming',
@@ -1185,16 +1150,14 @@ class S {
       'winTitle': '🎉 Świetna robota!',
       'winBody': 'Poziom {level} ukończony. Gotowy na kolejną przygodę?',
       'noLivesTitle': 'Zróbmy przerwę 💜',
-      'noLivesBody':
-          'Skończyły się życia. Zacznij za darmo od nowa lub obejrzyj reklamę z nagrodą, aby dostać +3 życia.',
+      'noLivesBody': 'Skończyły się życia. Zacznij za darmo od nowa lub obejrzyj reklamę z nagrodą, aby dostać +3 życia.',
       'restart': 'Zacznij od nowa',
       'watchAd': 'Obejrzyj reklamę +3',
       'tapTarget': 'Dotknij wybranej strzałki na planszy',
       'progressError': 'Nie udało się wczytać postępów',
       'musicDetail': 'Muzyka menu i gry',
       'effectsDetail': 'Dźwięki ruchu strzałek i świętowania',
-      'storageNotice':
-          'OKIVA • Fizosoft\nPostępy i karty pomocy są zapisywane na tym urządzeniu. Reklamy, zakupy i Play Games nie są jeszcze aktywne.',
+      'storageNotice': 'OKIVA • Fizosoft\nPostępy i karty pomocy są zapisywane na tym urządzeniu. Reklamy, zakupy i Play Games nie są jeszcze aktywne.',
       'achievementFirst': 'Pierwszy krok',
       'achievementFirstDetail': 'Ukończ 1 poziomów',
       'achievementWarmup': 'Rozgrzewka',
@@ -1250,16 +1213,14 @@ class S {
       'winTitle': '🎉 Отлично!',
       'winBody': 'Уровень {level} пройден. Готовы к следующему приключению?',
       'noLivesTitle': 'Сделаем перерыв 💜',
-      'noLivesBody':
-          'Жизни закончились. Начните заново бесплатно или посмотрите рекламу за награду +3 жизни.',
+      'noLivesBody': 'Жизни закончились. Начните заново бесплатно или посмотрите рекламу за награду +3 жизни.',
       'restart': 'Начать заново',
       'watchAd': 'Смотреть рекламу +3',
       'tapTarget': 'Нажмите нужную стрелку на поле',
       'progressError': 'Не удалось загрузить прогресс',
       'musicDetail': 'Музыка меню и игры',
       'effectsDetail': 'Звуки движения стрелок и победы',
-      'storageNotice':
-          'OKIVA • Fizosoft\nПрогресс и карты помощи хранятся на этом устройстве. Реклама, покупки и Play Games пока не включены.',
+      'storageNotice': 'OKIVA • Fizosoft\nПрогресс и карты помощи хранятся на этом устройстве. Реклама, покупки и Play Games пока не включены.',
       'achievementFirst': 'Первый шаг',
       'achievementFirstDetail': 'Пройдите 1 уровней',
       'achievementWarmup': 'Разминка',
@@ -1314,16 +1275,14 @@ class S {
       'winTitle': '🎉 أحسنت!',
       'winBody': 'أكملت المستوى {level}. هل أنت مستعد للمغامرة التالية؟',
       'noLivesTitle': 'لنأخذ استراحة 💜',
-      'noLivesBody':
-          'نفدت محاولاتك. أعد البدء مجانًا أو شاهد إعلانًا بمكافأة للحصول على 3 محاولات إضافية.',
+      'noLivesBody': 'نفدت محاولاتك. أعد البدء مجانًا أو شاهد إعلانًا بمكافأة للحصول على 3 محاولات إضافية.',
       'restart': 'إعادة البدء',
       'watchAd': 'شاهد إعلانًا +3',
       'tapTarget': 'اضغط على السهم المستهدف على اللوحة',
       'progressError': 'تعذر تحميل التقدم',
       'musicDetail': 'موسيقى القائمة واللعبة',
       'effectsDetail': 'أصوات حركة الأسهم والاحتفال',
-      'storageNotice':
-          'OKIVA • Fizosoft\nيُحفظ التقدم وبطاقات المساعدة على هذا الجهاز. الإعلانات والمشتريات وPlay Games غير مفعّلة بعد.',
+      'storageNotice': 'OKIVA • Fizosoft\nيُحفظ التقدم وبطاقات المساعدة على هذا الجهاز. الإعلانات والمشتريات وPlay Games غير مفعّلة بعد.',
       'achievementFirst': 'الخطوة الأولى',
       'achievementFirstDetail': 'أكمل 1 مستوى',
       'achievementWarmup': 'الإحماء',
@@ -1385,8 +1344,7 @@ class S {
       'progressError': '進行状況を読み込めませんでした',
       'musicDetail': 'メニューとゲームの音楽',
       'effectsDetail': '矢印の移動音とお祝いの音',
-      'storageNotice':
-          'OKIVA • Fizosoft\n進行状況とヘルプカードはこの端末に保存されます。広告、購入、Play Gamesはまだ有効ではありません。',
+      'storageNotice': 'OKIVA • Fizosoft\n進行状況とヘルプカードはこの端末に保存されます。広告、購入、Play Gamesはまだ有効ではありません。',
       'achievementFirst': 'はじめの一歩',
       'achievementFirstDetail': '1レベルをクリア',
       'achievementWarmup': 'ウォームアップ',
@@ -1448,8 +1406,7 @@ class S {
       'progressError': '진행 상황을 불러오지 못했습니다',
       'musicDetail': '메뉴 및 게임 음악',
       'effectsDetail': '화살표 이동 및 축하 효과음',
-      'storageNotice':
-          'OKIVA • Fizosoft\n진행 상황과 도움 카드는 이 기기에 저장됩니다. 광고, 구매 및 Play Games는 아직 활성화되지 않았습니다.',
+      'storageNotice': 'OKIVA • Fizosoft\n진행 상황과 도움 카드는 이 기기에 저장됩니다. 광고, 구매 및 Play Games는 아직 활성화되지 않았습니다.',
       'achievementFirst': '첫걸음',
       'achievementFirstDetail': '레벨 1개 완료',
       'achievementWarmup': '준비 운동',
@@ -1568,16 +1525,14 @@ class S {
       'winTitle': '🎉 बहुत बढ़िया!',
       'winBody': 'स्तर {level} पूरा हुआ। अगली चुनौती के लिए तैयार हैं?',
       'noLivesTitle': 'थोड़ा आराम करें 💜',
-      'noLivesBody':
-          'आपके जीवन समाप्त हो गए हैं। मुफ़्त में फिर शुरू करें या विज्ञापन देखकर 3 जीवन पाएँ।',
+      'noLivesBody': 'आपके जीवन समाप्त हो गए हैं। मुफ़्त में फिर शुरू करें या विज्ञापन देखकर 3 जीवन पाएँ।',
       'restart': 'फिर शुरू करें',
       'watchAd': 'विज्ञापन देखें +3',
       'tapTarget': 'बोर्ड पर चुने हुए तीर पर टैप करें',
       'progressError': 'प्रगति लोड नहीं हो सकी',
       'musicDetail': 'मेनू और खेल का संगीत',
       'effectsDetail': 'तीरों की चाल और जीत की ध्वनियाँ',
-      'storageNotice':
-          'OKIVA • Fizosoft\nप्रगति और सहायता कार्ड इस डिवाइस पर सहेजे जाते हैं। विज्ञापन, खरीदारी और Play Games अभी चालू नहीं हैं।',
+      'storageNotice': 'OKIVA • Fizosoft\nप्रगति और सहायता कार्ड इस डिवाइस पर सहेजे जाते हैं। विज्ञापन, खरीदारी और Play Games अभी चालू नहीं हैं।',
       'achievementFirst': 'पहला कदम',
       'achievementFirstDetail': '1 स्तर पूरे करें',
       'achievementWarmup': 'अभ्यास',

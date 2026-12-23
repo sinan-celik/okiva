@@ -5,13 +5,13 @@ class ArrowPiece {
   final int id, x, y, dx, dy, length;
 
   factory ArrowPiece.fromJson(Map<String, dynamic> j) => ArrowPiece(
-        j['id'] as int,
-        j['x'] as int,
-        j['y'] as int,
-        j['dx'] as int,
-        j['dy'] as int,
-        j['length'] as int,
-      );
+    j['id'] as int,
+    j['x'] as int,
+    j['y'] as int,
+    j['dx'] as int,
+    j['dy'] as int,
+    j['length'] as int,
+  );
 
   Iterable<(int, int)> get cells sync* {
     for (var i = 0; i < length; i++) {
@@ -21,15 +21,19 @@ class ArrowPiece {
 }
 
 class PuzzleLevel {
-  const PuzzleLevel(this.id, this.size, this.pieces,
-      {this.keyArrow,
-      this.lockedArrow,
-      this.frozenArrows = const [],
-      this.linkedArrows = const {},
-      this.stones = const [],
-      this.breakableStones = const [],
-      this.rotatableArrows = const [],
-      this.chainGroups = const []});
+  const PuzzleLevel(
+    this.id,
+    this.size,
+    this.pieces, {
+    this.keyArrow,
+    this.lockedArrow,
+    this.frozenArrows = const [],
+    this.linkedArrows = const {},
+    this.stones = const [],
+    this.breakableStones = const [],
+    this.rotatableArrows = const [],
+    this.chainGroups = const [],
+  });
   final int id, size;
   final List<ArrowPiece> pieces;
   final int? keyArrow;
@@ -54,47 +58,48 @@ class PuzzleLevel {
   final List<int> rotatableArrows;
 
   factory PuzzleLevel.fromJson(Map<String, dynamic> j) => PuzzleLevel(
-        j['id'] as int,
-        j['size'] as int,
-        (j['pieces'] as List<dynamic>)
-            .map((p) => ArrowPiece.fromJson(p as Map<String, dynamic>))
-            .toList(),
-        keyArrow:
-            (j['mechanics'] as Map<String, dynamic>?)?['keyArrow'] as int?,
-        lockedArrow:
-            (j['mechanics'] as Map<String, dynamic>?)?['lockedArrow'] as int?,
-        frozenArrows:
-            ((j['mechanics'] as Map<String, dynamic>?)?['frozenArrows']
-                        as List<dynamic>? ??
-                    const [])
-                .cast<int>(),
-        linkedArrows:
-            (((j['mechanics'] as Map<String, dynamic>?)?['linkedArrows']
-                        as Map<String, dynamic>?) ??
-                    const {})
-                .map((k, v) => MapEntry(int.parse(k), v as int)),
-        stones: (((j['mechanics'] as Map<String, dynamic>?)?['stones']
+    j['id'] as int,
+    j['size'] as int,
+    (j['pieces'] as List<dynamic>)
+        .map((p) => ArrowPiece.fromJson(p as Map<String, dynamic>))
+        .toList(),
+    keyArrow: (j['mechanics'] as Map<String, dynamic>?)?['keyArrow'] as int?,
+    lockedArrow:
+        (j['mechanics'] as Map<String, dynamic>?)?['lockedArrow'] as int?,
+    frozenArrows:
+        ((j['mechanics'] as Map<String, dynamic>?)?['frozenArrows']
+                    as List<dynamic>? ??
+                const [])
+            .cast<int>(),
+    linkedArrows:
+        (((j['mechanics'] as Map<String, dynamic>?)?['linkedArrows']
+                    as Map<String, dynamic>?) ??
+                const {})
+            .map((k, v) => MapEntry(int.parse(k), v as int)),
+    stones:
+        (((j['mechanics'] as Map<String, dynamic>?)?['stones']
                     as List<dynamic>?) ??
                 const [])
             .map((v) => ((v as List<dynamic>)[0] as int, v[1] as int))
             .toList(),
-        breakableStones:
-            (((j['mechanics'] as Map<String, dynamic>?)?['breakableStones']
-                        as List<dynamic>?) ??
-                    const [])
-                .map((v) => ((v as List<dynamic>)[0] as int, v[1] as int))
-                .toList(),
-        chainGroups: (((j['mechanics'] as Map<String, dynamic>?)?['chainGroups']
+    breakableStones:
+        (((j['mechanics'] as Map<String, dynamic>?)?['breakableStones']
+                    as List<dynamic>?) ??
+                const [])
+            .map((v) => ((v as List<dynamic>)[0] as int, v[1] as int))
+            .toList(),
+    chainGroups:
+        (((j['mechanics'] as Map<String, dynamic>?)?['chainGroups']
                     as List<dynamic>?) ??
                 const [])
             .map((v) => (v as List<dynamic>).cast<int>())
             .toList(),
-        rotatableArrows:
-            (((j['mechanics'] as Map<String, dynamic>?)?['rotatableArrows']
-                        as List<dynamic>?) ??
-                    const [])
-                .cast<int>(),
-      );
+    rotatableArrows:
+        (((j['mechanics'] as Map<String, dynamic>?)?['rotatableArrows']
+                    as List<dynamic>?) ??
+                const [])
+            .cast<int>(),
+  );
 }
 
 class _Point {
@@ -111,10 +116,12 @@ abstract final class CollisionGeometry {
   static const clearance = 0.22;
 
   static (_Point, _Point) _segment(ArrowPiece p) => (
-        _Point(p.x.toDouble(), p.y.toDouble()),
-        _Point((p.x + p.dx * (p.length - 1)).toDouble(),
-            (p.y + p.dy * (p.length - 1)).toDouble()),
-      );
+    _Point(p.x.toDouble(), p.y.toDouble()),
+    _Point(
+      (p.x + p.dx * (p.length - 1)).toDouble(),
+      (p.y + p.dy * (p.length - 1)).toDouble(),
+    ),
+  );
 
   /// A stone occupies one cell center, not an artificial two-cell arrow.
   /// Check the forward ray from the arrow tip to the board edge.
@@ -169,7 +176,11 @@ abstract final class CollisionGeometry {
     final (c, d) = _segment(other);
     final direction = _Point(p.dx.toDouble(), p.dy.toDouble());
     return _touches(
-        tail, head + direction * (size + p.length + 2).toDouble(), c, d);
+      tail,
+      head + direction * (size + p.length + 2).toDouble(),
+      c,
+      d,
+    );
   }
 }
 
@@ -181,11 +192,13 @@ class PuzzleGame {
           p.dx.abs() > 1 ||
           p.dy.abs() > 1 ||
           (p.dx == 0 && p.dy == 0) ||
-          p.cells.any((c) =>
-              c.$1 < 0 ||
-              c.$1 >= level.size ||
-              c.$2 < 0 ||
-              c.$2 >= level.size)) {
+          p.cells.any(
+            (c) =>
+                c.$1 < 0 ||
+                c.$1 >= level.size ||
+                c.$2 < 0 ||
+                c.$2 >= level.size,
+          )) {
         throw FormatException('Invalid arrow ${p.id} in level ${level.id}');
       }
     }
@@ -199,9 +212,11 @@ class PuzzleGame {
       if (group.length != 2 ||
           group[0] == group[1] ||
           group.any((id) => !ids.contains(id) || !chainIds.add(id)) ||
-          group.any((id) =>
-              level.linkedArrows.containsKey(id) ||
-              level.linkedArrows.containsValue(id))) {
+          group.any(
+            (id) =>
+                level.linkedArrows.containsKey(id) ||
+                level.linkedArrows.containsValue(id),
+          )) {
         throw FormatException('Invalid chain group in level ${level.id}');
       }
     }
@@ -245,12 +260,13 @@ class PuzzleGame {
     if (!canRotate(id)) return false;
     final piece = remaining[id]!;
     remaining[id] = ArrowPiece(
-        piece.id,
-        piece.x + piece.dx * (piece.length - 1),
-        piece.y + piece.dy * (piece.length - 1),
-        -piece.dx,
-        -piece.dy,
-        piece.length);
+      piece.id,
+      piece.x + piece.dx * (piece.length - 1),
+      piece.y + piece.dy * (piece.length - 1),
+      -piece.dx,
+      -piece.dy,
+      piece.length,
+    );
     if (!reversedArrows.add(id)) reversedArrows.remove(id);
     return true;
   }
@@ -287,12 +303,15 @@ class PuzzleGame {
       return false;
     if (remaining.containsKey(level.linkedArrows[id])) return false;
     if (level.stones.any((stone) => _stoneBlocks(piece, stone))) return false;
-    if (level.breakableStones
-        .any((stone) => isBreakableIntact(stone) && _stoneBlocks(piece, stone)))
+    if (level.breakableStones.any(
+      (stone) => isBreakableIntact(stone) && _stoneBlocks(piece, stone),
+    ))
       return false;
-    return !remaining.values.any((other) =>
-        !moving.contains(other.id) &&
-        CollisionGeometry.exitBlocked(piece, other, level.size));
+    return !remaining.values.any(
+      (other) =>
+          !moving.contains(other.id) &&
+          CollisionGeometry.exitBlocked(piece, other, level.size),
+    );
   }
 
   bool canMove(int id) {
