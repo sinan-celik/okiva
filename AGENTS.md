@@ -1,4 +1,4 @@
-> **GÜNCEL DURUM (v0.41.5+48, 24 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. RevenueCat kurulumu birinci öncelik; Play Games Console ve Firebase Messaging/bildirimler sonraki entegrasyon işleri. Firebase Analytics/Crashlytics varsayılan kapalı ve kullanıcı iznine bağlı kalıyor. Yayın hazırlıkları bu entegrasyonlardan sonra yapılacak; zorluk/buz/zincir/taş bölüm düzenlemeleri olası içerik işi olarak kaydedildi, henüz uygulanmadı. Ayrıntı: `docs/development/CURRENT_STATUS.md`, `docs/development/PROJECT_SPEC.md`.
+> **GÜNCEL DURUM (v0.41.7+50, 24 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. RevenueCat kurulumu birinci öncelik; Play Games Console ve Firebase Messaging/bildirimler sonraki işler. Analytics/Crashlytics varsayılan açık hedefi seçildi ancak kamuya açık politika URL'si, yayıncı adı ve gizlilik iletişim adresi eksik; bu nedenle mevcut kapalı varsayılan korunuyor. Taslak `docs/privacy/PRIVACY_POLICY_DRAFT.md` yayımlanmaya hazır değil. Türkiye + AB/AEA gereklilikleri doğrulanmalı; kolay kapatma ve izinden bağımsız hediye ilkeleri korunmalı. Ayrıntı: `docs/development/CURRENT_STATUS.md`.
 
 # OKIVA: Agent handoff and single-source project ledger
 
@@ -22,14 +22,18 @@
 - **30 locale choices** use Flutter ARB/gen_l10n with 84 keys. Key parity is checked; native linguistic review, RTL and small-screen QA remain required.
 - Market supports callback-gated rewarded helper-card grants and RevenueCat consumables. Purchases remain fail-closed until a RevenueCat public Android SDK key and matching products are configured; local claims do not provide cross-device recovery or refund reconciliation. Do not award fake ad rewards. Preserve performance, small memory footprint and first-tap arrow hit accuracy.
 
-## Current version and status (v0.41.5+48)
+## Current version and status (v0.41.7+50)
 - **1,500** level assets in 15 packs. Board-size ranges: 1-100 (6x6), 101-400 (7x7), 401-700 (8x8), 701-800 (9x9), 801-900 (10x10), 901-1250 (11x11), 1251-1500 (12x12).
 - Active mechanics include key/lock, ice, linked prerequisites, fixed and breakable stones, rotation, and synchronized two-arrow chains. Preserve all level IDs and progress/economy keys.
 - `assets/levels/validation_report.json` now summarizes all 1,500 levels. Independent Python solving passed 1,500/1,500 (24,034 states); Python replay proof also covers new levels 1001-1500.
 - `l10n/` and generated `lib/core/localization/generated/` contain 30 locales with 84 ARB keys. Runtime localization uses ARB/gen_l10n only.
 - Verified on Flutter 3.47.0 / Dart 3.13.0: `flutter gen-l10n`, `dart format lib test integration_test` (103 files, 0 remaining changes), `flutter analyze`, 72 Flutter tests and `flutter build apk --debug` passed after the `material_ui` migration and formatting alignment. The exact Flutter 3.50 SDK from the supplied analyzer output is not installed in this workspace. The build warns that `games_services` uses Kotlin Gradle Plugin, which Flutter plans to stop supporting in a future release. A physical-device integration smoke test tapped both members of the level 1001 synchronized group and verified both were removed. This does not verify broader gameplay/readability or production services.
 - RevenueCat `purchases_flutter` replaces direct `in_app_purchase`; product prices come from RevenueCat's non-subscription product query. No public key or live products are configured.
+- RevenueCat is configured without an app-supplied user ID, so its SDK uses an anonymous App User ID; no OKIVA membership is needed. Local consumable balances do not provide cross-device or reinstall recovery.
 - Firebase Analytics/Crashlytics are configured for the `okiva-game` Android project and gated by explicit, default-off consent. Live events and Crashlytics reports remain device-unverified.
+- Target telemetry policy is default-on only after accurate privacy/Data safety disclosures and applicable regional requirements are validated. Until the public policy URL and Türkiye + EU/EEA review are ready, collection remains disabled by default. Never obstruct opt-out or tie a gift to consent.
+- A privacy-policy draft exists at `docs/privacy/PRIVACY_POLICY_DRAFT.md`; it has unresolved publisher/contact, retention, SDK and regional-review placeholders and is not for publication. Current telemetry remains disabled.
+- New installs already receive 3 of each helper card. This starter balance is for everyone and is not conditional on telemetry.
 - App and test Material imports use `material_ui`; localization delegates use the new package at runtime. Dart minimum is 3.13. The generated localization file's deprecation is narrowly suppressed because the current upstream `gen-l10n` template still emits legacy delegates.
 - Dart replay test solves all 334 packaged chain levels / 361 groups; painter and hit testing have focused regressions. Level 1001 was also verified on a connected Samsung device, tapping each group member in turn. Broader physical-device readability/gameplay QA remains open.
 - Android scaffold uses AdMob app ID `ca-app-pub-9577898832448553~3100157549`; ignored `config/ads.prod.json` contains rewarded unit `ca-app-pub-9577898832448553/2638278065` and interstitial unit `ca-app-pub-9577898832448553/3794437901`. Debug uses Google's official test units. Interstitials are gated to every fifth unique completion after 100 and a shared five-minute full-screen cooldown; physical-device ad verification remains pending. No ad-free entitlement is configured. iOS scaffold is absent.
@@ -102,6 +106,26 @@
 | `tool/verify_all_levels.py` | reproducible full-corpus Python solver gate |
 | `tool/generate_levels.py`, `tool/analyze_difficulty.py` | generation and analysis |
 | `test/` | Dart and widget regression tests |
+
+## v0.41.7+50 privacy policy draft — 24 December 2026
+- Added an implementation-based, explicitly unpublished privacy-policy draft with unresolved publisher, contact, retention, SDK and regional review details.
+- Kept Analytics/Crashlytics collection unchanged and disabled until a public policy and Play Data safety disclosures are accurate and Türkiye + EU/EEA requirements are verified.
+- `git diff --check` and `python tool/static_quality.py` passed. Documentation-only; no Flutter build or tests were run.
+- Full draft: `docs/privacy/PRIVACY_POLICY_DRAFT.md`.
+
+## v0.41.7+50 privacy policy draft — 24 December 2026
+- Added an unpublished, implementation-based privacy draft with clear placeholders for publisher/contact and unverified data handling.
+- Current Firebase collection remains disabled until the policy, disclosures and regional checks are complete.
+- `git diff --check` and `python tool/static_quality.py` passed; no Flutter build/tests were run.
+- See `docs/privacy/PRIVACY_POLICY_DRAFT.md`.
+
+## v0.41.6+49 telemetry policy decision — 24 December 2026
+- Recorded the user's preference for Analytics and Crashlytics to default on only after disclosures are ready; current default-off behavior remains until a public policy URL and Türkiye + EU/EEA requirements are verified.
+- Consent opt-out must remain easy to access. Never make the consent prompt non-dismissible or condition a starter gift on telemetry acceptance.
+- Confirmed RevenueCat uses its SDK-generated anonymous App User ID without an OKIVA membership; cross-device/reinstall recovery remains unsupported for local consumable balances.
+- Confirmed the existing three-of-each-card starter balance is universal; no additional gift was introduced.
+- `git diff --check` and `python tool/static_quality.py` passed. Documentation-only status update; no Flutter build or tests were run.
+- Full decision: `docs/releases/V0416_TELEMETRY_POLICY.md`.
 
 ## v0.41.5+48 roadmap checkpoint — 24 December 2026
 - Recorded RevenueCat configuration as the highest-priority integration;

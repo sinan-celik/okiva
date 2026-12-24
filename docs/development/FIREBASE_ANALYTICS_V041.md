@@ -80,3 +80,27 @@ the Flutter client.
 Automated local coverage: `test/app_telemetry_test.dart` verifies consent
 gating, event schema and disabled builds; `test/settings_telemetry_consent_test.dart`
 verifies the default-off setting and revocation.
+
+## v0.41.6 policy decision — 24 December 2026
+
+- The user selected a target of enabling Analytics and Crashlytics by default
+  after the public privacy policy, Play Data safety disclosures and applicable
+  regional requirements are ready.
+- This is not enabled in the app yet. The public policy URL was not provided,
+  and the user targets Türkiye plus EU/EEA. Until these items are verified,
+  keep the manifest/build defaults and current collection behavior disabled.
+- Once enabled, keep an easy-to-find opt-out. Do not obstruct dismissal or
+  condition game rewards on telemetry acceptance.
+- Analytics/Crashlytics do not need an Android runtime permission; this does
+  not remove Play's data-disclosure requirements or applicable regional
+  privacy requirements.
+- No code or collection behavior changed in this planning update.
+- Full record: [telemetry policy decision v0.41.6](../releases/V0416_TELEMETRY_POLICY.md).
+
+## v0.41.7 policy draft
+
+An unpublished implementation-based draft is available at
+[`docs/privacy/PRIVACY_POLICY_DRAFT.md`](../privacy/PRIVACY_POLICY_DRAFT.md).
+It contains unresolved publisher, contact, retention and SDK-data placeholders.
+Do not enable Firebase collection or publish the draft until those are resolved
+and the Play Data safety form and applicable regional requirements are checked.

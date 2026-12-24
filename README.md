@@ -1,9 +1,9 @@
-> **Current status (v0.41.5+48, 24 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. RevenueCat project/products are the first pending integration; Play Games Console setup and Firebase Messaging notifications follow. Analytics/Crashlytics remain default-off pending privacy review. Store/release preparation follows integration QA; difficulty and mechanic changes are possible future level work, not yet implemented. See [current status](docs/development/CURRENT_STATUS.md) and [roadmap checkpoint](docs/releases/V0415_ROADMAP_CHECKPOINT.md).
+> **Current status (v0.41.7+50, 24 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. RevenueCat project/products are the first pending integration; Play Games Console setup and Firebase Messaging notifications follow. Analytics/Crashlytics are intended to default on after required disclosures, but remain disabled until the unpublished [privacy-policy draft](docs/privacy/PRIVACY_POLICY_DRAFT.md) is completed and Türkiye + EU/EEA requirements are verified.
 
-# OKIVA v0.41.5 | Fizosoft
+# OKIVA v0.41.7 | Fizosoft
 
 Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
-`com.fizosoft.okiva`. The current source version is `0.41.5+48`.
+`com.fizosoft.okiva`. The current source version is `0.41.7+50`.
 
 ## Current project snapshot
 
@@ -14,7 +14,8 @@ Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
 - 20 local achievement reward milestones and a callback-gated Market.
 - Google Play consumable purchases use RevenueCat and remain disabled without a
   configured public SDK key and matching store products. The local transaction
-  ledger is not cross-device or refund reconciliation.
+  ledger is not cross-device or refund reconciliation. RevenueCat creates an
+  anonymous App User ID; an OKIVA membership is not required.
 - Android scaffold is present; the physical-device chain smoke test passed on
   one Samsung device. iOS is absent, and broad device QA remains pending.
 - Android AdMob rewarded and interstitial IDs are configured. Interstitials
@@ -24,6 +25,12 @@ Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
 - Analytics and Crashlytics require a Firebase project and local configuration.
   Collection is off until the user opts in; country is only the device locale's
   region code, never GPS.
+- The target is to enable Analytics/Crashlytics by default after privacy/Data
+  safety disclosures and regional requirements are ready. An unpublished
+  draft exists, but its publisher/contact and SDK details are incomplete; the
+  public policy URL is not available, so collection remains default-off for
+  now. Consent must remain easy to decline/disable; starter cards are not tied
+  to consent.
 - Firebase Cloud Messaging and notification delivery are not implemented yet.
 
 ## Verify locally
@@ -135,6 +142,28 @@ See [AGENTS.md](AGENTS.md) for handoff rules, [PROJECT_SPEC.md](docs/development
 - Documented that release builds are for release candidates/native packaging
   checks, not every edit. No Flutter build or tests were run for this
   documentation-only update.
+
+## v0.41.6+49 (telemetry policy decision)
+
+- Recorded the user's preference for default-on Analytics/Crashlytics after
+  disclosures, with current collection remaining off until the public policy
+  URL and Türkiye + EU/EEA requirements are verified.
+- Confirmed RevenueCat anonymous identity does not require an OKIVA account.
+- Existing fresh-install starter balance is 3 of each helper card for everyone;
+  no consent-linked reward or additional gift was added.
+- `git diff --check` and `python tool/static_quality.py` passed. Documentation
+  only; no Flutter build or tests were run.
+- See [the full policy decision](docs/releases/V0416_TELEMETRY_POLICY.md).
+
+## v0.41.7+50 (unpublished privacy-policy draft)
+
+- Added an implementation-based policy draft with explicit placeholders;
+  publisher identity, public contact, data retention, exact SDK disclosures and
+  regional review remain outstanding.
+- Collection behavior is unchanged and remains off by default. No consent
+  prompt, collection default, app code or runtime behavior changed.
+- `git diff --check` and `python tool/static_quality.py` passed. No Flutter
+  build or tests were run; this is documentation-only.
 
 ## Historical v0.10.0 package snapshot
 

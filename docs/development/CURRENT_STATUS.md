@@ -1,6 +1,6 @@
 # OKIVA: authoritative current project status
 
-**Source version:** `0.41.5+48` (24 December 2026). The package version is
+**Source version:** `0.41.7+50` (24 December 2026). The package version is
 defined in `pubspec.yaml`. Historical release notes describe their own versions;
 this file is the current status authority.
 
@@ -29,6 +29,13 @@ this file is the current status authority.
 - v0.41.5+48 is documentation/planning only. `git diff --check` and
   `python tool/static_quality.py` passed; no application build or tests were
   run because runtime behavior did not change.
+- v0.41.6+49 records a telemetry policy decision only. Documentation checks
+  passed; no Flutter build/tests were run and collection behavior is unchanged.
+  See [V0416_TELEMETRY_POLICY.md](../releases/V0416_TELEMETRY_POLICY.md).
+- v0.41.7+50 adds an unpublished policy draft. `git diff --check` and
+  `python tool/static_quality.py` passed; no Flutter build/tests were run and
+  collection behavior is unchanged. Required identity/contact and policy
+  details remain placeholders.
 - `dart format lib test integration_test` formatted 55 files. The required
   read-only check then passed: **103 files, 0 changes**.
 - A physical device integration smoke test passed on a Samsung SM A546E
@@ -66,7 +73,9 @@ this file is the current status authority.
 - Help-card Market reward is callback-gated. Consumable purchases use the
   RevenueCat Flutter SDK and stay disabled until a public Android SDK key and
   matching non-subscription products are returned. Grants are deduplicated by
-  RevenueCat transaction ID in the local EconomyStore.
+  RevenueCat transaction ID in the local EconomyStore. The SDK is configured
+  without a custom App User ID, so it uses its anonymous customer ID; no OKIVA
+  membership is required.
 - No RevenueCat project key or Play products are configured. The local
   SharedPreferences transaction ledger does not provide cross-device
   reconciliation, reinstall recovery, or refund reversal. No RevenueCat
@@ -81,6 +90,14 @@ this file is the current status authority.
   system-locale region code (not GPS). Firebase SDK identifiers/device
   metadata may be collected after opt-in and must be covered by the privacy
   notice.
+- The user selected a target of default-on Analytics/Crashlytics after
+  disclosures are ready. An unpublished draft exists at
+  `docs/privacy/PRIVACY_POLICY_DRAFT.md`; the public URL, publisher legal name,
+  privacy contact, retention settings and SDK details remain unconfirmed.
+  Collection remains default-off until these and applicable Türkiye + EU/EEA
+  requirements are verified. Any opt-out must remain easy to access.
+- New installs receive three of each helper card as a universal starter
+  balance. This gift is independent of analytics/crash-reporting choices.
 - Firebase Cloud Messaging is not installed or implemented. Push notification
   purpose, permission/opt-in UX, localized content, foreground/background
   behavior, token lifecycle and privacy handling need design and device QA.
@@ -121,12 +138,14 @@ this file is the current status authority.
    Preserve level IDs and progress; validate shipped changes with solver,
    replay, difficulty and gameplay checks. Do not increase level count based
    only on this proposal.
-6. **Firebase privacy/telemetry:** Analytics and Crashlytics remain
-   default-off, revocable and controlled by a shared Settings consent.
-   `OKIVA_FIREBASE_ENABLED` is also false by default and the Android manifest
-   disables collection. Always-on collection broadens usage and diagnostic/
-   device-data collection and needs an explicit product decision, privacy
-   review and aligned Play disclosures.
+6. **Firebase privacy/telemetry:** the selected target is default-on after
+   disclosures, but current behavior remains default-off. Complete the
+   unpublished draft with publisher/contact, retention and SDK details; publish
+   it, accurately complete Play Data safety disclosures, and verify applicable
+   requirements for Türkiye and EU/EEA before enabling.
+   Keep a visible, easy-to-use opt-out; never gate or reward acceptance.
+   `OKIVA_FIREBASE_ENABLED` and Android manifest defaults currently disable
+   collection.
 7. Verify Firebase DebugView, Crashlytics, consent-off and revocation on a
    physical device; complete Crashlytics symbol upload and privacy review.
 8. Rerun `flutter analyze` on Flutter 3.50 or later; arrange native-speaker

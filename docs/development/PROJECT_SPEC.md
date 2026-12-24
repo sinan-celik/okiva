@@ -1,6 +1,6 @@
 # OKIVA | Fizosoft - living project specification
 
-**Current version:** `0.41.5+48`
+**Current version:** `0.41.7+50`
 **Package:** `okiva`  
 **Android ID:** `com.fizosoft.okiva`  
 **Current status and verification:** [CURRENT_STATUS.md](CURRENT_STATUS.md)
@@ -29,11 +29,18 @@
 - There are 20 local achievement reward milestones. Market consumable purchases
   use RevenueCat's Flutter SDK and remain fail-closed until a public Android SDK
   key and matching store products are configured. Local transaction-ID claims
-  are not a secure multi-device ledger or refund reconciliation system.
-- Firebase Analytics and Crashlytics are Android-prepared and opt-in. Collection
-  defaults off, can be revoked in Settings, and requires local Firebase project
-  options. The `country` property is derived only from the device locale region,
-  not GPS; do not send direct identifiers, receipts or transaction IDs.
+  are not a secure multi-device ledger or refund reconciliation system. The
+  current SDK configuration omits a custom App User ID, so RevenueCat uses an
+  anonymous ID; an OKIVA membership is not required, but local consumable
+  balances are not recoverable across reinstall/devices.
+- Firebase Analytics and Crashlytics currently default off and share a
+  revocable Settings control. The selected target is default-on only after the
+  public privacy policy, Play Data safety disclosures and applicable regional
+  requirements are verified. Until then, keep collection default-off. The
+  `country` property is derived only from the device locale region, not GPS; do
+  not send direct identifiers, receipts or transaction IDs.
+- New installs receive 3 of each helper card as a universal starter balance;
+  never condition this or any other reward on telemetry acceptance.
 - Android AdMob app, rewarded, and interstitial IDs are configured. Debug
   builds always use Google's official test units; production unit config is
   local and ignored by Git. Interstitials start after 100 unique completed
@@ -85,10 +92,12 @@
 5. Before publishing, review tracked/staged files and ignore rules. The `origin`
    remote is configured; never publish private local configuration or service
    credentials. This applies to both GitHub and Play publication.
-6. Firebase collection must remain disabled until project configuration,
-   consent UX, privacy-policy review, and Android Crashlytics symbol-upload
-   setup are complete. Do not claim release readiness before device,
-   localization, privacy/consent and production store validation.
+6. Current Firebase collection remains disabled until the public privacy
+   policy, Play Data safety disclosures, applicable regional requirements and
+   Android Crashlytics symbol-upload setup are complete. The selected target
+   after review is default-on with an easy opt-out; provide explicit consent
+   where required. Do not claim release readiness before device,
+   localization, privacy and production-store validation.
 7. Difficulty/content tuning is a proposal, not a commitment: adjust existing
    level ease/hardness and consider chain/ice/stone combinations only after
    solver, replay, difficulty and gameplay checks. Preserve level IDs and saved
@@ -97,13 +106,19 @@
 
 ## Analytics, debug and build policy
 
-- Analytics and Crashlytics currently share an explicit, revocable opt-in and
-  default to off. Do not switch them to always-on without an explicit product
-  decision, privacy/legal review and matching Play disclosures. Always-on
-  collection would gather events and Firebase diagnostic/device metadata from
-  non-consenting users; it improves sample coverage but is not required to
-  ship. Consider separate Analytics and Crashlytics controls if their policies
-  differ.
+- The user selected default-on Analytics/Crashlytics after disclosures are
+  ready. A non-publishable draft exists at
+  `docs/privacy/PRIVACY_POLICY_DRAFT.md`, but publisher/contact details and the
+  public URL are missing, and applicable rules for Türkiye and EU/EEA
+  distribution have not been reviewed. Keep collection default-off until these
+  blockers are resolved. Once enabled, provide a clear notice and an
+  easy-to-find setting to disable collection.
+  Never obstruct dismissal/opt-out or tie a game reward to telemetry consent.
+- Always-on collection broadens usage-event and Firebase diagnostic/device
+  metadata collection. This does not require an Android runtime permission, but
+  does not remove the Play Data safety/privacy-policy obligations or any
+  jurisdiction-specific consent requirement. If analytics and crash-reporting
+  policies differ, expose separate controls rather than bundling consent.
 - `OKIVA_FIREBASE_ENABLED` is a build-time Firebase configuration gate;
   `OKIVA_ADMIN` is a separate internal QA mode, additionally guarded by
   `kDebugMode`. Admin mode unlocks levels for testing and must never be
@@ -190,6 +205,31 @@
 - Documented default-off telemetry, internal-only admin/debug behavior, and
   scoped build/test policy. This is a documentation/planning checkpoint; no
   Flutter build or tests were run.
+
+## v0.41.6+49 telemetry policy decision — 24 December 2026
+
+- Recorded the user-selected target to enable Analytics/Crashlytics by default
+  after disclosures are complete. Current collection remains off pending a
+  public privacy-policy URL and review for Türkiye + EU/EEA.
+- Documented easy opt-out and the prohibition on obstructive consent prompts
+  or rewards conditioned on telemetry acceptance.
+- Confirmed RevenueCat's anonymous App User ID requires no OKIVA membership;
+  existing fresh installs already receive 3 cards of each type universally.
+- `git diff --check` and `python tool/static_quality.py` passed. Documentation
+  only; no Flutter build or tests were run.
+- See [the full telemetry policy record](../releases/V0416_TELEMETRY_POLICY.md).
+
+## v0.41.7+50 privacy-policy draft — 24 December 2026
+
+- Added an unpublished privacy-policy draft based on current app integrations.
+  It marks unknown publisher/contact, retention, SDK and regional details as
+  unresolved rather than inventing them.
+- Telemetry behavior remains unchanged and default-off until the policy,
+  Play Data safety declarations and applicable regional requirements are
+  complete.
+- `git diff --check` and `python tool/static_quality.py` passed. Documentation
+  only; no Flutter build or tests were run.
+- See [the draft](../privacy/PRIVACY_POLICY_DRAFT.md).
 
 ## v0.40.0 update
 

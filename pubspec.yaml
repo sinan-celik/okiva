@@ -1,7 +1,7 @@
 name: okiva
 description: Fizosoft eight-direction puzzle game.
 publish_to: none
-version: 0.41.5+48
+version: 0.41.7+50
 environment:
   sdk: '>=3.13.0 <4.0.0'
 dependencies:
