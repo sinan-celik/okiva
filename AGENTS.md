@@ -1,4 +1,4 @@
-> **GÜNCEL DURUM (v0.41.3+46, 24 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. Material widget'ları standalone `material_ui` paketine taşındı (Dart tabanı 3.13). RevenueCat satın alma akışı henüz proje/ürün anahtarları bekliyor. Firebase `okiva-game` Android uygulamasına bağlı; Analytics/Crashlytics kullanıcı izni varsayılan kapalı. AdMob Android uygulama ve rewarded birim kimlikleri yapılandırıldı; debug sürümü test reklamlarını kullanır. Ayrıntı: `docs/development/CURRENT_STATUS.md`, `docs/development/FIREBASE_ANALYTICS_V041.md`, `docs/development/ADMOB_SETUP.md`.
+> **GÜNCEL DURUM (v0.41.4+47, 24 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. Material widget'ları standalone `material_ui` paketine taşındı (Dart tabanı 3.13). RevenueCat satın alma akışı henüz proje/ürün anahtarları bekliyor. Firebase `okiva-game` Android uygulamasına bağlı; Analytics/Crashlytics kullanıcı izni varsayılan kapalı. AdMob rewarded/interstitial birimleri ayarlandı; interstitial yalnızca ilk 100 benzersiz bölüm tamamlamasından sonra, 5 bölüm ve 5 dakika sıklık sınırıyla gösterilebilir. Ayrıntı: `docs/development/CURRENT_STATUS.md`, `docs/development/FIREBASE_ANALYTICS_V041.md`, `docs/development/ADMOB_SETUP.md`.
 
 # OKIVA: Agent handoff and single-source project ledger
 
@@ -21,7 +21,7 @@
 - **30 locale choices** use Flutter ARB/gen_l10n with 84 keys. Key parity is checked; native linguistic review, RTL and small-screen QA remain required.
 - Market supports callback-gated rewarded helper-card grants and RevenueCat consumables. Purchases remain fail-closed until a RevenueCat public Android SDK key and matching products are configured; local claims do not provide cross-device recovery or refund reconciliation. Do not award fake ad rewards. Preserve performance, small memory footprint and first-tap arrow hit accuracy.
 
-## Current version and status (v0.41.3+46)
+## Current version and status (v0.41.4+47)
 - **1,500** level assets in 15 packs. Board-size ranges: 1-100 (6x6), 101-400 (7x7), 401-700 (8x8), 701-800 (9x9), 801-900 (10x10), 901-1250 (11x11), 1251-1500 (12x12).
 - Active mechanics include key/lock, ice, linked prerequisites, fixed and breakable stones, rotation, and synchronized two-arrow chains. Preserve all level IDs and progress/economy keys.
 - `assets/levels/validation_report.json` now summarizes all 1,500 levels. Independent Python solving passed 1,500/1,500 (24,034 states); Python replay proof also covers new levels 1001-1500.
@@ -31,7 +31,7 @@
 - Firebase Analytics/Crashlytics are configured for the `okiva-game` Android project and gated by explicit, default-off consent. Live events and Crashlytics reports remain device-unverified.
 - App and test Material imports use `material_ui`; localization delegates use the new package at runtime. Dart minimum is 3.13. The generated localization file's deprecation is narrowly suppressed because the current upstream `gen-l10n` template still emits legacy delegates.
 - Dart replay test solves all 334 packaged chain levels / 361 groups; painter and hit testing have focused regressions. Level 1001 was also verified on a connected Samsung device, tapping each group member in turn. Broader physical-device readability/gameplay QA remains open.
-- Android scaffold uses AdMob app ID `ca-app-pub-9577898832448553~3100157549`; ignored `config/ads.prod.json` contains rewarded unit `ca-app-pub-9577898832448553/2638278065`. Debug still uses Google's rewarded test unit; physical-device ad verification remains pending. iOS scaffold is absent.
+- Android scaffold uses AdMob app ID `ca-app-pub-9577898832448553~3100157549`; ignored `config/ads.prod.json` contains rewarded unit `ca-app-pub-9577898832448553/2638278065` and interstitial unit `ca-app-pub-9577898832448553/3794437901`. Debug uses Google's official test units. Interstitials are gated to every fifth unique completion after 100 and a shared five-minute full-screen cooldown; physical-device ad verification remains pending. No ad-free entitlement is configured. iOS scaffold is absent.
 
 ## Current work and exact next actions
 1. Before GitHub publication, review staged files, ignore rules, and the configured `origin` remote; preserve exclusions for build output and local configs.
@@ -66,6 +66,13 @@
 | `tool/verify_all_levels.py` | reproducible full-corpus Python solver gate |
 | `tool/generate_levels.py`, `tool/analyze_difficulty.py` | generation and analysis |
 | `test/` | Dart and widget regression tests |
+
+## v0.41.4+47 current change log — 24 December 2026
+- Added production Android interstitial unit `ca-app-pub-9577898832448553/3794437901` in ignored `config/ads.prod.json`; debug continues to use Google's test interstitial.
+- Interstitials are eligible after 100 unique completed levels, every 5 unique completions, only between successful levels, with a five-minute cooldown shared with rewarded ads.
+- Unavailable interstitials are skipped; no ad-free entitlement or purchase exemption is currently implemented.
+- Added consent-gated Analytics impressions and policy tests; bumped package version to `0.41.4+47`.
+- `flutter analyze`, all 75 Flutter tests, `python tool/static_quality.py`, and the production-config release build passed; details are in `docs/releases/V0414_INTERSTITIAL_ADS.md`.
 
 ## v0.41.3+46 current change log — 24 December 2026
 - Configured the Android production rewarded unit `ca-app-pub-9577898832448553/2638278065` in ignored `config/ads.prod.json`; the Android manifest app ID is `ca-app-pub-9577898832448553~3100157549`.

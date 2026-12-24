@@ -1,6 +1,6 @@
 # OKIVA: authoritative current project status
 
-**Source version:** `0.41.3+46` (24 December 2026). The package version is
+**Source version:** `0.41.4+47` (24 December 2026). The package version is
 defined in `pubspec.yaml`. Historical release notes describe their own versions;
 this file is the current status authority.
 
@@ -22,6 +22,10 @@ this file is the current status authority.
   `flutter build apk --release --dart-define-from-file=config/ads.prod.json`
   passed. The generated release APK builds with the production rewarded-unit
   configuration; this does not replace physical-device ad verification.
+- For v0.41.4+47, `flutter analyze`, all **75 Flutter tests**,
+  `python tool/static_quality.py`, and the release APK build with local
+  rewarded/interstitial configuration passed. Physical-device ad
+  display/reward behavior is still pending.
 - `dart format lib test integration_test` formatted 55 files. The required
   read-only check then passed: **103 files, 0 changes**.
 - A physical device integration smoke test passed on a Samsung SM A546E
@@ -41,10 +45,14 @@ this file is the current status authority.
   `assets/levels/validation_report.json`; 1001-1500 replay proofs are in
   `assets/levels/validation_1001_1500.json`.
 - Android manifest uses the registered OKIVA AdMob app ID
-  `ca-app-pub-9577898832448553~3100157549`. The production Android rewarded
-  unit ID is set in ignored `config/ads.prod.json`; debug builds still use
-  Google's rewarded-ad test unit. Physical-device ad lifecycle and reward
-  verification remain pending. iOS scaffold is absent.
+  `ca-app-pub-9577898832448553~3100157549`. Ignored `config/ads.prod.json`
+  contains rewarded and interstitial production units. Debug builds still use
+  Google's test units. Interstitials start after 100 unique level completions,
+  then occur no more than every five unique completions and five minutes after
+  any full-screen ad impression; they only appear between successful levels.
+  No ad-free entitlement is configured, so helper-card purchases do not
+  exempt users. Physical-device ad lifecycle/reward verification remains
+  pending. iOS scaffold is absent.
 
 ## Current product and integration scope
 
@@ -100,7 +108,8 @@ this file is the current status authority.
    and remove the generated-code deprecation suppression when upstream
    `gen-l10n` emits the standalone Material delegates.
 5. **Device/store QA:** extend beyond the verified level 1001 chain smoke test:
-   test production rewarded-ad lifecycle/reward callbacks and consent,
+   test production rewarded/interstitial lifecycle, reward callbacks and
+   frequency, consent,
    purchase test-track cases, progress/economy
    migration, other level families, RTL/small screens, accessibility and
    low-end performance on physical Android devices.

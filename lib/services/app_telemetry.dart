@@ -124,6 +124,11 @@ class AppTelemetry {
     const <String, Object>{'ad_format': 'rewarded', 'ad_platform': 'admob'},
   );
 
+  Future<void> logInterstitialAdImpression() => _logEvent(
+    'ad_impression',
+    const <String, Object>{'ad_format': 'interstitial', 'ad_platform': 'admob'},
+  );
+
   Future<void> logRewardedAdEarned({
     required String rewardType,
     required int rewardAmount,

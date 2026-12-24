@@ -14,7 +14,7 @@ class GameProgressService {
   Future<void> recordMechanic(int level, String mechanic) =>
       repository.recordMechanic(level, mechanic);
 
-  Future<void> complete(
+  Future<int> complete(
     int level, {
     required bool usedBreakable,
     required bool usedRotation,
@@ -26,6 +26,7 @@ class GameProgressService {
     final snapshot = await repository.load();
     // Play Games is optional. Local progress must not depend on network success.
     unawaited(_sync(snapshot));
+    return snapshot.completedCount;
   }
 
   Future<void> _sync(ProgressSnapshot snapshot) async {

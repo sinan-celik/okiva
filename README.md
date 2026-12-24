@@ -1,9 +1,9 @@
-> **Current status (v0.41.3+46, 24 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. Firebase Analytics and Crashlytics are configured for the `okiva-game` Android app behind an explicit, default-off consent setting. The Android AdMob app and rewarded unit IDs are configured; debug builds still use Google test ads. Live Firebase and physical-device ad verification remain pending. See [current status](docs/development/CURRENT_STATUS.md), [Firebase setup and event contract](docs/development/FIREBASE_ANALYTICS_V041.md), and [AdMob setup](docs/development/ADMOB_SETUP.md).
+> **Current status (v0.41.4+47, 24 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. Firebase Analytics and Crashlytics are configured for the `okiva-game` Android app behind an explicit, default-off consent setting. Android AdMob rewarded and interstitial units are configured; interstitials start only after 100 unique level completions and are capped at one per five completions and five minutes. Debug builds use Google test ads. Live Firebase and physical-device ad verification remain pending. See [current status](docs/development/CURRENT_STATUS.md), [Firebase setup and event contract](docs/development/FIREBASE_ANALYTICS_V041.md), and [AdMob setup](docs/development/ADMOB_SETUP.md).
 
-# OKIVA v0.41.3 | Fizosoft
+# OKIVA v0.41.4 | Fizosoft
 
 Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
-`com.fizosoft.okiva`. The current source version is `0.41.3+46`.
+`com.fizosoft.okiva`. The current source version is `0.41.4+47`.
 
 ## Current project snapshot
 
@@ -17,9 +17,10 @@ Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
   ledger is not cross-device or refund reconciliation.
 - Android scaffold is present; the physical-device chain smoke test passed on
   one Samsung device. iOS is absent, and broad device QA remains pending.
-- Android AdMob application and production rewarded-unit IDs are configured;
-  debug continues to use Google's official test unit. Production ad behavior
-  still needs physical-device verification.
+- Android AdMob rewarded and interstitial IDs are configured. Interstitials
+  are frequency-capped and appear only between levels after the first 100
+  unique completions. Debug continues to use Google's official test units.
+  Physical-device ad behavior still needs verification.
 - Analytics and Crashlytics require a Firebase project and local configuration.
   Collection is off until the user opts in; country is only the device locale's
   region code, never GPS.
@@ -107,6 +108,22 @@ See [AGENTS.md](AGENTS.md) for handoff rules, [PROJECT_SPEC.md](docs/development
   reward verification remain pending.
 - Local production ad configuration is ignored by Git and must be supplied
   separately for another checkout.
+
+## v0.41.4
+
+- Configured the Android interstitial unit locally; interstitials begin after
+  100 unique level completions, then run at most every 5 completions and at
+  least 5 minutes after any full-screen ad impression.
+- Interstitials appear only after a successful level completion and before the
+  next level. Unavailable ads are skipped; debug builds use Google's test unit.
+- Recorded interstitial impressions in consent-gated Firebase Analytics and
+  persisted a shared rewarded/interstitial cooldown.
+- Added focused frequency-policy tests and bumped the package to `0.41.4+47`.
+- `flutter analyze`, all 75 Flutter tests, `python tool/static_quality.py`,
+  and the production-config release build passed; physical-device ad testing
+  remains outstanding. See [current status](docs/development/CURRENT_STATUS.md).
+- There is no configured ad-free purchase entitlement yet; helper-card
+  purchases do not currently exempt a device from interstitials.
 
 ## Historical v0.10.0 package snapshot
 

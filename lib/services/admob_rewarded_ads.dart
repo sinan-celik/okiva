@@ -4,7 +4,9 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:flutter/foundation.dart';
 
 import 'app_telemetry.dart';
+import 'ad_frequency_policy.dart';
 import '../core/config/ad_config.dart';
+import 'admob_interstitial_ads.dart';
 import 'rewarded_ads.dart';
 
 /// Loads at most one ad, never grants rewards on close or load alone.
@@ -17,9 +19,15 @@ class AdMobRewardedAds implements RewardedAds {
   bool _showing = false;
 
   Future<void> initialize() async {
-    if (AdConfig.rewardedUnitId == null) return;
+    if (AdConfig.rewardedUnitId == null &&
+        AdConfig.interstitialUnitId == null) {
+      return;
+    }
     await MobileAds.instance.initialize();
-    preload();
+    if (AdConfig.rewardedUnitId != null) preload();
+    if (AdConfig.interstitialUnitId != null) {
+      AdMobInterstitialAds.instance.preload();
+    }
   }
 
   @override
@@ -64,8 +72,10 @@ class AdMobRewardedAds implements RewardedAds {
     }
 
     ad.fullScreenContentCallback = FullScreenContentCallback(
-      onAdImpression: (_) =>
-          unawaited(AppTelemetry.instance.logRewardedAdImpression()),
+      onAdImpression: (_) {
+        unawaited(AppTelemetry.instance.logRewardedAdImpression());
+        unawaited(_recordFullScreenImpression());
+      },
       onAdDismissedFullScreenContent: (_) => finish(),
       onAdFailedToShowFullScreenContent: (_, error) {
         debugPrint('Rewarded ad failed to show: ${error.message}');
@@ -89,5 +99,13 @@ class AdMobRewardedAds implements RewardedAds {
       finish();
     }
     return result.future;
+  }
+
+  Future<void> _recordFullScreenImpression() async {
+    try {
+      await AdFrequencyPolicy.instance.recordFullScreenImpression();
+    } catch (error, stackTrace) {
+      debugPrint('Ad frequency persistence failed: $error\n$stackTrace');
+    }
   }
 }

@@ -18,8 +18,13 @@ void main() {
   test('combined mechanics are recorded on completion', () async {
     SharedPreferences.setMockInitialValues({});
     const service = GameProgressService();
-    await service.complete(48, usedBreakable: true, usedRotation: true);
+    final completedCount = await service.complete(
+      48,
+      usedBreakable: true,
+      usedRotation: true,
+    );
     final snapshot = await const ProgressRepository().load();
+    expect(completedCount, 1);
     expect(snapshot.completed, contains(48));
     expect(snapshot.comboLevels, contains(48));
   });

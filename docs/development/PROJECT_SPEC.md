@@ -1,6 +1,6 @@
 # OKIVA | Fizosoft - living project specification
 
-**Current version:** `0.41.3+46`
+**Current version:** `0.41.4+47`
 **Package:** `okiva`  
 **Android ID:** `com.fizosoft.okiva`  
 **Current status and verification:** [CURRENT_STATUS.md](CURRENT_STATUS.md)
@@ -34,15 +34,22 @@
   defaults off, can be revoked in Settings, and requires local Firebase project
   options. The `country` property is derived only from the device locale region,
   not GPS; do not send direct identifiers, receipts or transaction IDs.
-- Android AdMob app and rewarded-unit IDs are configured. Debug builds always
-  use Google's official test ad unit; production unit configuration remains
-  local and ignored by Git. Physical-device ad lifecycle verification is
-  pending.
+- Android AdMob app, rewarded, and interstitial IDs are configured. Debug
+  builds always use Google's official test units; production unit config is
+  local and ignored by Git. Interstitials start after 100 unique completed
+  levels, occur every five unique completions at most, only between successful
+  levels, and share a five-minute cooldown with rewarded ads. No ad-free
+  entitlement is configured; helper-card purchases do not exempt users.
+  Physical-device ad lifecycle verification is pending.
 - Preserve progress and economy keys. Never grant fake ad or purchase rewards,
   and never describe local balances as server-secure or cross-device.
 
 ## Current verification
 
+- For v0.41.4+47, `flutter analyze`, all 75 Flutter tests,
+  `python tool/static_quality.py`, and a release APK build using the local
+  rewarded/interstitial IDs passed. Physical-device ad testing remains
+  pending.
 - Flutter 3.47.0 / Dart 3.13.0: localization generation, format check across
   103 Dart files, analyzer, all 72 tests and Android debug APK build passed
   after the Material UI migration. Flutter 3.50 itself was not available for
@@ -126,6 +133,19 @@
   now mandatory; see [AGENTS.md](../../AGENTS.md).
 - Analyzer, all 72 Flutter tests, and production-config release APK build
   passed. Physical-device ad verification remains pending.
+
+## v0.41.4 update
+
+- Added Android interstitial ads with a 100-completion start threshold,
+  every-five-completions cadence, between-level placement, and a shared
+  five-minute full-screen cooldown.
+- Added the interstitial unit in ignored local `config/ads.prod.json`; debug
+  uses Google's official test unit. Interstitial impressions are consent-gated
+  in Analytics.
+- No ad-free entitlement is currently configured; card purchases do not
+  exempt users.
+- Updated package version to `0.41.4+47`; older changelog entries are
+  preserved. See [the release record](../releases/V0414_INTERSTITIAL_ADS.md).
 
 ## v0.40.0 update
 

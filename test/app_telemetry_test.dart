@@ -93,6 +93,7 @@ void main() {
     await telemetry.logAppStart();
     await telemetry.logLevelStart(120);
     await telemetry.logRewardedAdImpression();
+    await telemetry.logInterstitialAdImpression();
     await telemetry.logRewardedAdEarned(
       rewardType: 'helper_card',
       rewardAmount: 1,
@@ -109,6 +110,7 @@ void main() {
       'app_start',
       'level_start',
       'ad_impression',
+      'ad_impression',
       'rewarded_ad_earned',
     ]);
     expect(backend.events[1].$2, {'level_id': 120});
@@ -117,6 +119,10 @@ void main() {
       'ad_platform': 'admob',
     });
     expect(backend.events[3].$2, {
+      'ad_format': 'interstitial',
+      'ad_platform': 'admob',
+    });
+    expect(backend.events[4].$2, {
       'reward_type': 'helper_card',
       'reward_amount': 1,
     });

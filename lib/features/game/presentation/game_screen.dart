@@ -14,6 +14,7 @@ import '../../../services/audio_service.dart';
 import '../../../services/app_telemetry.dart';
 import '../../../services/rewarded_ads.dart';
 import '../../../services/admob_rewarded_ads.dart';
+import '../../../services/admob_interstitial_ads.dart';
 import '../../helpers/domain/help_inventory.dart';
 import '../../helpers/domain/help_action_service.dart';
 import '../../helpers/domain/achievement_rewards.dart';
@@ -315,8 +316,9 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
       duration: Duration(milliseconds: _reducedMotion ? 120 : 680),
     );
     if (!mounted) return;
+    int? completedCount;
     if (!GameConfig.adminEnabled) {
-      await _progress.complete(
+      completedCount = await _progress.complete(
         _level,
         usedBreakable: _brokeStoneThisLevel,
         usedRotation: _rotatedThisLevel,
@@ -340,6 +342,16 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     if (_level == GameConfig.levelCount) {
       Navigator.pop(context);
     } else {
+      if (completedCount != null) {
+        try {
+          await AdMobInterstitialAds.instance.showAfterLevelCompletion(
+            completedCount,
+          );
+        } catch (error, stackTrace) {
+          debugPrint('Interstitial ad flow failed: $error\n$stackTrace');
+        }
+      }
+      if (!mounted) return;
       await _load(_level + 1);
     }
   }

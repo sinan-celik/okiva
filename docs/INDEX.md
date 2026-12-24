@@ -33,6 +33,7 @@
 
 ## Release history
 
+- [Interstitial ads v0.41.4](releases/V0414_INTERSTITIAL_ADS.md)
 - [AdMob production rewarded-unit setup v0.41.3](releases/V0413_ADMOB_CONFIGURATION.md)
 - [Animation performance v0.33](releases/ANIMATION_PERFORMANCE_V033.md)
 - [Synchronized chain rule v0.35](releases/CHAIN_RULE_V035.md)

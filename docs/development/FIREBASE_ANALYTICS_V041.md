@@ -36,7 +36,7 @@ flag and the user's Settings consent are enabled.
 | `game_start` | A gameplay screen opens | none |
 | `level_start` | A level loads successfully, including a restart | `level_id` |
 | `purchase` | A new RevenueCat transaction is granted to the local card balance | item/product ID, card type, quantity, price/currency when returned, provider |
-| `ad_impression` | AdMob reports an actual rewarded-ad impression | `ad_format=rewarded`, `ad_platform=admob` |
+| `ad_impression` | AdMob reports an actual rewarded or interstitial impression | `ad_format=rewarded` or `interstitial`, `ad_platform=admob` |
 | `rewarded_ad_earned` | AdMob invokes the earned-reward callback | reward type and amount |
 | `app_language` | User property | selected app language, including `zh_Hant` |
 | `country` | User property | uppercase system-locale region code; no GPS |
