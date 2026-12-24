@@ -33,6 +33,7 @@
 
 ## Release history
 
+- [Roadmap checkpoint v0.41.5](releases/V0415_ROADMAP_CHECKPOINT.md)
 - [Interstitial ads v0.41.4](releases/V0414_INTERSTITIAL_ADS.md)
 - [AdMob production rewarded-unit setup v0.41.3](releases/V0413_ADMOB_CONFIGURATION.md)
 - [Animation performance v0.33](releases/ANIMATION_PERFORMANCE_V033.md)

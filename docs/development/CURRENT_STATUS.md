@@ -1,6 +1,6 @@
 # OKIVA: authoritative current project status
 
-**Source version:** `0.41.4+47` (24 December 2026). The package version is
+**Source version:** `0.41.5+48` (24 December 2026). The package version is
 defined in `pubspec.yaml`. Historical release notes describe their own versions;
 this file is the current status authority.
 
@@ -26,6 +26,9 @@ this file is the current status authority.
   `python tool/static_quality.py`, and the release APK build with local
   rewarded/interstitial configuration passed. Physical-device ad
   display/reward behavior is still pending.
+- v0.41.5+48 is documentation/planning only. `git diff --check` and
+  `python tool/static_quality.py` passed; no application build or tests were
+  run because runtime behavior did not change.
 - `dart format lib test integration_test` formatted 55 files. The required
   read-only check then passed: **103 files, 0 changes**.
 - A physical device integration smoke test passed on a Samsung SM A546E
@@ -78,6 +81,9 @@ this file is the current status authority.
   system-locale region code (not GPS). Firebase SDK identifiers/device
   metadata may be collected after opt-in and must be covered by the privacy
   notice.
+- Firebase Cloud Messaging is not installed or implemented. Push notification
+  purpose, permission/opt-in UX, localized content, foreground/background
+  behavior, token lifecycle and privacy handling need design and device QA.
 - Firebase debug configuration exists in the ignored
   `config/firebase.local.json`; generated Firebase options and
   `android/app/google-services.json` are present. No Android `key.properties`
@@ -91,38 +97,49 @@ this file is the current status authority.
 
 ## Open work, in priority order
 
-1. **Before GitHub publication:** review staged files and ignore rules.
-   `.gitignore` excludes build output, `.dart_tool`, production/local billing
-   configuration and signing files. The `origin` remote is configured.
-2. **Before purchase testing:** configure the RevenueCat Android app/public SDK
-   key and matching Google Play consumable products; verify RevenueCat Test
-   Store and Play closed-track success/cancel/failure flows. Keep purchases
-   disabled without those products. Add authenticated RevenueCat webhook
-   processing and a durable ledger before offering cross-device recovery,
-   refunds or server-secure balances.
-3. **Before Firebase release:** verify live Analytics DebugView events and
-   Crashlytics reports on a physical Android device, configure Crashlytics
-   native symbol upload, and update the privacy notice. Verify that consent-off
-   sends no events and consent revocation disables collection.
-4. **Toolchain follow-up:** rerun `flutter analyze` with Flutter 3.50 or later
-   and remove the generated-code deprecation suppression when upstream
-   `gen-l10n` emits the standalone Material delegates.
-5. **Device/store QA:** extend beyond the verified level 1001 chain smoke test:
-   test production rewarded/interstitial lifecycle, reward callbacks and
-   frequency, consent,
-   purchase test-track cases, progress/economy
-   migration, other level families, RTL/small screens, accessibility and
-   low-end performance on physical Android devices.
-6. **Localization:** native-speaker review of all 30 locales, including RTL,
-   pluralization, CJK rendering and narrow-screen overflow. Key parity is not
-   linguistic validation.
-7. **Solver confidence:** the Dart solver/game rules now replay all
-   chain-enabled levels, but do not yet have a full 1,500-level parity run.
-8. **Difficulty/content:** difficulty remains provisional and has no human
-   completion-rate calibration. Do not add levels until a content/test plan
-   establishes quality.
-9. **Toolchain maintenance:** verify Kotlin Gradle Plugin compatibility for
-   remaining Android plugins on the next Flutter toolchain update.
+1. **Highest integration priority — RevenueCat:** configure its Android app,
+   connect Google Play, set up `okiva_hint_5`, `okiva_eraser_5`, and
+   `okiva_path_clearer_5`, and provide only the public Android SDK key through
+   ignored local config. Verify Test Store and Play closed-track cases; keep
+   purchases disabled until matching products are returned. Never add an
+   `sk_...` secret to the app or Git. Add webhook-backed recovery/refund
+   handling before promising cross-device entitlements.
+2. **Google Play Games:** configure the Console project, OAuth/SHA-1 for the
+   intended signing certificate, real achievement IDs and tester accounts;
+   verify sign-in/sync on-device. Local achievements remain usable offline.
+3. **Firebase Messaging notifications:** FCM is not installed or implemented.
+   Decide notification purpose, permission/opt-in, token lifecycle, localized
+   content, foreground/background/deep-link behavior and privacy disclosures
+   before implementation.
+4. **Publishing preparation, after integration QA:** signing and AAB, internal/
+   closed Play testing, store listing/assets/localization, privacy policy and
+   Data safety disclosures, consent, Crashlytics symbols, and final device QA.
+   Review staged files and ignored local configuration before GitHub/Play
+   publication. This is a future gate, not a claim that OKIVA is release-ready.
+5. **Optional difficulty/content exploration:** consider easing/hardening
+   selected existing levels and combinations involving chains, ice or stones.
+   Preserve level IDs and progress; validate shipped changes with solver,
+   replay, difficulty and gameplay checks. Do not increase level count based
+   only on this proposal.
+6. **Firebase privacy/telemetry:** Analytics and Crashlytics remain
+   default-off, revocable and controlled by a shared Settings consent.
+   `OKIVA_FIREBASE_ENABLED` is also false by default and the Android manifest
+   disables collection. Always-on collection broadens usage and diagnostic/
+   device-data collection and needs an explicit product decision, privacy
+   review and aligned Play disclosures.
+7. Verify Firebase DebugView, Crashlytics, consent-off and revocation on a
+   physical device; complete Crashlytics symbol upload and privacy review.
+8. Rerun `flutter analyze` on Flutter 3.50 or later; arrange native-speaker
+   review for all 30 locales; establish full Dart/Python solver parity and
+   physical-device gameplay/accessibility QA.
+9. Track Flutter's Kotlin Gradle Plugin migration warning for `games_services`.
+
+## Validation/build scope
+
+- Do not build a release APK/AAB for every change. Use formatter/analyzer and
+  focused tests for Dart changes, corpus/solver checks for level data, and a
+  debug build/device test for native integration. Reserve release builds for
+  release candidates or release-only packaging/signing/configuration checks.
 
 ## Commands
 

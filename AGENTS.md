@@ -1,4 +1,4 @@
-> **GÜNCEL DURUM (v0.41.4+47, 24 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. Material widget'ları standalone `material_ui` paketine taşındı (Dart tabanı 3.13). RevenueCat satın alma akışı henüz proje/ürün anahtarları bekliyor. Firebase `okiva-game` Android uygulamasına bağlı; Analytics/Crashlytics kullanıcı izni varsayılan kapalı. AdMob rewarded/interstitial birimleri ayarlandı; interstitial yalnızca ilk 100 benzersiz bölüm tamamlamasından sonra, 5 bölüm ve 5 dakika sıklık sınırıyla gösterilebilir. Ayrıntı: `docs/development/CURRENT_STATUS.md`, `docs/development/FIREBASE_ANALYTICS_V041.md`, `docs/development/ADMOB_SETUP.md`.
+> **GÜNCEL DURUM (v0.41.5+48, 24 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. RevenueCat kurulumu birinci öncelik; Play Games Console ve Firebase Messaging/bildirimler sonraki entegrasyon işleri. Firebase Analytics/Crashlytics varsayılan kapalı ve kullanıcı iznine bağlı kalıyor. Yayın hazırlıkları bu entegrasyonlardan sonra yapılacak; zorluk/buz/zincir/taş bölüm düzenlemeleri olası içerik işi olarak kaydedildi, henüz uygulanmadı. Ayrıntı: `docs/development/CURRENT_STATUS.md`, `docs/development/PROJECT_SPEC.md`.
 
 # OKIVA: Agent handoff and single-source project ledger
 
@@ -10,6 +10,7 @@
 - Append the newest entry to the current changelog sections in `README.md`, `PROJECT_SPEC.md`, and this file. Preserve all older entries and add the release note to `docs/INDEX.md`.
 - Record what changed, the date/version, exact validation commands and their actual outcomes, plus any remaining blockers. Never mark a check as passed until it has been run.
 - Keep local ignored configuration out of Git; document the file path and setup required on another checkout without publishing private credentials.
+- Match validation to the change: documentation-only updates do not need a Flutter build; level-data edits need the relevant corpus/solver checks; Dart changes need analyzer and focused tests. Use debug builds/device tests for native integration and reserve release APK/AAB builds for release candidates or changes specifically affecting release packaging/signing.
 
 ## Identity and immutable decisions
 - Product: **OKIVA**, organization **Fizosoft**, Flutter package/project `okiva`, Android application ID `com.fizosoft.okiva`.
@@ -21,7 +22,7 @@
 - **30 locale choices** use Flutter ARB/gen_l10n with 84 keys. Key parity is checked; native linguistic review, RTL and small-screen QA remain required.
 - Market supports callback-gated rewarded helper-card grants and RevenueCat consumables. Purchases remain fail-closed until a RevenueCat public Android SDK key and matching products are configured; local claims do not provide cross-device recovery or refund reconciliation. Do not award fake ad rewards. Preserve performance, small memory footprint and first-tap arrow hit accuracy.
 
-## Current version and status (v0.41.4+47)
+## Current version and status (v0.41.5+48)
 - **1,500** level assets in 15 packs. Board-size ranges: 1-100 (6x6), 101-400 (7x7), 401-700 (8x8), 701-800 (9x9), 801-900 (10x10), 901-1250 (11x11), 1251-1500 (12x12).
 - Active mechanics include key/lock, ice, linked prerequisites, fixed and breakable stones, rotation, and synchronized two-arrow chains. Preserve all level IDs and progress/economy keys.
 - `assets/levels/validation_report.json` now summarizes all 1,500 levels. Independent Python solving passed 1,500/1,500 (24,034 states); Python replay proof also covers new levels 1001-1500.
@@ -34,15 +35,50 @@
 - Android scaffold uses AdMob app ID `ca-app-pub-9577898832448553~3100157549`; ignored `config/ads.prod.json` contains rewarded unit `ca-app-pub-9577898832448553/2638278065` and interstitial unit `ca-app-pub-9577898832448553/3794437901`. Debug uses Google's official test units. Interstitials are gated to every fifth unique completion after 100 and a shared five-minute full-screen cooldown; physical-device ad verification remains pending. No ad-free entitlement is configured. iOS scaffold is absent.
 
 ## Current work and exact next actions
-1. Before GitHub publication, review staged files, ignore rules, and the configured `origin` remote; preserve exclusions for build output and local configs.
-2. Rerun `flutter analyze` on Flutter 3.50 or later; remove the generated-code deprecation suppression when upstream `gen-l10n` emits standalone Material delegates.
-3. Verify Firebase DebugView, Crashlytics reporting, consent-off behavior, and consent revocation. Complete Android Crashlytics Gradle symbol upload and privacy-policy review before release.
-4. Before purchase testing, configure RevenueCat's Android app/public SDK key and matching Play consumable products; verify Test Store and Play closed-track cases. Keep purchases disabled without the key/products. Add webhook-backed durable transaction recovery and refund reconciliation before claiming cross-device entitlements.
-5. Test on physical Android: broader gameplay/tap accuracy, levels 49/50/80/150/300/500/501, help-card overlays, persistence migration, themes, RTL, reduced motion, ad lifecycle and store license cases. The level 1001 synchronized pair has passed a two-member tap smoke test.
-6. Arrange native-speaker review for all 30 locales and verify overflow, pluralization, RTL and CJK rendering.
-7. Establish Dart solver corpus/parity tests; Python solving all assets does not prove Dart solver parity.
-8. Calibrate difficulty and profile low-end frame timing before adding levels or claiming difficulty balance.
+1. **Highest integration priority — RevenueCat:** configure its Android app,
+   connect Google Play, set up `okiva_hint_5`, `okiva_eraser_5`, and
+   `okiva_path_clearer_5`, and provide only the public Android SDK key through
+   ignored local config. Verify Test Store and Play closed-track cases; keep
+   purchases disabled until products are returned. Never add an `sk_...`
+   secret to the app or Git. Add webhook-backed recovery/refund handling before
+   promising cross-device entitlements.
+2. **Google Play Games:** configure the Console project, OAuth/SHA-1 for the
+   intended signing certificate, real achievement IDs and tester accounts;
+   verify sign-in/sync on-device. Local achievements remain usable offline.
+3. **Firebase Messaging notifications:** FCM is not installed or implemented.
+   Decide notification purpose, permission/opt-in, token lifecycle, localized
+   content, foreground/background/deep-link behavior and privacy disclosures
+   before implementation.
+4. **Publishing preparation, after integration QA:** signing and AAB, internal/
+   closed Play testing, store listing/assets/localization, privacy policy and
+   Data safety disclosures, consent, Crashlytics symbols, and final device QA.
+   This is a future gate, not a claim that OKIVA is release-ready.
+5. **Optional difficulty/content exploration:** consider easing/hardening
+   selected existing levels and combinations involving chains, ice or stones.
+   Preserve level IDs and progress; validate shipped changes with solver,
+   replay, difficulty and gameplay checks. Do not increase level count based
+   only on this proposal.
+6. **Firebase privacy/telemetry:** Analytics and Crashlytics remain
+   default-off, revocable and controlled by a shared Settings consent.
+   `OKIVA_FIREBASE_ENABLED` is also false by default and the Android manifest
+   disables collection. Always-on collection broadens usage and diagnostic/
+   device-data collection and needs an explicit product decision, privacy
+   review and aligned Play disclosures.
+7. Verify Firebase DebugView, Crashlytics, consent-off and revocation on a
+   physical device; complete Crashlytics symbol upload and privacy review.
+8. Rerun `flutter analyze` on Flutter 3.50 or later; arrange native-speaker
+   review for all 30 locales; establish full Dart/Python solver parity and
+   physical-device gameplay/accessibility QA.
 9. Track Flutter's Kotlin Gradle Plugin migration warning for `games_services`.
+
+## Validation/build scope
+
+- Do not build a release APK/AAB for every change. Use formatter/analyzer and
+  focused tests for Dart changes, corpus/solver checks for level data, and a
+  debug build/device test for native integration. Reserve release builds for
+  release candidates or release-only packaging/signing/configuration checks.
+- v0.41.5+48 is a documentation/planning checkpoint: no runtime code or level
+  assets changed, so no Flutter build or tests were run.
 
 ## Source map
 | Path | Responsibility |
@@ -67,7 +103,19 @@
 | `tool/generate_levels.py`, `tool/analyze_difficulty.py` | generation and analysis |
 | `test/` | Dart and widget regression tests |
 
-## v0.41.4+47 current change log — 24 December 2026
+## v0.41.5+48 roadmap checkpoint — 24 December 2026
+- Recorded RevenueCat configuration as the highest-priority integration;
+  purchases remain fail-closed until configured and tested.
+- Recorded Play Games setup, Firebase Messaging notifications, and store/
+  release preparation as upcoming work.
+- Recorded optional level difficulty and chain/ice/stone tuning as a proposal;
+  no level assets or gameplay changed.
+- Kept Analytics/Crashlytics default-off pending privacy review and added
+  scoped validation guidance instead of requiring release builds for every
+  change. `git diff --check` and `python tool/static_quality.py` passed.
+  Documentation-only checkpoint; no Flutter build/tests were run.
+
+## v0.41.4+47 change log — 24 December 2026
 - Added production Android interstitial unit `ca-app-pub-9577898832448553/3794437901` in ignored `config/ads.prod.json`; debug continues to use Google's test interstitial.
 - Interstitials are eligible after 100 unique completed levels, every 5 unique completions, only between successful levels, with a five-minute cooldown shared with rewarded ads.
 - Unavailable interstitials are skipped; no ad-free entitlement or purchase exemption is currently implemented.

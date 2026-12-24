@@ -1,9 +1,9 @@
-> **Current status (v0.41.4+47, 24 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. Firebase Analytics and Crashlytics are configured for the `okiva-game` Android app behind an explicit, default-off consent setting. Android AdMob rewarded and interstitial units are configured; interstitials start only after 100 unique level completions and are capped at one per five completions and five minutes. Debug builds use Google test ads. Live Firebase and physical-device ad verification remain pending. See [current status](docs/development/CURRENT_STATUS.md), [Firebase setup and event contract](docs/development/FIREBASE_ANALYTICS_V041.md), and [AdMob setup](docs/development/ADMOB_SETUP.md).
+> **Current status (v0.41.5+48, 24 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. RevenueCat project/products are the first pending integration; Play Games Console setup and Firebase Messaging notifications follow. Analytics/Crashlytics remain default-off pending privacy review. Store/release preparation follows integration QA; difficulty and mechanic changes are possible future level work, not yet implemented. See [current status](docs/development/CURRENT_STATUS.md) and [roadmap checkpoint](docs/releases/V0415_ROADMAP_CHECKPOINT.md).
 
-# OKIVA v0.41.4 | Fizosoft
+# OKIVA v0.41.5 | Fizosoft
 
 Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
-`com.fizosoft.okiva`. The current source version is `0.41.4+47`.
+`com.fizosoft.okiva`. The current source version is `0.41.5+48`.
 
 ## Current project snapshot
 
@@ -24,6 +24,7 @@ Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
 - Analytics and Crashlytics require a Firebase project and local configuration.
   Collection is off until the user opts in; country is only the device locale's
   region code, never GPS.
+- Firebase Cloud Messaging and notification delivery are not implemented yet.
 
 ## Verify locally
 
@@ -124,6 +125,16 @@ See [AGENTS.md](AGENTS.md) for handoff rules, [PROJECT_SPEC.md](docs/development
   remains outstanding. See [current status](docs/development/CURRENT_STATUS.md).
 - There is no configured ad-free purchase entitlement yet; helper-card
   purchases do not currently exempt a device from interstitials.
+
+## v0.41.5+48 (documentation-only roadmap checkpoint)
+
+- Prioritized RevenueCat project/product setup, followed by Play Games and
+  Firebase Messaging notifications; store/release preparation follows.
+- Recorded optional level difficulty and chain/ice/stone tuning without
+  changing level assets, IDs, or gameplay.
+- Documented that release builds are for release candidates/native packaging
+  checks, not every edit. No Flutter build or tests were run for this
+  documentation-only update.
 
 ## Historical v0.10.0 package snapshot
 

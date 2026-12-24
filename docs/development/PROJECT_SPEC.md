@@ -1,6 +1,6 @@
 # OKIVA | Fizosoft - living project specification
 
-**Current version:** `0.41.4+47`
+**Current version:** `0.41.5+48`
 **Package:** `okiva`  
 **Android ID:** `com.fizosoft.okiva`  
 **Current status and verification:** [CURRENT_STATUS.md](CURRENT_STATUS.md)
@@ -69,18 +69,51 @@
 
 1. Use the verification commands and exact open items in
    [CURRENT_STATUS.md](CURRENT_STATUS.md).
-2. Configure RevenueCat's Android public SDK key and exact consumable products;
+2. **First integration priority:** configure RevenueCat's Android public SDK
+   key and exact consumable products;
    test with RevenueCat Test Store and then Google Play closed testing. Keep
    purchases unavailable until a matching product is returned. Add a
    webhook-backed ledger before claiming cross-device recovery or refund
    reconciliation.
-3. Before publishing, review tracked/staged files and ignore rules. The `origin`
+3. Set up and verify Play Games Console credentials/achievement IDs and
+   Firebase Cloud Messaging notifications. Messaging needs a separate design
+   for permission/opt-in, localized content, foreground/background behavior,
+   token handling and privacy; it is not currently implemented.
+4. After integrations, complete store/release preparation: signing and AAB,
+   internal/closed-track validation, privacy/Data safety disclosures, localized
+   store materials, consent, Crashlytics symbols and physical-device QA.
+5. Before publishing, review tracked/staged files and ignore rules. The `origin`
    remote is configured; never publish private local configuration or service
-   credentials.
-4. Firebase collection must remain disabled until project configuration,
+   credentials. This applies to both GitHub and Play publication.
+6. Firebase collection must remain disabled until project configuration,
    consent UX, privacy-policy review, and Android Crashlytics symbol-upload
    setup are complete. Do not claim release readiness before device,
    localization, privacy/consent and production store validation.
+7. Difficulty/content tuning is a proposal, not a commitment: adjust existing
+   level ease/hardness and consider chain/ice/stone combinations only after
+   solver, replay, difficulty and gameplay checks. Preserve level IDs and saved
+   progress; do not increase the shipped level count as part of unverified
+   tuning.
+
+## Analytics, debug and build policy
+
+- Analytics and Crashlytics currently share an explicit, revocable opt-in and
+  default to off. Do not switch them to always-on without an explicit product
+  decision, privacy/legal review and matching Play disclosures. Always-on
+  collection would gather events and Firebase diagnostic/device metadata from
+  non-consenting users; it improves sample coverage but is not required to
+  ship. Consider separate Analytics and Crashlytics controls if their policies
+  differ.
+- `OKIVA_FIREBASE_ENABLED` is a build-time Firebase configuration gate;
+  `OKIVA_ADMIN` is a separate internal QA mode, additionally guarded by
+  `kDebugMode`. Admin mode unlocks levels for testing and must never be
+  available in release builds. Firebase DebugView is a diagnostic workflow,
+  not a player-facing mode.
+- Do not run a production release build for every edit. Use formatter/analyzer
+  and focused tests for Dart changes, corpus/solver gates for level data, and
+  a debug build/device test when native integration requires it. Build release
+  APK/AAB for a release candidate or when validating release-only packaging,
+  signing, obfuscation or configuration.
 
 ## Release records and versioning
 
@@ -146,6 +179,17 @@
   exempt users.
 - Updated package version to `0.41.4+47`; older changelog entries are
   preserved. See [the release record](../releases/V0414_INTERSTITIAL_ADS.md).
+
+## v0.41.5+48 roadmap checkpoint — 24 December 2026
+
+- Prioritized RevenueCat project/product configuration and test-track
+  verification; documented Play Games and Firebase Messaging as subsequent
+  integrations, with store/release preparation after integration QA.
+- Recorded possible difficulty rebalancing and chain/ice/stone level changes
+  as uncommitted content work; no level assets or gameplay changed.
+- Documented default-off telemetry, internal-only admin/debug behavior, and
+  scoped build/test policy. This is a documentation/planning checkpoint; no
+  Flutter build or tests were run.
 
 ## v0.40.0 update
 
