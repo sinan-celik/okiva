@@ -2,8 +2,8 @@
 
 **Package version:** `0.41.0+43`  
 **Platform prepared:** Android  
-**Project status:** SDK and event wiring are present; no Firebase project or
-app options are configured. Collection is disabled until both the local build
+**Project status:** SDK and event wiring are present; the `okiva-game` Firebase
+project and Android app `com.fizosoft.okiva` are configured. Collection is disabled until both the local build
 flag and the user's Settings consent are enabled.
 
 ## Consent and privacy
@@ -49,10 +49,11 @@ local idempotency ledger. No transaction ID is sent to Analytics.
 ## Local Android setup
 
 1. Create an Android app in Firebase for package ID `com.fizosoft.okiva`.
-2. Copy `config/firebase.local.example.json` to the ignored
-   `config/firebase.local.json`.
-3. Fill in Firebase's Android `apiKey`, `appId`, `messagingSenderId`, and
-   `projectId`, then set `OKIVA_FIREBASE_ENABLED` to `"true"`.
+2. Run `flutterfire configure --project=okiva-game --platforms=android
+   --android-package-name=com.fizosoft.okiva` and keep the generated
+   `lib/firebase_options.dart` and `android/app/google-services.json`.
+3. Copy `config/firebase.local.example.json` to the ignored
+   `config/firebase.local.json`, then set `OKIVA_FIREBASE_ENABLED` to `"true"`.
 4. Start the `okiva (firebase debug)` launch configuration or run:
 
    ```powershell
@@ -66,12 +67,11 @@ the Flutter client.
 
 ## Remaining Firebase setup and verification
 
-- No Firebase project options, live Analytics DebugView events, Crashlytics
-  reports, or physical-device consent/revocation flow have been tested.
-- The Firebase Crashlytics Android Gradle plugin and native mapping/symbol
-  upload are not configured. Complete the official Android setup after the
-  Firebase project exists; its local `google-services.json` is ignored by
-  `android/.gitignore`.
+- Live Analytics DebugView events, Crashlytics reports, and physical-device
+  consent/revocation flow have not been tested.
+- The Firebase Crashlytics Android Gradle plugin is configured, but native
+  mapping/symbol upload must still be completed for release builds.
+  `google-services.json` is ignored by `android/.gitignore`.
 - iOS is not present in this project and is not configured.
 - Before release, verify consent-off produces no events/reports, consent-on
   produces each documented event, revocation stops collection, and the privacy

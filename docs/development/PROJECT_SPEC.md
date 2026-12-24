@@ -49,8 +49,8 @@
   synchronized groups; the painter connector and both-member hit path have
   focused tests. Phone readability and physical touch QA are still pending.
 - Firebase event hooks, Crashlytics error handlers, and the consent setting
-  have automated tests. No Firebase project, live event, or native crash upload
-  has been verified.
+  have automated tests. The `okiva-game` Android Firebase app is configured,
+  but live events and native crash uploads have not been verified.
 - Android scaffold exists; iOS scaffold is absent. Physical-device, store,
   native-speaker and performance checks remain pending.
 
@@ -77,7 +77,8 @@
   impressions/rewards, and Flutter/platform fatal errors.
 - Added `app_language` and `country` user properties; `country` is a device
   locale region code, not location data. Collection is off by default and can
-  be revoked in Settings; no Firebase project is configured.
+  be revoked in Settings; the `okiva-game` project is configured and live
+  device verification remains pending.
 - Added 2 consent strings across all 30 ARBs (84 message keys). Translation
   parity is tested; native proofreading remains pending.
 - See [Firebase Analytics and Crashlytics setup](FIREBASE_ANALYTICS_V041.md).

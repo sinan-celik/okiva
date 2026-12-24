@@ -52,17 +52,22 @@ this file is the current status authority.
   SharedPreferences transaction ledger does not provide cross-device
   reconciliation, reinstall recovery, or refund reversal. No RevenueCat
   webhook backend or AdMob server-side reward verification is configured.
-- Firebase Analytics/Crashlytics packages and event hooks are installed, but
-  `OKIVA_FIREBASE_ENABLED` defaults to false and no Firebase project options
-  exist. Settings consent is explicit, local, revocable and defaults off.
+- Firebase Analytics/Crashlytics packages and event hooks are installed for the
+  `okiva-game` project. The Android app `com.fizosoft.okiva`, generated
+  `firebase_options.dart`, `google-services.json`, and Gradle plugins are
+  configured. `OKIVA_FIREBASE_ENABLED` defaults to false and must be enabled by
+  the Firebase debug build configuration. Settings consent is explicit, local,
+  revocable and defaults off.
   `app_language` uses the selected app language; `country` is only the device
   system-locale region code (not GPS). Firebase SDK identifiers/device
   metadata may be collected after opt-in and must be covered by the privacy
   notice.
-- Credential-file check found no local Firebase config, `google-services.json`,
-  Android `key.properties`, or keystore files. Root/Android ignore rules protect
-  these paths/extensions; this workspace has no Git metadata, so tracked-file
-  status cannot be checked here.
+- Firebase debug configuration exists in the ignored
+  `config/firebase.local.json`; generated Firebase options and
+  `android/app/google-services.json` are present. No Android `key.properties`
+  or keystore files were found. Ignore rules protect these paths/extensions.
+  This workspace has no Git metadata, so tracked-file status cannot be checked
+  here.
 - Progress and economy are local SharedPreferences records, not a secure
   multi-device entitlement ledger. No timed card refill is implemented.
 - Google Play Games identifiers and production account setup are external and
@@ -80,12 +85,10 @@ this file is the current status authority.
    disabled without those products. Add authenticated RevenueCat webhook
    processing and a durable ledger before offering cross-device recovery,
    refunds or server-secure balances.
-3. **Before Firebase testing/release:** create the Android Firebase app, copy
-   `config/firebase.local.example.json` to the ignored
-   `config/firebase.local.json`, add project options, and explicitly enable
-   the local build. Configure Crashlytics Gradle symbol upload and update the
-   privacy notice before release. Verify that consent-off sends no events and
-   consent revocation disables collection.
+3. **Before Firebase release:** verify live Analytics DebugView events and
+   Crashlytics reports on a physical Android device, configure Crashlytics
+   native symbol upload, and update the privacy notice. Verify that consent-off
+   sends no events and consent revocation disables collection.
 4. **Toolchain follow-up:** rerun `flutter analyze` with Flutter 3.50 or later
    and remove the generated-code deprecation suppression when upstream
    `gen-l10n` emits the standalone Material delegates.
@@ -132,8 +135,7 @@ Never add a RevenueCat secret (`sk_...`) to a client build.
 
 Firebase local setup: copy
 `config/firebase.local.example.json` to the ignored
-`config/firebase.local.json`, fill in Firebase's public Android app options,
-set `OKIVA_FIREBASE_ENABLED` to `"true"`, and choose the Firebase debug launch
+`config/firebase.local.json`, set `OKIVA_FIREBASE_ENABLED` to `"true"`, and choose the Firebase debug launch
 configuration. Collection still requires opt-in in Settings.
 See [FIREBASE_ANALYTICS_V041.md](FIREBASE_ANALYTICS_V041.md).
 

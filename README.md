@@ -1,4 +1,4 @@
-> **Current status (v0.41.2+45, 23 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. Firebase Analytics and Crashlytics event plumbing is prepared behind an explicit, default-off consent setting. Material widgets use the standalone `material_ui` package. No Firebase project is configured, so no telemetry is sent. See [current status](docs/development/CURRENT_STATUS.md), [Firebase setup and event contract](docs/development/FIREBASE_ANALYTICS_V041.md), and [v0.40 billing notes](docs/development/MARKET_BILLING_V040.md).
+> **Current status (v0.41.2+45, 24 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. Firebase Analytics and Crashlytics are configured for the `okiva-game` Android app behind an explicit, default-off consent setting. Material widgets use the standalone `material_ui` package. Live Firebase events and Crashlytics reports remain unverified. See [current status](docs/development/CURRENT_STATUS.md), [Firebase setup and event contract](docs/development/FIREBASE_ANALYTICS_V041.md), and [v0.40 billing notes](docs/development/MARKET_BILLING_V040.md).
 
 # OKIVA v0.41.2 | Fizosoft
 

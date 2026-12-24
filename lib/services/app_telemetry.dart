@@ -6,6 +6,8 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../firebase_options.dart';
+
 abstract interface class TelemetryBackend {
   Future<void> initialize();
   Future<void> setCollectionEnabled(bool enabled);
@@ -177,12 +179,7 @@ class AppTelemetry {
 }
 
 class FirebaseTelemetryBackend implements TelemetryBackend {
-  static const _firebaseOptions = FirebaseOptions(
-    apiKey: String.fromEnvironment('FIREBASE_API_KEY'),
-    appId: String.fromEnvironment('FIREBASE_APP_ID'),
-    messagingSenderId: String.fromEnvironment('FIREBASE_MESSAGING_SENDER_ID'),
-    projectId: String.fromEnvironment('FIREBASE_PROJECT_ID'),
-  );
+  static final _firebaseOptions = DefaultFirebaseOptions.android;
 
   FirebaseAnalytics? _analytics;
   FirebaseCrashlytics? _crashlytics;
