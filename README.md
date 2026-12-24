@@ -135,7 +135,7 @@ them as current. Use the linked current status above.
 5. Confirm both `namespace` and `applicationId` in `android/app/build.gradle.kts` (or `.gradle`) equal `com.fizosoft.okiva`.
 6. Android Studio: open the project root, wait for Gradle sync, choose a device and run `lib/main.dart`.
 
-**Do not merge** old `lib/src/` files or old `test/widget_test.dart` containing `MyApp` into this project. The included widget test pumps `OkivaApp`.
+The included widget test pumps `OkivaApp`.
 
 ## How help cards work
 
