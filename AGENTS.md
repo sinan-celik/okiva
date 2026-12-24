@@ -1,4 +1,4 @@
-> **GÜNCEL DURUM (v0.41.7+50, 24 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. RevenueCat kurulumu birinci öncelik; Play Games Console ve Firebase Messaging/bildirimler sonraki işler. Analytics/Crashlytics varsayılan açık hedefi seçildi ancak kamuya açık politika URL'si, yayıncı adı ve gizlilik iletişim adresi eksik; bu nedenle mevcut kapalı varsayılan korunuyor. Taslak `docs/privacy/PRIVACY_POLICY_DRAFT.md` yayımlanmaya hazır değil. Türkiye + AB/AEA gereklilikleri doğrulanmalı; kolay kapatma ve izinden bağımsız hediye ilkeleri korunmalı. Ayrıntı: `docs/development/CURRENT_STATUS.md`.
+> **GÜNCEL DURUM (v0.41.8+51, 25 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. v0.41.7 release açılış çökmesi Room/R8 constructor kuralıyla giderildi ve Android 16 Samsung cihazında doğrulandı. RevenueCat kurulumu birinci öncelik; Play Games Console ve Firebase Messaging/bildirimler sonraki işler. Analytics/Crashlytics varsayılan açık hedefi seçildi ancak kamuya açık politika URL'si, yayıncı adı ve gizlilik iletişim adresi eksik; bu nedenle mevcut kapalı varsayılan korunuyor. Taslak `docs/privacy/PRIVACY_POLICY_DRAFT.md` yayımlanmaya hazır değil. Türkiye + AB/AEA gereklilikleri doğrulanmalı; kolay kapatma ve izinden bağımsız hediye ilkeleri korunmalı. Ayrıntı: `docs/development/CURRENT_STATUS.md`.
 
 # OKIVA: Agent handoff and single-source project ledger
 
@@ -22,7 +22,7 @@
 - **30 locale choices** use Flutter ARB/gen_l10n with 84 keys. Key parity is checked; native linguistic review, RTL and small-screen QA remain required.
 - Market supports callback-gated rewarded helper-card grants and RevenueCat consumables. Purchases remain fail-closed until a RevenueCat public Android SDK key and matching products are configured; local claims do not provide cross-device recovery or refund reconciliation. Do not award fake ad rewards. Preserve performance, small memory footprint and first-tap arrow hit accuracy.
 
-## Current version and status (v0.41.7+50)
+## Current version and status (v0.41.8+51)
 - **1,500** level assets in 15 packs. Board-size ranges: 1-100 (6x6), 101-400 (7x7), 401-700 (8x8), 701-800 (9x9), 801-900 (10x10), 901-1250 (11x11), 1251-1500 (12x12).
 - Active mechanics include key/lock, ice, linked prerequisites, fixed and breakable stones, rotation, and synchronized two-arrow chains. Preserve all level IDs and progress/economy keys.
 - `assets/levels/validation_report.json` now summarizes all 1,500 levels. Independent Python solving passed 1,500/1,500 (24,034 states); Python replay proof also covers new levels 1001-1500.
@@ -37,6 +37,8 @@
 - App and test Material imports use `material_ui`; localization delegates use the new package at runtime. Dart minimum is 3.13. The generated localization file's deprecation is narrowly suppressed because the current upstream `gen-l10n` template still emits legacy delegates.
 - Dart replay test solves all 334 packaged chain levels / 361 groups; painter and hit testing have focused regressions. Level 1001 was also verified on a connected Samsung device, tapping each group member in turn. Broader physical-device readability/gameplay QA remains open.
 - Android scaffold uses AdMob app ID `ca-app-pub-9577898832448553~3100157549`; ignored `config/ads.prod.json` contains rewarded unit `ca-app-pub-9577898832448553/2638278065` and interstitial unit `ca-app-pub-9577898832448553/3794437901`. Debug uses Google's official test units. Interstitials are gated to every fifth unique completion after 100 and a shared five-minute full-screen cooldown; physical-device ad verification remains pending. No ad-free entitlement is configured. iOS scaffold is absent.
+- The v0.41.7+50 release crash was isolated to R8 removing a reflectively constructed Room database constructor. `android/app/proguard-rules.pro` now keeps Room database constructors. Version 0.41.8+51 release APK built and launched on Samsung SM A546E (Android 16 / API 36); WorkManager initialized and `MainActivity` remained resumed. App data was not cleared.
+- The first release build attempt exhausted native memory with the default 8 GB Gradle heap on this 7 GB host. Gradle heap/metaspace limits are now 4 GB/2 GB; a retry using JDK 17 built successfully. Flutter's global JDK selection was restored afterward. The APK is still debug-signed and is not ready for Play publication.
 
 ## Current work and exact next actions
 1. **Highest integration priority — RevenueCat:** configure its Android app,
@@ -100,12 +102,32 @@
 | `lib/features/helpers/` | consumable help cards |
 | `lib/features/market/data/revenuecat_store.dart` | RevenueCat SDK adapter boundary |
 | `lib/services/app_telemetry.dart` | consent-gated Firebase Analytics and Crashlytics |
+| `android/app/proguard-rules.pro` | R8 keep rules for reflectively created Room databases |
+| `android/gradle.properties` | Android Gradle memory limits |
 | `lib/features/settings/` | sound/theme/language preferences |
 | `assets/levels/difficulty_report.json` | score and dependency metrics |
 | `assets/levels/validation_report.json` | all 1,500 level solver/checksum summary |
 | `tool/verify_all_levels.py` | reproducible full-corpus Python solver gate |
 | `tool/generate_levels.py`, `tool/analyze_difficulty.py` | generation and analysis |
 | `test/` | Dart and widget regression tests |
+
+## v0.41.8+51 Android release startup fix — 25 December 2026
+- Reproduced the v0.41.7+50 release-only WorkManager startup crash; the
+  unminified debug build launched successfully on the same device and data.
+- Added a focused R8 rule to retain Room-generated database constructors and
+  reduced Gradle JVM limits to fit this 7 GB host.
+- Diagnostic v0.41.7+50 `flutter build apk --debug` passed and launched on
+  the same device with existing app data. The v0.41.8 production-config release
+  build initially failed with the 8 GB heap, then passed with JDK 17 and the
+  4 GB heap.
+- Installed release version 0.41.8+51 on Samsung SM A546E (Android 16 / API
+  36): Firebase initialization succeeded, WorkManager initialized and
+  `MainActivity` remained resumed without a fatal exception. User app data was
+  preserved.
+- `git diff --check` and `python tool/static_quality.py` passed. Dart analyzer
+  and tests were not run because no Dart behavior changed. The APK remains
+  debug-signed; production signing and broader device QA are still pending.
+- Full record: `docs/releases/V0418_ANDROID_STARTUP_FIX.md`.
 
 ## v0.41.7+50 privacy policy draft — 24 December 2026
 - Added an implementation-based, explicitly unpublished privacy-policy draft with unresolved publisher, contact, retention, SDK and regional review details.

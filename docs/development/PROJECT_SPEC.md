@@ -1,6 +1,6 @@
 # OKIVA | Fizosoft - living project specification
 
-**Current version:** `0.41.7+50`
+**Current version:** `0.41.8+51`
 **Package:** `okiva`  
 **Android ID:** `com.fizosoft.okiva`  
 **Current status and verification:** [CURRENT_STATUS.md](CURRENT_STATUS.md)
@@ -71,6 +71,11 @@
   but live events and native crash uploads have not been verified.
 - Android scaffold exists; iOS scaffold is absent. Physical-device, store,
   native-speaker and performance checks remain pending.
+- v0.41.8+51 fixes a release-only WorkManager startup crash by keeping
+  reflectively instantiated Room database constructors through R8. The
+  production-config release APK launched on Samsung SM A546E (Android 16 /
+  API 36) with WorkManager initialized and `MainActivity` resumed. The APK is
+  debug-signed and is not publishable.
 
 ## Current release gates
 
@@ -230,6 +235,25 @@
 - `git diff --check` and `python tool/static_quality.py` passed. Documentation
   only; no Flutter build or tests were run.
 - See [the draft](../privacy/PRIVACY_POLICY_DRAFT.md).
+
+## v0.41.8+51 Android release startup fix — 25 December 2026
+
+- Added an R8 keep rule for Room-generated database constructors after
+  reproducing a release-only WorkManager startup crash; the debug build worked
+  on the same device and stored app data.
+- Reduced Gradle JVM heap/metaspace limits from 8 GB/4 GB to 4 GB/2 GB after
+  the initial release build failed to allocate native memory on this 7 GB host.
+- Diagnostic v0.41.7+50 `flutter build apk --debug` passed and launched on
+  the same device with existing app data. The v0.41.8 production-config release
+  build passed using a temporary JDK 17 selection; Flutter's previous JDK
+  setting was restored.
+- The release APK installed and launched on Samsung SM A546E (Android 16 /
+  API 36); Firebase and WorkManager initialization succeeded, and
+  `MainActivity` remained resumed. User app data was preserved.
+- `git diff --check` and `python tool/static_quality.py` passed. Dart analyzer
+  and tests were not run because no Dart behavior changed. Production signing
+  and broader release QA remain pending.
+- See [the detailed release record](../releases/V0418_ANDROID_STARTUP_FIX.md).
 
 ## v0.40.0 update
 

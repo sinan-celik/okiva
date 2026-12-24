@@ -1,6 +1,6 @@
 # OKIVA: authoritative current project status
 
-**Source version:** `0.41.7+50` (24 December 2026). The package version is
+**Source version:** `0.41.8+51` (25 December 2026). The package version is
 defined in `pubspec.yaml`. Historical release notes describe their own versions;
 this file is the current status authority.
 
@@ -36,6 +36,20 @@ this file is the current status authority.
   `python tool/static_quality.py` passed; no Flutter build/tests were run and
   collection behavior is unchanged. Required identity/contact and policy
   details remain placeholders.
+- v0.41.8+51 fixes a release-only startup crash: WorkManager's Room database
+  is created reflectively, so `android/app/proguard-rules.pro` now preserves
+  Room database constructors through R8. The unminified debug APK launched on
+  the same phone before the fix; after the fix the production-config release
+  APK launched on Samsung SM A546E (Android 16 / API 36), logged successful
+  Firebase initialization and WorkManager initialization, and kept
+  `MainActivity` resumed. App data was not cleared.
+- The first release build attempt failed because the Gradle daemon's 8 GB heap
+  could not allocate native memory on this 7 GB host. `android/gradle.properties`
+  now caps heap/metaspace at 4 GB/2 GB. The retry passed with the temporarily
+  selected JDK 17; Flutter's previous global JDK setting was restored. The
+  generated APK is debug-signed, not production-signable.
+- `git diff --check` and `python tool/static_quality.py` passed. Dart analyzer
+  and tests were not run because this change does not modify Dart behavior.
 - `dart format lib test integration_test` formatted 55 files. The required
   read-only check then passed: **103 files, 0 changes**.
 - A physical device integration smoke test passed on a Samsung SM A546E
@@ -131,6 +145,7 @@ this file is the current status authority.
 4. **Publishing preparation, after integration QA:** signing and AAB, internal/
    closed Play testing, store listing/assets/localization, privacy policy and
    Data safety disclosures, consent, Crashlytics symbols, and final device QA.
+   The v0.41.8 APK is debug-signed; production signing is still required.
    Review staged files and ignored local configuration before GitHub/Play
    publication. This is a future gate, not a claim that OKIVA is release-ready.
 5. **Optional difficulty/content exploration:** consider easing/hardening

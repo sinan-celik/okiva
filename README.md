@@ -1,9 +1,9 @@
-> **Current status (v0.41.7+50, 24 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. RevenueCat project/products are the first pending integration; Play Games Console setup and Firebase Messaging notifications follow. Analytics/Crashlytics are intended to default on after required disclosures, but remain disabled until the unpublished [privacy-policy draft](docs/privacy/PRIVACY_POLICY_DRAFT.md) is completed and Türkiye + EU/EEA requirements are verified.
+> **Current status (v0.41.8+51, 25 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. The v0.41.7 release startup crash is fixed and the v0.41.8 release APK launched on Samsung SM A546E (Android 16 / API 36). RevenueCat project/products are the first pending integration; Play Games Console setup and Firebase Messaging notifications follow. Analytics/Crashlytics are intended to default on after required disclosures, but remain disabled until the unpublished [privacy-policy draft](docs/privacy/PRIVACY_POLICY_DRAFT.md) is completed and Türkiye + EU/EEA requirements are verified.
 
-# OKIVA v0.41.7 | Fizosoft
+# OKIVA v0.41.8 | Fizosoft
 
 Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
-`com.fizosoft.okiva`. The current source version is `0.41.7+50`.
+`com.fizosoft.okiva`. The current source version is `0.41.8+51`.
 
 ## Current project snapshot
 
@@ -18,6 +18,10 @@ Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
   anonymous App User ID; an OKIVA membership is not required.
 - Android scaffold is present; the physical-device chain smoke test passed on
   one Samsung device. iOS is absent, and broad device QA remains pending.
+- Fixed the release-only Android startup crash in v0.41.7 by retaining
+  reflectively created Room database constructors for R8. Release v0.41.8+51
+  launches on Samsung SM A546E (Android 16 / API 36); the APK is debug-signed
+  and is not a Play-ready build.
 - Android AdMob rewarded and interstitial IDs are configured. Interstitials
   are frequency-capped and appear only between levels after the first 100
   unique completions. Debug continues to use Google's official test units.
@@ -164,6 +168,21 @@ See [AGENTS.md](AGENTS.md) for handoff rules, [PROJECT_SPEC.md](docs/development
   prompt, collection default, app code or runtime behavior changed.
 - `git diff --check` and `python tool/static_quality.py` passed. No Flutter
   build or tests were run; this is documentation-only.
+
+## v0.41.8+51 (Android release startup fix)
+
+- Fixed the release-only WorkManager startup crash with a Room constructor
+  keep rule for R8; reduced Gradle memory limits to fit the available host.
+- Diagnostic v0.41.7+50 `flutter build apk --debug` passed and launched on
+  the same device with existing app data. The v0.41.8 production-config release
+  build passed on JDK 17 after a native-memory failure with the 8 GB heap.
+- Installed and launched release version 0.41.8+51 on Samsung SM A546E
+  (Android 16 / API 36); WorkManager initialized and the main activity stayed
+  active. App data was preserved.
+- `git diff --check` and `python tool/static_quality.py` passed. No Dart
+  analyzer/tests were run. The APK remains debug-signed; signing and broader
+  release QA are still required.
+- See [the release record](docs/releases/V0418_ANDROID_STARTUP_FIX.md).
 
 ## Historical v0.10.0 package snapshot
 

@@ -34,6 +34,7 @@
 
 ## Release history
 
+- [Android release startup fix v0.41.8](releases/V0418_ANDROID_STARTUP_FIX.md)
 - [Privacy policy draft v0.41.7](releases/V0417_PRIVACY_POLICY_DRAFT.md)
 - [Telemetry policy decision v0.41.6](releases/V0416_TELEMETRY_POLICY.md)
 - [Roadmap checkpoint v0.41.5](releases/V0415_ROADMAP_CHECKPOINT.md)
