@@ -33,6 +33,7 @@
 
 ## Release history
 
+- [AdMob production rewarded-unit setup v0.41.3](releases/V0413_ADMOB_CONFIGURATION.md)
 - [Animation performance v0.33](releases/ANIMATION_PERFORMANCE_V033.md)
 - [Synchronized chain rule v0.35](releases/CHAIN_RULE_V035.md)
 - [Code review v0.29](releases/CODE_REVIEW_V029.md)

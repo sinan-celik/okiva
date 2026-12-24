@@ -1,9 +1,9 @@
-> **Current status (v0.41.2+45, 24 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. Firebase Analytics and Crashlytics are configured for the `okiva-game` Android app behind an explicit, default-off consent setting. Material widgets use the standalone `material_ui` package. Live Firebase events and Crashlytics reports remain unverified. See [current status](docs/development/CURRENT_STATUS.md), [Firebase setup and event contract](docs/development/FIREBASE_ANALYTICS_V041.md), and [v0.40 billing notes](docs/development/MARKET_BILLING_V040.md).
+> **Current status (v0.41.3+46, 24 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. Firebase Analytics and Crashlytics are configured for the `okiva-game` Android app behind an explicit, default-off consent setting. The Android AdMob app and rewarded unit IDs are configured; debug builds still use Google test ads. Live Firebase and physical-device ad verification remain pending. See [current status](docs/development/CURRENT_STATUS.md), [Firebase setup and event contract](docs/development/FIREBASE_ANALYTICS_V041.md), and [AdMob setup](docs/development/ADMOB_SETUP.md).
 
-# OKIVA v0.41.2 | Fizosoft
+# OKIVA v0.41.3 | Fizosoft
 
 Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
-`com.fizosoft.okiva`. The current source version is `0.41.2+45`.
+`com.fizosoft.okiva`. The current source version is `0.41.3+46`.
 
 ## Current project snapshot
 
@@ -17,6 +17,9 @@ Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
   ledger is not cross-device or refund reconciliation.
 - Android scaffold is present; the physical-device chain smoke test passed on
   one Samsung device. iOS is absent, and broad device QA remains pending.
+- Android AdMob application and production rewarded-unit IDs are configured;
+  debug continues to use Google's official test unit. Production ad behavior
+  still needs physical-device verification.
 - Analytics and Crashlytics require a Firebase project and local configuration.
   Collection is off until the user opts in; country is only the device locale's
   region code, never GPS.
@@ -91,6 +94,19 @@ See [AGENTS.md](AGENTS.md) for handoff rules, [PROJECT_SPEC.md](docs/development
   now passes with 0 changes; all 72 Flutter tests and `flutter analyze` pass,
   and the Android debug APK builds successfully.
 - No gameplay, locale keys, saved data, or level assets changed.
+
+## v0.41.3
+
+- Configured the Android production rewarded-ad unit ID locally; debug builds
+  continue to use Google's official test unit.
+- Bumped package version to `0.41.3+46`.
+- Added the append-only, versioned change-log policy to `AGENTS.md` and recorded
+  this release in the project ledger and release notes.
+- `flutter analyze`, all 72 Flutter tests, and a release APK build using the
+  local production-ad configuration passed. Physical-device ad lifecycle and
+  reward verification remain pending.
+- Local production ad configuration is ignored by Git and must be supplied
+  separately for another checkout.
 
 ## Historical v0.10.0 package snapshot
 

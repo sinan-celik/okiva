@@ -1,6 +1,6 @@
 # OKIVA: authoritative current project status
 
-**Source version:** `0.41.2+45` (23 December 2026). The package version is
+**Source version:** `0.41.3+46` (24 December 2026). The package version is
 defined in `pubspec.yaml`. Historical release notes describe their own versions;
 this file is the current status authority.
 
@@ -17,6 +17,11 @@ this file is the current status authority.
   environment is not installed here; verification used Flutter 3.47.0 / Dart
   3.13.0. The build warns that `games_services` uses the Kotlin Gradle Plugin,
   which Flutter plans to stop supporting in a future release.
+- For v0.41.3+46, `flutter analyze`, all 72 Flutter tests,
+  `python tool/static_quality.py`, and
+  `flutter build apk --release --dart-define-from-file=config/ads.prod.json`
+  passed. The generated release APK builds with the production rewarded-unit
+  configuration; this does not replace physical-device ad verification.
 - `dart format lib test integration_test` formatted 55 files. The required
   read-only check then passed: **103 files, 0 changes**.
 - A physical device integration smoke test passed on a Samsung SM A546E
@@ -35,8 +40,11 @@ this file is the current status authority.
   packs (24,034 explored states). The deterministic summary is
   `assets/levels/validation_report.json`; 1001-1500 replay proofs are in
   `assets/levels/validation_1001_1500.json`.
-- Android scaffold exists. The manifest uses Google's AdMob **test app ID**.
-  iOS scaffold is absent.
+- Android manifest uses the registered OKIVA AdMob app ID
+  `ca-app-pub-9577898832448553~3100157549`. The production Android rewarded
+  unit ID is set in ignored `config/ads.prod.json`; debug builds still use
+  Google's rewarded-ad test unit. Physical-device ad lifecycle and reward
+  verification remain pending. iOS scaffold is absent.
 
 ## Current product and integration scope
 
@@ -65,9 +73,9 @@ this file is the current status authority.
 - Firebase debug configuration exists in the ignored
   `config/firebase.local.json`; generated Firebase options and
   `android/app/google-services.json` are present. No Android `key.properties`
-  or keystore files were found. Ignore rules protect these paths/extensions.
-  This workspace has no Git metadata, so tracked-file status cannot be checked
-  here.
+  or keystore files were found. The production AdMob file
+  `config/ads.prod.json` is also ignored. Ignore rules protect these paths and
+  extensions. Git metadata and the `origin` remote are configured.
 - Progress and economy are local SharedPreferences records, not a secure
   multi-device entitlement ledger. No timed card refill is implemented.
 - Google Play Games identifiers and production account setup are external and
@@ -75,10 +83,9 @@ this file is the current status authority.
 
 ## Open work, in priority order
 
-1. **Before GitHub publication:** initialize/attach the intended Git repository
-   and remote; review staged files. `.gitignore` excludes build output,
-   `.dart_tool`, production/local billing configuration and signing files.
-   This workspace currently has no `.git` metadata.
+1. **Before GitHub publication:** review staged files and ignore rules.
+   `.gitignore` excludes build output, `.dart_tool`, production/local billing
+   configuration and signing files. The `origin` remote is configured.
 2. **Before purchase testing:** configure the RevenueCat Android app/public SDK
    key and matching Google Play consumable products; verify RevenueCat Test
    Store and Play closed-track success/cancel/failure flows. Keep purchases
@@ -93,7 +100,8 @@ this file is the current status authority.
    and remove the generated-code deprecation suppression when upstream
    `gen-l10n` emits the standalone Material delegates.
 5. **Device/store QA:** extend beyond the verified level 1001 chain smoke test:
-   test ad lifecycle and consent, purchase test-track cases, progress/economy
+   test production rewarded-ad lifecycle/reward callbacks and consent,
+   purchase test-track cases, progress/economy
    migration, other level families, RTL/small screens, accessibility and
    low-end performance on physical Android devices.
 6. **Localization:** native-speaker review of all 30 locales, including RTL,

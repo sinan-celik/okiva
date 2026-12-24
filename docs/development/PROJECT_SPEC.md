@@ -1,6 +1,6 @@
 # OKIVA | Fizosoft - living project specification
 
-**Current version:** `0.41.2+45`  
+**Current version:** `0.41.3+46`
 **Package:** `okiva`  
 **Android ID:** `com.fizosoft.okiva`  
 **Current status and verification:** [CURRENT_STATUS.md](CURRENT_STATUS.md)
@@ -34,6 +34,10 @@
   defaults off, can be revoked in Settings, and requires local Firebase project
   options. The `country` property is derived only from the device locale region,
   not GPS; do not send direct identifiers, receipts or transaction IDs.
+- Android AdMob app and rewarded-unit IDs are configured. Debug builds always
+  use Google's official test ad unit; production unit configuration remains
+  local and ignored by Git. Physical-device ad lifecycle verification is
+  pending.
 - Preserve progress and economy keys. Never grant fake ad or purchase rewards,
   and never describe local balances as server-secure or cross-device.
 
@@ -63,12 +67,27 @@
    purchases unavailable until a matching product is returned. Add a
    webhook-backed ledger before claiming cross-device recovery or refund
    reconciliation.
-3. Before publishing, establish Git history and a remote; this workspace has no
-   `.git` metadata. Review `.gitignore` and never publish local credentials.
+3. Before publishing, review tracked/staged files and ignore rules. The `origin`
+   remote is configured; never publish private local configuration or service
+   credentials.
 4. Firebase collection must remain disabled until project configuration,
    consent UX, privacy-policy review, and Android Crashlytics symbol-upload
    setup are complete. Do not claim release readiness before device,
    localization, privacy/consent and production store validation.
+
+## Release records and versioning
+
+- For every meaningful code, configuration, or release-status change, create a
+  dated, versioned release note and append to the current changelogs. Never
+  overwrite, delete, or silently rewrite earlier release records.
+- Increment package version and build number in `pubspec.yaml`; synchronize
+  `README.md`, this specification, `CURRENT_STATUS.md`, and `AGENTS.md`, then
+  add the release note to `docs/INDEX.md`.
+- Record exact validation commands and outcomes, plus remaining blockers.
+  Keep local ignored configuration out of Git and document how another
+  checkout can configure it.
+- The agent handoff in [AGENTS.md](../../AGENTS.md) is the operational source
+  for this rule.
 
 ## v0.41.0 update
 
@@ -98,6 +117,15 @@
 - Formatted all Dart source, tests, and integration tests using the project's
   formatter; the non-writing `dart format` gate now passes with no changes.
 - No gameplay, localization data, persistence, or level assets changed.
+
+## v0.41.3 update
+
+- Configured the Android AdMob production rewarded unit ID in ignored local
+  `config/ads.prod.json`; debug continues to use Google's test unit.
+- Bumped the package to `0.41.3+46`. Append-only versioned change logging is
+  now mandatory; see [AGENTS.md](../../AGENTS.md).
+- Analyzer, all 72 Flutter tests, and production-config release APK build
+  passed. Physical-device ad verification remains pending.
 
 ## v0.40.0 update
 

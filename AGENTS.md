@@ -1,8 +1,15 @@
-> **GÜNCEL DURUM (v0.41.2+45, 23 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. Material widget'ları standalone `material_ui` paketine taşındı (Dart tabanı 3.13). `lib`, `test` ve `integration_test` format denetimleri temiz. RevenueCat satın alma akışı henüz proje/ürün anahtarları bekliyor. Firebase Analytics/Crashlytics olay bağlantıları eklendi; kullanıcı izni varsayılan kapalı ve Firebase projesi yapılandırılmadı. Ayrıntı: `docs/development/CURRENT_STATUS.md`, `docs/development/FIREBASE_ANALYTICS_V041.md`, `docs/releases/V0411_MATERIAL_UI_MIGRATION.md`, `docs/releases/V0412_FORMATTING.md`.
+> **GÜNCEL DURUM (v0.41.3+46, 24 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. Material widget'ları standalone `material_ui` paketine taşındı (Dart tabanı 3.13). RevenueCat satın alma akışı henüz proje/ürün anahtarları bekliyor. Firebase `okiva-game` Android uygulamasına bağlı; Analytics/Crashlytics kullanıcı izni varsayılan kapalı. AdMob Android uygulama ve rewarded birim kimlikleri yapılandırıldı; debug sürümü test reklamlarını kullanır. Ayrıntı: `docs/development/CURRENT_STATUS.md`, `docs/development/FIREBASE_ANALYTICS_V041.md`, `docs/development/ADMOB_SETUP.md`.
 
 # OKIVA: Agent handoff and single-source project ledger
 
-> **MANDATORY FOR EVERY AI AGENT:** Read this document, `README.md`, `docs/development/PROJECT_SPEC.md`, `docs/development/CURRENT_STATUS.md`, `docs/development/PROJECT_AUDIT_V039.md`, `docs/development/COMPETITOR_ANALYSIS.md`, `docs/development/DIFFICULTY_ENGINE.md`, and relevant source/tests before modifying the project. Update current-status docs and the validation report when behavior or release status changes; update the README and specification on releases. Never claim Flutter tests passed without executing them. Do not silently discard user progress or overwrite working code. Maintain exact completed, blocked and next-step notes.
+> **MANDATORY FOR EVERY AI AGENT:** Read this document, `README.md`, `docs/development/PROJECT_SPEC.md`, `docs/development/CURRENT_STATUS.md`, `docs/development/PROJECT_AUDIT_V039.md`, `docs/development/COMPETITOR_ANALYSIS.md`, `docs/development/DIFFICULTY_ENGINE.md`, and relevant source/tests before modifying the project. Update current-status docs and the validation report when behavior or release status changes; update the README and specification on releases. Never claim Flutter tests passed without executing them. Do not silently discard user progress or overwrite working code. Maintain exact completed, blocked and next-step notes. Follow the mandatory append-only change-log and versioning rules below.
+
+## Change-log and versioning rules
+- For every meaningful code, configuration, or release-status change, append a dated entry to a new versioned release note under `docs/releases/`; never overwrite, delete, or silently rewrite an earlier release note or changelog entry.
+- Increment both the package version and build number in `pubspec.yaml` for each such change. Keep the current version synchronized in `README.md`, `docs/development/PROJECT_SPEC.md`, `docs/development/CURRENT_STATUS.md`, and this file.
+- Append the newest entry to the current changelog sections in `README.md`, `PROJECT_SPEC.md`, and this file. Preserve all older entries and add the release note to `docs/INDEX.md`.
+- Record what changed, the date/version, exact validation commands and their actual outcomes, plus any remaining blockers. Never mark a check as passed until it has been run.
+- Keep local ignored configuration out of Git; document the file path and setup required on another checkout without publishing private credentials.
 
 ## Identity and immutable decisions
 - Product: **OKIVA**, organization **Fizosoft**, Flutter package/project `okiva`, Android application ID `com.fizosoft.okiva`.
@@ -14,7 +21,7 @@
 - **30 locale choices** use Flutter ARB/gen_l10n with 84 keys. Key parity is checked; native linguistic review, RTL and small-screen QA remain required.
 - Market supports callback-gated rewarded helper-card grants and RevenueCat consumables. Purchases remain fail-closed until a RevenueCat public Android SDK key and matching products are configured; local claims do not provide cross-device recovery or refund reconciliation. Do not award fake ad rewards. Preserve performance, small memory footprint and first-tap arrow hit accuracy.
 
-## Current version and status (v0.41.2+45)
+## Current version and status (v0.41.3+46)
 - **1,500** level assets in 15 packs. Board-size ranges: 1-100 (6x6), 101-400 (7x7), 401-700 (8x8), 701-800 (9x9), 801-900 (10x10), 901-1250 (11x11), 1251-1500 (12x12).
 - Active mechanics include key/lock, ice, linked prerequisites, fixed and breakable stones, rotation, and synchronized two-arrow chains. Preserve all level IDs and progress/economy keys.
 - `assets/levels/validation_report.json` now summarizes all 1,500 levels. Independent Python solving passed 1,500/1,500 (24,034 states); Python replay proof also covers new levels 1001-1500.
@@ -24,12 +31,12 @@
 - Firebase Analytics/Crashlytics are configured for the `okiva-game` Android project and gated by explicit, default-off consent. Live events and Crashlytics reports remain device-unverified.
 - App and test Material imports use `material_ui`; localization delegates use the new package at runtime. Dart minimum is 3.13. The generated localization file's deprecation is narrowly suppressed because the current upstream `gen-l10n` template still emits legacy delegates.
 - Dart replay test solves all 334 packaged chain levels / 361 groups; painter and hit testing have focused regressions. Level 1001 was also verified on a connected Samsung device, tapping each group member in turn. Broader physical-device readability/gameplay QA remains open.
-- Android scaffold exists with test AdMob app ID; iOS scaffold is absent. Workspace has no `.git` metadata.
+- Android scaffold uses AdMob app ID `ca-app-pub-9577898832448553~3100157549`; ignored `config/ads.prod.json` contains rewarded unit `ca-app-pub-9577898832448553/2638278065`. Debug still uses Google's rewarded test unit; physical-device ad verification remains pending. iOS scaffold is absent.
 
 ## Current work and exact next actions
-1. Before GitHub publication, initialize/attach the intended Git repository and remote, inspect staged files, and preserve the existing ignore rules for build output and private configs.
+1. Before GitHub publication, review staged files, ignore rules, and the configured `origin` remote; preserve exclusions for build output and local configs.
 2. Rerun `flutter analyze` on Flutter 3.50 or later; remove the generated-code deprecation suppression when upstream `gen-l10n` emits standalone Material delegates.
-3. Configure a Firebase Android project and local options, then verify DebugView, Crashlytics reporting, consent-off behavior, and consent revocation. Complete Android Crashlytics Gradle symbol upload and privacy-policy review before release.
+3. Verify Firebase DebugView, Crashlytics reporting, consent-off behavior, and consent revocation. Complete Android Crashlytics Gradle symbol upload and privacy-policy review before release.
 4. Before purchase testing, configure RevenueCat's Android app/public SDK key and matching Play consumable products; verify Test Store and Play closed-track cases. Keep purchases disabled without the key/products. Add webhook-backed durable transaction recovery and refund reconciliation before claiming cross-device entitlements.
 5. Test on physical Android: broader gameplay/tap accuracy, levels 49/50/80/150/300/500/501, help-card overlays, persistence migration, themes, RTL, reduced motion, ad lifecycle and store license cases. The level 1001 synchronized pair has passed a two-member tap smoke test.
 6. Arrange native-speaker review for all 30 locales and verify overflow, pluralization, RTL and CJK rendering.
@@ -59,6 +66,14 @@
 | `tool/verify_all_levels.py` | reproducible full-corpus Python solver gate |
 | `tool/generate_levels.py`, `tool/analyze_difficulty.py` | generation and analysis |
 | `test/` | Dart and widget regression tests |
+
+## v0.41.3+46 current change log — 24 December 2026
+- Configured the Android production rewarded unit `ca-app-pub-9577898832448553/2638278065` in ignored `config/ads.prod.json`; the Android manifest app ID is `ca-app-pub-9577898832448553~3100157549`.
+- Debug builds continue to use Google's rewarded-ad test unit; production unit IDs are injected only through the local release config.
+- Bumped package version to `0.41.3+46`.
+- Added mandatory append-only, versioned change-log rules for future agents.
+- `flutter analyze`, 72 Flutter tests, and a release APK build with the local production-ad config passed; physical-device ad lifecycle/reward verification remains pending.
+- Full release record: `docs/releases/V0413_ADMOB_CONFIGURATION.md`.
 
 ## v0.41.2+45 current change log
 - Replaced direct `in_app_purchase` / `MARKET_VERIFY_URL` billing with
