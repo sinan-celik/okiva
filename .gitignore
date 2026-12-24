@@ -9,3 +9,7 @@ config/play_games.local.json
 config/local.json
 config/revenuecat.local.json
 config/firebase.local.json
+
+# Firebase Android client config is generated locally by FlutterFire.
+android/app/google-services.json
+lib/firebase_options.dart
