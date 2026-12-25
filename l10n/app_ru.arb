@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "Уровень {level} пройден",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Следующий уровень",
+  "playAgain": "Играть снова",
+  "mainMenu": "Главное меню",
+  "allLevelsComplete": "Все уровни пройдены",
   "breakableTutorial": "Нажмите на треснувший камень дважды, чтобы разбить его и открыть путь.",
   "rotatingTutorial": "Нажмите на заблокированную поворотную стрелку, чтобы сменить направление.",
   "achievementStoneBreaker": "Камнелом",

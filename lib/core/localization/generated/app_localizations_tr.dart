@@ -194,6 +194,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String get motionDetail => 'Animasyonları daha kısa tut';
 
   @override
+  String levelCompleteTitle(String level) {
+    return '$level. Bölüm Tamam';
+  }
+
+  @override
+  String get nextLevel => 'Sonraki Bölüm';
+
+  @override
+  String get playAgain => 'Tekrar Oyna';
+
+  @override
+  String get mainMenu => 'Ana Menü';
+
+  @override
+  String get allLevelsComplete => 'Tüm Bölümler Tamamlandı';
+
+  @override
   String get breakableTutorial =>
       'Çatlak taşa iki kez dokunarak kır ve yolu aç.';
 

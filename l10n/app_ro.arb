@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "Nivelul {level} finalizat",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Nivelul următor",
+  "playAgain": "Joacă din nou",
+  "mainMenu": "Meniul principal",
+  "allLevelsComplete": "Toate nivelurile finalizate",
   "breakableTutorial": "Atinge de două ori piatra crăpată ca să o spargi și să deschizi drumul.",
   "rotatingTutorial": "Atinge o săgeată rotativă blocată pentru a-i inversa direcția.",
   "achievementStoneBreaker": "Spărgător de pietre",

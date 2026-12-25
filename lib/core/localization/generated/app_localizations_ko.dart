@@ -193,6 +193,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String get motionDetail => '애니메이션 단축';
 
   @override
+  String levelCompleteTitle(String level) {
+    return '레벨 $level 완료';
+  }
+
+  @override
+  String get nextLevel => '다음 레벨';
+
+  @override
+  String get playAgain => '다시 플레이';
+
+  @override
+  String get mainMenu => '메인 메뉴';
+
+  @override
+  String get allLevelsComplete => '모든 레벨 완료';
+
+  @override
   String get breakableTutorial => '금이 간 돌을 두 번 눌러 부수고 길을 여세요.';
 
   @override

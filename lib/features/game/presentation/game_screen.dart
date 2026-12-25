@@ -23,18 +23,25 @@ import '../data/level_repository.dart';
 import '../domain/puzzle.dart';
 import 'arrow_hit_tester.dart';
 import 'board_painter.dart';
+import 'level_completion_panel.dart';
+import 'level_transition.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({
     super.key,
     this.repository = const LevelRepository(),
+    this.progress = const GameProgressService(),
     this.ads,
     this.initialLevel,
+    this.interstitialAfterCompletion,
   });
 
   final LevelRepository repository;
+  final GameProgressService progress;
   final RewardedAds? ads;
   final int? initialLevel;
+  final Future<void> Function(int completedLevelCount)?
+  interstitialAfterCompletion;
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -43,7 +50,6 @@ class GameScreen extends StatefulWidget {
 class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
   PuzzleGame? _game;
   HelpInventory? _inventory;
-  final GameProgressService _progress = const GameProgressService();
   HelpCard? _activeHelp;
   bool _helpBusy = false;
   bool _reducedMotion = false;
@@ -57,6 +63,11 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
   bool _exhausted = false;
   bool _brokeStoneThisLevel = false;
   bool _rotatedThisLevel = false;
+  bool _completionHandled = false;
+  bool _completionVisible = false;
+  bool _levelTransitioning = false;
+  int _mistakes = 0;
+  int? _completedCount;
   String? _error;
   late final AnimationController _movement;
   late final AnimationController _celebration;
@@ -96,7 +107,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     if (mounted) setState(() => _inventory = updated);
   }
 
-  Future<void> _load(int level) async {
+  Future<void> _load(int level, {bool transition = false}) async {
     if (!mounted) return;
     setState(() {
       _loading = true;
@@ -119,6 +130,11 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
         _exhausted = false;
         _brokeStoneThisLevel = false;
         _rotatedThisLevel = false;
+        _completionHandled = false;
+        _completionVisible = false;
+        _completedCount = null;
+        _mistakes = 0;
+        if (!transition) _levelTransitioning = false;
         _loading = false;
       });
       unawaited(AppTelemetry.instance.logLevelStart(level));
@@ -128,6 +144,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
         setState(() {
           _error = '$error';
           _loading = false;
+          _levelTransitioning = false;
         });
     }
   }
@@ -164,7 +181,12 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
       _blocked != null ||
       _exhausted ||
       _celebration.isAnimating ||
-      _helpBusy;
+      _helpBusy ||
+      _completionHandled ||
+      _levelTransitioning;
+
+  bool get _canLeave =>
+      !_levelTransitioning && (!_completionHandled || _completionVisible);
 
   Future<void> _select(int id) async {
     final game = _game;
@@ -189,7 +211,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
         _highlight = id;
         _rotatedThisLevel = true;
       });
-      unawaited(_progress.recordMechanic(_level, 'rotate'));
+      unawaited(widget.progress.recordMechanic(_level, 'rotate'));
       GameAudio.instance.effect('move.wav');
       return;
     }
@@ -207,6 +229,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
       _movement.reset();
       setState(() {
         _blocked = null;
+        _mistakes++;
         if (_level > 20) {
           _lives = math.max(0, _lives - 1);
           _exhausted = _lives == 0;
@@ -230,7 +253,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     if (!mounted) return;
     game.remove(id); // Atomic removal of all arrows in a synchronized chain.
     _revision++;
-    await _progress.recordMove(count: removedArrowCount);
+    await widget.progress.recordMove(count: removedArrowCount);
     if (!mounted) return;
     _movement.reset();
     setState(() => _moving = null);
@@ -266,7 +289,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
       setState(() => _inventory = inventory);
       final result = await HelpActionService.hint(game, inventory);
       if (!mounted || _game != game || !result.applied) return;
-      await _progress.recordHint();
+      await widget.progress.recordHint();
       if (mounted)
         setState(() {
           _highlight = result.targetId;
@@ -308,7 +331,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
         },
       );
       if (!mounted || _game != game || !result.applied) return;
-      await _progress.recordMove(
+      await widget.progress.recordMove(
         count: game.moveGroup(result.targetId!).length,
       );
       if (!mounted || _game != game) return;
@@ -335,51 +358,77 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
 
   Future<void> _checkComplete() async {
     final game = _game;
-    if (game == null || !game.isComplete) return;
+    if (game == null || !game.isComplete || _completionHandled) return;
+    setState(() => _completionHandled = true);
     GameAudio.instance.effect('win.wav');
     await _celebration.animateTo(
       1,
-      duration: Duration(milliseconds: _reducedMotion ? 120 : 680),
+      duration: Duration(milliseconds: _reducedMotion ? 120 : 700),
     );
     if (!mounted) return;
     int? completedCount;
     if (!GameConfig.adminEnabled) {
-      completedCount = await _progress.complete(
+      completedCount = await widget.progress.complete(
         _level,
         usedBreakable: _brokeStoneThisLevel,
         usedRotation: _rotatedThisLevel,
       );
     }
     if (!mounted) return;
-    await showDialog<void>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(AppLocalizations.of(context).winTitle),
-        content: Text(AppLocalizations.of(context).winBody('$_level')),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialog),
-            child: Text(AppLocalizations.of(context).continueButton),
-          ),
-        ],
-      ),
-    );
-    if (!mounted) return;
-    if (_level == GameConfig.levelCount) {
-      Navigator.pop(context);
-    } else {
-      if (completedCount != null) {
-        try {
+    setState(() {
+      _completedCount = completedCount;
+      _completionVisible = true;
+    });
+  }
+
+  Future<void> _advanceLevel() async {
+    if (!_completionVisible ||
+        _levelTransitioning ||
+        _level >= GameConfig.levelCount) {
+      return;
+    }
+    final nextLevel = _level + 1;
+    final completedCount = _completedCount;
+    setState(() {
+      _completionVisible = false;
+      _levelTransitioning = true;
+    });
+    if (completedCount != null) {
+      try {
+        final showInterstitial = widget.interstitialAfterCompletion;
+        if (showInterstitial == null) {
           await AdMobInterstitialAds.instance.showAfterLevelCompletion(
             completedCount,
           );
-        } catch (error, stackTrace) {
-          debugPrint('Interstitial ad flow failed: $error\n$stackTrace');
+        } else {
+          await showInterstitial(completedCount);
         }
+      } catch (error, stackTrace) {
+        debugPrint('Interstitial ad flow failed: $error\n$stackTrace');
       }
-      if (!mounted) return;
-      await _load(_level + 1);
     }
+    if (!mounted) return;
+    await _load(nextLevel, transition: true);
+  }
+
+  Future<void> _replayLevel() async {
+    if (!_completionVisible || _levelTransitioning) return;
+    setState(() {
+      _completionVisible = false;
+      _levelTransitioning = true;
+    });
+    await _load(_level);
+  }
+
+  void _finishLevelTransition() {
+    if (mounted && _levelTransitioning) {
+      setState(() => _levelTransitioning = false);
+    }
+  }
+
+  void _returnToMenu() {
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) navigator.pop();
   }
 
   Future<void> _outOfLives() async {
@@ -433,38 +482,77 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     final game = _game;
     final screen = MediaQuery.sizeOf(context);
     final side = math.min(screen.width - 36, screen.height * .45);
-    return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-              child: Column(
-                children: [
-                  _header(),
-                  const SizedBox(height: 14),
-                  _instruction(),
-                  const Spacer(),
-                  if (_loading) const CircularProgressIndicator(),
-                  if (_error != null)
-                    Text(_error!, style: TextStyle(color: Palette.coral)),
-                  if (!_loading && game != null) _board(game, side),
-                  const Spacer(),
-                  _stats(game),
-                  const SizedBox(height: 10),
-                  _helpBar(),
-                  const SizedBox(height: 10),
-                ],
+    return PopScope(
+      canPop: _canLeave,
+      child: Scaffold(
+        body: SafeArea(
+          child: Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 12,
+                ),
+                child: Column(
+                  children: [
+                    _header(),
+                    const SizedBox(height: 14),
+                    _instruction(),
+                    const Spacer(),
+                    if (_loading && game == null)
+                      const CircularProgressIndicator(),
+                    if (_error != null)
+                      Text(_error!, style: TextStyle(color: Palette.coral)),
+                    if (_error == null && game != null)
+                      Center(
+                        child: LevelTransition(
+                          level: game.level.id,
+                          size: side,
+                          reducedMotion: _reducedMotion,
+                          onCompleted: _finishLevelTransition,
+                          boardBuilder: (arrivalAnimation) => _board(
+                            game,
+                            side,
+                            arrivalAnimation: arrivalAnimation,
+                          ),
+                        ),
+                      ),
+                    const Spacer(),
+                    _stats(game),
+                    const SizedBox(height: 10),
+                    _helpBar(),
+                    const SizedBox(height: 10),
+                  ],
+                ),
               ),
-            ),
-            if (_activeHelp != null)
-              Positioned(
-                left: 18,
-                right: 18,
-                top: 110,
-                child: _activeHelpBanner(),
-              ),
-          ],
+              if (_activeHelp != null)
+                Positioned(
+                  left: 18,
+                  right: 18,
+                  top: 110,
+                  child: _activeHelpBanner(),
+                ),
+              if (_completionVisible) ...[
+                const Positioned.fill(
+                  child: ModalBarrier(
+                    dismissible: false,
+                    color: Color(0x66000000),
+                  ),
+                ),
+                LevelCompletionPanel(
+                  level: _level,
+                  mistakes: _mistakes,
+                  reducedMotion: _reducedMotion,
+                  isFinalLevel: _level == GameConfig.levelCount,
+                  onNextLevel: _level == GameConfig.levelCount
+                      ? null
+                      : () => unawaited(_advanceLevel()),
+                  onReplay: () => unawaited(_replayLevel()),
+                  onMainMenu: _returnToMenu,
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
@@ -473,7 +561,10 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
   Widget _header() {
     return Row(
       children: [
-        _iconButton(Icons.arrow_back_rounded, () => Navigator.pop(context)),
+        _iconButton(
+          Icons.arrow_back_rounded,
+          _canLeave ? () => Navigator.pop(context) : null,
+        ),
         const Spacer(),
         Column(
           children: [
@@ -499,7 +590,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
         const Spacer(),
         _iconButton(
           Icons.refresh_rounded,
-          _loading ? null : () => _load(_level),
+          _actionLocked ? null : () => _load(_level),
         ),
       ],
     );
@@ -578,66 +669,79 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     );
   }
 
-  Widget _board(PuzzleGame game, double side) {
-    return Center(
-      child: SizedBox(
-        width: side,
-        height: side,
-        child: Listener(
-          behavior: HitTestBehavior.opaque,
-          onPointerDown: (event) {
-            final cell = side / game.level.size;
-            final stone = (
-              event.localPosition.dx ~/ cell,
-              event.localPosition.dy ~/ cell,
-            );
-            final center = Offset(
-              (stone.$1 + .5) * cell,
-              (stone.$2 + .5) * cell,
-            );
-            if (!_actionLocked &&
-                _activeHelp == null &&
-                game.isBreakableIntact(stone) &&
-                (event.localPosition - center).distance < cell * .40) {
-              final wasCracked = game.crackedStones.contains(stone);
-              setState(() {
-                game.hitBreakable(stone);
-                _revision++;
-              });
-              if (wasCracked && game.destroyedStones.contains(stone)) {
-                _brokeStoneThisLevel = true;
-                unawaited(_progress.recordMechanic(_level, 'break'));
-              }
-              GameAudio.instance.effect('move.wav');
-            } else {
-              final id = ArrowHitTester.hit(game, event.localPosition, side);
-              if (id != null) _select(id);
-            }
-          },
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              RepaintBoundary(
-                child: CustomPaint(
-                  painter: BoardPainter(
-                    game,
-                    _moving,
-                    _blocked,
-                    _highlight,
-                    _movement,
-                    _revision,
-                  ),
-                ),
+  Widget _board(
+    PuzzleGame game,
+    double side, {
+    Animation<double>? arrivalAnimation,
+  }) {
+    final board = Listener(
+      key: const ValueKey('game-board'),
+      behavior: HitTestBehavior.opaque,
+      onPointerDown: (event) {
+        final cell = side / game.level.size;
+        final stone = (
+          event.localPosition.dx ~/ cell,
+          event.localPosition.dy ~/ cell,
+        );
+        final center = Offset((stone.$1 + .5) * cell, (stone.$2 + .5) * cell);
+        if (!_actionLocked &&
+            _activeHelp == null &&
+            game.isBreakableIntact(stone) &&
+            (event.localPosition - center).distance < cell * .40) {
+          final wasCracked = game.crackedStones.contains(stone);
+          setState(() {
+            game.hitBreakable(stone);
+            _revision++;
+          });
+          if (wasCracked && game.destroyedStones.contains(stone)) {
+            _brokeStoneThisLevel = true;
+            unawaited(widget.progress.recordMechanic(_level, 'break'));
+          }
+          GameAudio.instance.effect('move.wav');
+        } else {
+          final id = ArrowHitTester.hit(game, event.localPosition, side);
+          if (id != null) _select(id);
+        }
+      },
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          RepaintBoundary(
+            child: CustomPaint(
+              painter: BoardPainter(
+                game,
+                _moving,
+                _blocked,
+                _highlight,
+                _movement,
+                _revision,
+                arrivalAnimation: arrivalAnimation,
               ),
-              IgnorePointer(
-                child: RepaintBoundary(
-                  child: CustomPaint(painter: CelebrationPainter(_celebration)),
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
+          if (!_reducedMotion)
+            IgnorePointer(
+              child: RepaintBoundary(
+                child: CustomPaint(painter: CelebrationPainter(_celebration)),
+              ),
+            ),
+        ],
       ),
+    );
+    return AnimatedBuilder(
+      animation: _celebration,
+      child: board,
+      builder: (context, child) {
+        if (!_completionHandled || !_celebration.isAnimating) return child!;
+        final progress = _celebration.value;
+        if (_reducedMotion) {
+          final opacity = 1 - math.sin(progress * math.pi) * .32;
+          return Opacity(opacity: opacity, child: child);
+        }
+        final scale =
+            1 + math.sin(progress * math.pi * 6) * .035 * (1 - progress);
+        return Transform.scale(scale: scale, child: child);
+      },
     );
   }
 

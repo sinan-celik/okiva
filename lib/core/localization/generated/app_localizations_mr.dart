@@ -194,6 +194,23 @@ class AppLocalizationsMr extends AppLocalizations {
   String get motionDetail => 'अ‍ॅनिमेशन कमी करा';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'स्तर $level पूर्ण';
+  }
+
+  @override
+  String get nextLevel => 'पुढील स्तर';
+
+  @override
+  String get playAgain => 'पुन्हा खेळा';
+
+  @override
+  String get mainMenu => 'मुख्य मेनू';
+
+  @override
+  String get allLevelsComplete => 'सर्व स्तर पूर्ण';
+
+  @override
   String get breakableTutorial =>
       'तडा गेलेल्या दगडावर दोनदा टॅप करून मार्ग मोकळा करा.';
 

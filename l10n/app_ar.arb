@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "اكتمل المستوى {level}",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "المستوى التالي",
+  "playAgain": "العب مجددًا",
+  "mainMenu": "القائمة الرئيسية",
+  "allLevelsComplete": "اكتملت جميع المستويات",
   "breakableTutorial": "اضغط على الحجر المتشقق مرتين لكسره وفتح الطريق.",
   "rotatingTutorial": "اضغط على السهم الدوار المحجوب لعكس اتجاهه.",
   "achievementStoneBreaker": "كسارة الحجارة",

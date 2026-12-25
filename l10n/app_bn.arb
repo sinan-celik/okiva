@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "লেভেল {level} সম্পূর্ণ",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "পরের লেভেল",
+  "playAgain": "আবার খেলুন",
+  "mainMenu": "প্রধান মেনু",
+  "allLevelsComplete": "সব লেভেল সম্পূর্ণ",
   "breakableTutorial": "ফাটল ধরা পাথরটি দুবার ট্যাপ করে ভেঙে পথ খুলুন।",
   "rotatingTutorial": "আটকে থাকা ঘূর্ণনযোগ্য তীরটি ট্যাপ করে দিক উল্টান।",
   "achievementStoneBreaker": "পাথর ভাঙা",

@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "مرحلهٔ {level} کامل شد",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "مرحلهٔ بعد",
+  "playAgain": "دوباره بازی کن",
+  "mainMenu": "منوی اصلی",
+  "allLevelsComplete": "همهٔ مراحل کامل شد",
   "breakableTutorial": "برای شکستن سنگ ترک‌خورده و باز شدن راه، دو بار روی آن بزنید.",
   "rotatingTutorial": "روی پیکان چرخان مسدود ضربه بزنید تا جهتش برعکس شود.",
   "achievementStoneBreaker": "سنگ‌شکن",

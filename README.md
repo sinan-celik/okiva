@@ -1,16 +1,16 @@
-> **Current status (v0.41.9+52, 25 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. All 1,500 levels now pass Python and Dart solving; synchronized chains always contain two distinct arrows, and both members render `⛓`. RevenueCat project/products are the first pending integration; Play Games Console setup and Firebase Messaging notifications follow. Analytics/Crashlytics remain disabled until the unpublished [privacy-policy draft](docs/privacy/PRIVACY_POLICY_DRAFT.md) is completed and Türkiye + EU/EEA requirements are verified.
+> **Current status (v0.41.10+53, 25 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. All levels pass Python and Dart solving; synchronized chains always contain two distinct arrows, and both members render `⛓`. Level completion now has a saved-once celebration, temporary mistake-based stars and an explicit animated next-level transition. RevenueCat project/products are the first pending integration; Play Games Console setup and Firebase Messaging notifications follow. Analytics/Crashlytics remain disabled until the unpublished [privacy-policy draft](docs/privacy/PRIVACY_POLICY_DRAFT.md) is completed and Türkiye + EU/EEA requirements are verified.
 
-# OKIVA v0.41.9 | Fizosoft
+# OKIVA v0.41.10 | Fizosoft
 
 Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
-`com.fizosoft.okiva`. The current source version is `0.41.9+52`.
+`com.fizosoft.okiva`. The current source version is `0.41.10+53`.
 
 ## Current project snapshot
 
 - 1,500 levels in 15 asset packs, with 6x6 through 12x12 boards.
 - Chain groups always contain two distinct arrows; both show `⛓` and leave
   together. No level retains a legacy `linkedArrows` prerequisite.
-- 30 selectable locales and 84 ARB keys; native-speaker QA is still required.
+- 30 selectable locales and 89 ARB keys; native-speaker QA is still required.
 - Material widgets use the standalone `material_ui` package; minimum Dart SDK
   is 3.13.
 - 20 local achievement reward milestones and a callback-gated Market.
@@ -199,6 +199,21 @@ See [AGENTS.md](AGENTS.md) for handoff rules, [PROJECT_SPEC.md](docs/development
   validation report records 23,546 explored states. Full test results and
   remaining physical-device layout QA are in
   [the release record](docs/releases/V0419_SYNCHRONIZED_CHAINS.md).
+
+## v0.41.10+53 (level completion flow)
+
+- Replaced the win dialog with a roughly 700 ms celebration, a localized
+  springing result panel, and temporary 3/2/1 stars for 0/1-2/3+ mistakes.
+  Progress is saved once before the panel appears; stars are not persisted.
+- The next button is double-tap guarded. The existing interstitial policy is
+  called after the button press and before a 500 ms board transition with
+  staggered arrow arrivals. Replay, main-menu, final-level and admin behavior
+  are handled without auto-advancing.
+- Reduced motion uses short fades without particles, bounce, slide or arrow
+  drops. Five new completion strings are translated in all 30 locales.
+- Moved the chain-conversion report outside the level asset directory so it is
+  not included by Flutter's `assets/levels/` bundle pattern.
+- See [the release record](docs/releases/V04110_LEVEL_COMPLETION_FLOW.md).
 
 ## Historical v0.10.0 package snapshot
 

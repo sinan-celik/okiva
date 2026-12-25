@@ -9,6 +9,7 @@ from solve_chain_levels import blocked_by_arrow, blocked_by_stone, solve, touche
 
 ROOT = Path(__file__).resolve().parents[1]
 LEVELS = ROOT / "assets" / "levels"
+REPORT = ROOT / "tool" / "chain_conversion_report.json"
 MAX_STATES = 20_000
 MAX_CLEAR_PLACEMENTS_PER_GROUP = 80
 MAX_PLACEMENTS_PER_GROUP = 150
@@ -311,15 +312,14 @@ def convert():
         print("No legacy linkedArrows remain; no level packs changed.")
         return
 
-    target = LEVELS / "chain_conversion_report.json"
-    target.write_text(
+    REPORT.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(
         f"Converted {len(report['converted'])} levels without moving arrows; "
         f"repositioned arrows in {len(report['repositioned'])} levels. "
-        f"Report: {target}"
+        f"Report: {REPORT}"
     )
 
 

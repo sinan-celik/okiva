@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "Рівень {level} пройдено",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Наступний рівень",
+  "playAgain": "Грати ще раз",
+  "mainMenu": "Головне меню",
+  "allLevelsComplete": "Усі рівні пройдено",
   "breakableTutorial": "Двічі торкніться тріснутого каменя, щоб розбити його й відкрити шлях.",
   "rotatingTutorial": "Торкніться заблокованої поворотної стрілки, щоб змінити напрямок.",
   "achievementStoneBreaker": "Каменяр",

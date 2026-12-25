@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "நிலை {level} முடிந்தது",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "அடுத்த நிலை",
+  "playAgain": "மீண்டும் விளையாடு",
+  "mainMenu": "முதன்மை பட்டி",
+  "allLevelsComplete": "அனைத்து நிலைகளும் முடிந்தன",
   "breakableTutorial": "விரிசல் உள்ள கல்லை இருமுறை தொட்டு உடைத்து வழியைத் திறக்கவும்.",
   "rotatingTutorial": "தடைப்பட்ட சுழலும் அம்பைத் தொட்டு திசையை மாற்றவும்.",
   "achievementStoneBreaker": "கல் உடைப்பவர்",

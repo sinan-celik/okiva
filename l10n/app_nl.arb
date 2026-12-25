@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "Level {level} voltooid",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Volgend level",
+  "playAgain": "Opnieuw spelen",
+  "mainMenu": "Hoofdmenu",
+  "allLevelsComplete": "Alle levels voltooid",
   "breakableTutorial": "Tik twee keer op de gebarsten steen om de weg vrij te maken.",
   "rotatingTutorial": "Tik op een geblokkeerde draaipijl om de richting om te keren.",
   "achievementStoneBreaker": "Steenbreker",

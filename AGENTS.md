@@ -1,4 +1,4 @@
-> **GÜNCEL DURUM (v0.41.9+52, 25 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. Tüm bölümler Python ve Dart çözücülerinde geçti; 388 eski bağlantı iki oklu ayrık zincirlere dönüştürüldü (304 yerleşim korundu, 84 zincir oku yeniden konumlandı). İki zincir oku da `⛓` gösterir ve birlikte hareket eder. RevenueCat kurulumu önceliklidir; Play Games Console ve Firebase Messaging sonraki işler. Analytics/Crashlytics için kamuya açık politika URL'si, yayıncı adı ve gizlilik iletişim adresi eksik; mevcut kapalı varsayılan korunuyor. Taslak `docs/privacy/PRIVACY_POLICY_DRAFT.md` yayımlanmaya hazır değil. Türkiye + AB/AEA gereklilikleri doğrulanmalı; kolay kapatma ve izinden bağımsız hediye ilkeleri korunmalı. Ayrıntı: `docs/development/CURRENT_STATUS.md`.
+> **GÜNCEL DURUM (v0.41.10+53, 25 Aralık 2026):** 1.500 bölüm, 30 locale, 89 ARB anahtarı ve 20 yerel başarım ödülü. Tüm bölümler Python ve Dart çözücülerinde geçti; 388 eski bağlantı iki oklu ayrık zincirlere dönüştürüldü (304 yerleşim korundu, 84 zincir oku yeniden konumlandı). Bölüm tamamlamada kaydetme, hataya bağlı geçici yıldızlar, kutlama ve animasyonlu geçiş eklendi. RevenueCat kurulumu önceliklidir; Play Games Console ve Firebase Messaging sonraki işler. Analytics/Crashlytics için kamuya açık politika URL'si, yayıncı adı ve gizlilik iletişim adresi eksik; mevcut kapalı varsayılan korunuyor. Taslak `docs/privacy/PRIVACY_POLICY_DRAFT.md` yayımlanmaya hazır değil. Türkiye + AB/AEA gereklilikleri doğrulanmalı; kolay kapatma ve izinden bağımsız hediye ilkeleri korunmalı. Ayrıntı: `docs/development/CURRENT_STATUS.md`.
 
 # OKIVA: Agent handoff and single-source project ledger
 
@@ -19,14 +19,14 @@
 - No time limit. First 20 levels unlimited lives; thereafter **7 lives** per attempt. When empty: free restart or optional rewarded advertisement for **+3 lives**, retaining board. Do not auto-restart or force ads.
 - Hint, eraser and path-clearer cards use **activate then tap target arrow**; never enter arrow numbers. Card activation must **not shift the board**. Card inventory persists.
 - 5 difficulty bands, level-list tier filters, achievements, settings, light/dark/system theme, reduced motion, music/effects controls.
-- **30 locale choices** use Flutter ARB/gen_l10n with 84 keys. Key parity is checked; native linguistic review, RTL and small-screen QA remain required.
+- **30 locale choices** use Flutter ARB/gen_l10n with 89 keys. Key parity is checked; native linguistic review, RTL and small-screen QA remain required.
 - Market supports callback-gated rewarded helper-card grants and RevenueCat consumables. Purchases remain fail-closed until a RevenueCat public Android SDK key and matching products are configured; local claims do not provide cross-device recovery or refund reconciliation. Do not award fake ad rewards. Preserve performance, small memory footprint and first-tap arrow hit accuracy.
 
-## Current version and status (v0.41.9+52)
+## Current version and status (v0.41.10+53)
 - **1,500** level assets in 15 packs. Board-size ranges: 1-100 (6x6), 101-400 (7x7), 401-700 (8x8), 701-800 (9x9), 801-900 (10x10), 901-1250 (11x11), 1251-1500 (12x12).
 - Active mechanics include key/lock, ice, fixed and breakable stones, rotation, and synchronized two-arrow chains. Every chain group is exactly two distinct arrows, arrows occur in at most one group, and both members display `⛓`. No non-empty `linkedArrows` remain. Preserve all level IDs and progress/economy keys.
 - `assets/levels/validation_report.json` summarizes all 1,500 levels. After v0.41.9, independent Python solving passed 1,500/1,500 (23,546 states); Python replay proof also covers new levels 1001-1500.
-- `l10n/` and generated `lib/core/localization/generated/` contain 30 locales with 84 ARB keys. Runtime localization uses ARB/gen_l10n only.
+- `l10n/` and generated `lib/core/localization/generated/` contain 30 locales with 89 ARB keys. Runtime localization uses ARB/gen_l10n only.
 - Verified on Flutter 3.47.0 / Dart 3.13.0: `flutter gen-l10n`, `dart format lib test integration_test` (104 files, 0 remaining changes), `flutter analyze`, 80 Flutter tests and `flutter build apk --debug` passed after the `material_ui` migration, formatting alignment and v0.41.9 chain changes. The exact Flutter 3.50 SDK from the supplied analyzer output is not installed in this workspace. The build warns that `games_services` uses Kotlin Gradle Plugin, which Flutter plans to stop supporting in a future release. A physical-device integration smoke test tapped both members of the level 1001 synchronized group and verified both were removed. This does not verify broader gameplay/readability or production services.
 - RevenueCat `purchases_flutter` replaces direct `in_app_purchase`; product prices come from RevenueCat's non-subscription product query. No public key or live products are configured.
 - RevenueCat is configured without an app-supplied user ID, so its SDK uses an anonymous App User ID; no OKIVA membership is needed. Local consumable balances do not provide cross-device or reinstall recovery.
@@ -39,7 +39,8 @@
 - Android scaffold uses AdMob app ID `ca-app-pub-9577898832448553~3100157549`; ignored `config/ads.prod.json` contains rewarded unit `ca-app-pub-9577898832448553/2638278065` and interstitial unit `ca-app-pub-9577898832448553/3794437901`. Debug uses Google's official test units. Interstitials are gated to every fifth unique completion after 100 and a shared five-minute full-screen cooldown; physical-device ad verification remains pending. No ad-free entitlement is configured. iOS scaffold is absent.
 - The v0.41.7+50 release crash was isolated to R8 removing a reflectively constructed Room database constructor. `android/app/proguard-rules.pro` now keeps Room database constructors. Version 0.41.8+51 release APK built and launched on Samsung SM A546E (Android 16 / API 36); WorkManager initialized and `MainActivity` remained resumed. App data was not cleared.
 - The first release build attempt exhausted native memory with the default 8 GB Gradle heap on this 7 GB host. Gradle heap/metaspace limits are now 4 GB/2 GB; a retry using JDK 17 built successfully. Flutter's global JDK selection was restored afterward. The APK is still debug-signed and is not ready for Play publication.
-- v0.41.9+52: all 1,500 levels are solved/replayed in Python and Dart. The 388 migrated legacy-linked levels produce 488 groups; 304 retained layout and 84 had chain-member positions adjusted. The full level-ID/group report is `assets/levels/chain_conversion_report.json`; 722 total levels contain 849 groups. The all-pack test and exact validation outcomes are recorded in `docs/development/CURRENT_STATUS.md`.
+- v0.41.9+52: all 1,500 levels are solved/replayed in Python and Dart. The 388 migrated legacy-linked levels produce 488 groups; 304 retained layout and 84 had chain-member positions adjusted. The full level-ID/group report is `tool/chain_conversion_report.json` and is outside Flutter's bundled assets; 722 total levels contain 849 groups.
+- v0.41.10+53 replaces the completion dialog with a saved-once celebration/result panel, temporary 1-3-star rating and explicit next/replay/menu actions. A successful next action runs the existing interstitial policy before the 500 ms board transition; reduced motion uses fades. Completion panel and board transition live in separate widgets.
 
 ## Current work and exact next actions
 1. **Highest integration priority — RevenueCat:** configure its Android app,
@@ -108,12 +109,14 @@
 | `lib/features/settings/` | sound/theme/language preferences |
 | `assets/levels/difficulty_report.json` | score and dependency metrics |
 | `assets/levels/validation_report.json` | all 1,500 level solver/checksum summary |
-| `assets/levels/chain_conversion_report.json` | migrated level IDs, groups and repositioned layouts |
+| `tool/chain_conversion_report.json` | migrated level IDs, groups and repositioned layouts; excluded from APK assets |
 | `tool/verify_all_levels.py` | reproducible full-corpus Python solver gate |
 | `tool/convert_linked_arrows_to_chains.py` | deterministic legacy link conversion |
 | `tool/test_chain_level_data.py` | all-pack chain invariants and solver gate |
 | `tool/generate_levels.py`, `tool/analyze_difficulty.py` | generation and analysis |
 | `test/` | Dart and widget regression tests |
+| `lib/features/game/presentation/level_completion_panel.dart` | animated level result panel and temporary star rating |
+| `lib/features/game/presentation/level_transition.dart` | board slide/fade and staggered arrow arrival |
 
 ## v0.41.8+51 Android release startup fix — 25 December 2026
 - Reproduced the v0.41.7+50 release-only WorkManager startup crash; the
@@ -146,6 +149,20 @@
   `flutter test` passed 80 tests; `dart format --output=none --set-exit-if-changed lib test integration_test` reported 104 files/0 changes; `python tool/analyze_difficulty.py`, `python tool/static_quality.py`, and `git diff --check` passed.
 - Physical-device QA for the newly repositioned layouts remains pending. Full
   record: `docs/releases/V0419_SYNCHRONIZED_CHAINS.md`.
+
+## v0.41.10+53 level completion flow — 25 December 2026
+- Replaced the win dialog with a roughly 700 ms board celebration, a springing
+  localized result panel and a 0/1-2/3+ mistake rating of 3/2/1 temporary
+  stars. Completion is persisted once before the panel appears.
+- Next-level input is locked against double taps. If eligible, the existing
+  interstitial policy runs after the explicit Next action and before the
+  500 ms outgoing/incoming board animation. Replay, main-menu, final-level,
+  admin and Android back behavior remain explicit.
+- Reduced motion skips particles, board bounce, slide and arrow-drop effects
+  in favor of short fades. Five completion strings are localized in all 30
+  ARBs; the level conversion report moved outside the bundled asset folder.
+- Exact validation outcomes and remaining device QA are in
+  `docs/releases/V04110_LEVEL_COMPLETION_FLOW.md`.
 
 ## v0.41.7+50 privacy policy draft — 24 December 2026
 - Added an implementation-based, explicitly unpublished privacy-policy draft with unresolved publisher, contact, retention, SDK and regional review details.

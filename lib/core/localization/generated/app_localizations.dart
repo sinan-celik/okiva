@@ -509,6 +509,36 @@ abstract class AppLocalizations {
   /// **'Shorten animations'**
   String get motionDetail;
 
+  /// Title shown when a level is completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} complete'**
+  String levelCompleteTitle(String level);
+
+  /// No description provided for @nextLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next level'**
+  String get nextLevel;
+
+  /// No description provided for @playAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get playAgain;
+
+  /// No description provided for @mainMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Main menu'**
+  String get mainMenu;
+
+  /// No description provided for @allLevelsComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'All levels complete'**
+  String get allLevelsComplete;
+
   /// No description provided for @breakableTutorial.
   ///
   /// In en, this message translates to:

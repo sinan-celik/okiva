@@ -194,6 +194,23 @@ class AppLocalizationsBn extends AppLocalizations {
   String get motionDetail => 'অ্যানিমেশন সংক্ষিপ্ত করুন';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'লেভেল $level সম্পূর্ণ';
+  }
+
+  @override
+  String get nextLevel => 'পরের লেভেল';
+
+  @override
+  String get playAgain => 'আবার খেলুন';
+
+  @override
+  String get mainMenu => 'প্রধান মেনু';
+
+  @override
+  String get allLevelsComplete => 'সব লেভেল সম্পূর্ণ';
+
+  @override
   String get breakableTutorial =>
       'ফাটল ধরা পাথরটি দুবার ট্যাপ করে ভেঙে পথ খুলুন।';
 

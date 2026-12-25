@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "لیول {level} مکمل",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "اگلا لیول",
+  "playAgain": "دوبارہ کھیلیں",
+  "mainMenu": "مرکزی مینو",
+  "allLevelsComplete": "تمام لیول مکمل",
   "breakableTutorial": "دراڑ والے پتھر کو دو بار چھو کر توڑیں اور راستہ کھولیں۔",
   "rotatingTutorial": "رکے ہوئے گھومنے والے تیر کو چھو کر اس کی سمت بدلیں۔",
   "achievementStoneBreaker": "پتھر توڑنے والا",

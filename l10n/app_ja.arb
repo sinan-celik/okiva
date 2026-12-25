@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "レベル{level}クリア",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "次のレベル",
+  "playAgain": "もう一度プレイ",
+  "mainMenu": "メインメニュー",
+  "allLevelsComplete": "すべてのレベルをクリア",
   "breakableTutorial": "ひび割れた石を2回タップして壊し、道を開こう。",
   "rotatingTutorial": "動けない回転矢印をタップして向きを反転しよう。",
   "achievementStoneBreaker": "石割り名人",

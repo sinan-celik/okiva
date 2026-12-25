@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "Level {level} selesai",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Level berikutnya",
+  "playAgain": "Main lagi",
+  "mainMenu": "Menu utama",
+  "allLevelsComplete": "Semua level selesai",
   "breakableTutorial": "Ketuk batu retak dua kali untuk menghancurkannya dan membuka jalan.",
   "rotatingTutorial": "Ketuk panah putar yang terhalang untuk membalik arahnya.",
   "achievementStoneBreaker": "Pemecah Batu",

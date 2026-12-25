@@ -195,6 +195,23 @@ class AppLocalizationsFil extends AppLocalizations {
   String get motionDetail => 'Paikliin ang mga animation';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'Kumpleto ang Level $level';
+  }
+
+  @override
+  String get nextLevel => 'Susunod na level';
+
+  @override
+  String get playAgain => 'Maglaro muli';
+
+  @override
+  String get mainMenu => 'Pangunahing menu';
+
+  @override
+  String get allLevelsComplete => 'Kumpleto na ang lahat ng level';
+
+  @override
   String get breakableTutorial =>
       'I-tap nang dalawang beses ang basag na bato para mabuksan ang daan.';
 

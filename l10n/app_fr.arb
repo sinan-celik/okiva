@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "Niveau {level} terminé",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Niveau suivant",
+  "playAgain": "Rejouer",
+  "mainMenu": "Menu principal",
+  "allLevelsComplete": "Tous les niveaux terminés",
   "breakableTutorial": "Touchez deux fois la pierre fissurée pour la briser et libérer le passage.",
   "rotatingTutorial": "Touchez une flèche rotative bloquée pour inverser son sens.",
   "achievementStoneBreaker": "Briseur de pierres",

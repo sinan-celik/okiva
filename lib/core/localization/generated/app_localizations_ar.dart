@@ -194,6 +194,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get motionDetail => 'تقليل مدة الرسوم';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'اكتمل المستوى $level';
+  }
+
+  @override
+  String get nextLevel => 'المستوى التالي';
+
+  @override
+  String get playAgain => 'العب مجددًا';
+
+  @override
+  String get mainMenu => 'القائمة الرئيسية';
+
+  @override
+  String get allLevelsComplete => 'اكتملت جميع المستويات';
+
+  @override
   String get breakableTutorial =>
       'اضغط على الحجر المتشقق مرتين لكسره وفتح الطريق.';
 

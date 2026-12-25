@@ -192,6 +192,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get motionDetail => 'アニメーションを短く';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'レベル$levelクリア';
+  }
+
+  @override
+  String get nextLevel => '次のレベル';
+
+  @override
+  String get playAgain => 'もう一度プレイ';
+
+  @override
+  String get mainMenu => 'メインメニュー';
+
+  @override
+  String get allLevelsComplete => 'すべてのレベルをクリア';
+
+  @override
   String get breakableTutorial => 'ひび割れた石を2回タップして壊し、道を開こう。';
 
   @override

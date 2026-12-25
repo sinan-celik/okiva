@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "{level}. Bölüm Tamam",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Sonraki Bölüm",
+  "playAgain": "Tekrar Oyna",
+  "mainMenu": "Ana Menü",
+  "allLevelsComplete": "Tüm Bölümler Tamamlandı",
   "breakableTutorial": "Çatlak taşa iki kez dokunarak kır ve yolu aç.",
   "rotatingTutorial": "Engellenmiş dönen oka dokunarak yönünü tersine çevir.",
   "achievementStoneBreaker": "Taş Kırıcı",

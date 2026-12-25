@@ -192,6 +192,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get motionDetail => '缩短动画';
 
   @override
+  String levelCompleteTitle(String level) {
+    return '第$level关完成';
+  }
+
+  @override
+  String get nextLevel => '下一关';
+
+  @override
+  String get playAgain => '再玩一次';
+
+  @override
+  String get mainMenu => '主菜单';
+
+  @override
+  String get allLevelsComplete => '已完成全部关卡';
+
+  @override
   String get breakableTutorial => '点击裂开的石块两次，将其击碎并打开通路。';
 
   @override
@@ -456,6 +473,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get motionDetail => '縮短動畫';
+
+  @override
+  String levelCompleteTitle(String level) {
+    return '第$level關完成';
+  }
+
+  @override
+  String get nextLevel => '下一關';
+
+  @override
+  String get playAgain => '再玩一次';
+
+  @override
+  String get mainMenu => '主選單';
+
+  @override
+  String get allLevelsComplete => '已完成所有關卡';
 
   @override
   String get breakableTutorial => '點擊裂開的石塊兩次，將其擊碎並打開通路。';

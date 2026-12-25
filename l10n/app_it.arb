@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "Livello {level} completato",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Livello successivo",
+  "playAgain": "Gioca ancora",
+  "mainMenu": "Menu principale",
+  "allLevelsComplete": "Tutti i livelli completati",
   "breakableTutorial": "Tocca due volte la pietra crepata per romperla e liberare il percorso.",
   "rotatingTutorial": "Tocca una freccia girevole bloccata per invertirne la direzione.",
   "achievementStoneBreaker": "Spaccapietre",

@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "第{level}关完成",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "下一关",
+  "playAgain": "再玩一次",
+  "mainMenu": "主菜单",
+  "allLevelsComplete": "已完成全部关卡",
   "breakableTutorial": "点击裂开的石块两次，将其击碎并打开通路。",
   "rotatingTutorial": "点击受阻的旋转箭头以反转方向。",
   "achievementStoneBreaker": "碎石达人",

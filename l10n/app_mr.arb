@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "स्तर {level} पूर्ण",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "पुढील स्तर",
+  "playAgain": "पुन्हा खेळा",
+  "mainMenu": "मुख्य मेनू",
+  "allLevelsComplete": "सर्व स्तर पूर्ण",
   "breakableTutorial": "तडा गेलेल्या दगडावर दोनदा टॅप करून मार्ग मोकळा करा.",
   "rotatingTutorial": "अडकलेल्या फिरत्या बाणावर टॅप करून दिशा उलटा.",
   "achievementStoneBreaker": "दगड फोडणारा",

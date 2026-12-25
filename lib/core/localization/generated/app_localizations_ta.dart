@@ -195,6 +195,23 @@ class AppLocalizationsTa extends AppLocalizations {
   String get motionDetail => 'அனிமேஷனைக் குறை';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'நிலை $level முடிந்தது';
+  }
+
+  @override
+  String get nextLevel => 'அடுத்த நிலை';
+
+  @override
+  String get playAgain => 'மீண்டும் விளையாடு';
+
+  @override
+  String get mainMenu => 'முதன்மை பட்டி';
+
+  @override
+  String get allLevelsComplete => 'அனைத்து நிலைகளும் முடிந்தன';
+
+  @override
   String get breakableTutorial =>
       'விரிசல் உள்ள கல்லை இருமுறை தொட்டு உடைத்து வழியைத் திறக்கவும்.';
 

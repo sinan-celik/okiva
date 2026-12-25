@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "Hoàn thành màn {level}",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Màn tiếp theo",
+  "playAgain": "Chơi lại",
+  "mainMenu": "Menu chính",
+  "allLevelsComplete": "Đã hoàn thành tất cả màn",
   "breakableTutorial": "Chạm hai lần vào tảng đá nứt để phá và mở đường.",
   "rotatingTutorial": "Chạm vào mũi tên xoay bị chặn để đảo chiều.",
   "achievementStoneBreaker": "Bậc thầy phá đá",

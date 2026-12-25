@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "Level {level} abgeschlossen",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Nächstes Level",
+  "playAgain": "Noch einmal spielen",
+  "mainMenu": "Hauptmenü",
+  "allLevelsComplete": "Alle Level abgeschlossen",
   "breakableTutorial": "Tippe zweimal auf den rissigen Stein, um den Weg freizumachen.",
   "rotatingTutorial": "Tippe auf den blockierten Drehpfeil, um seine Richtung umzukehren.",
   "achievementStoneBreaker": "Steinbrecher",

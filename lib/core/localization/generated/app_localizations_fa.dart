@@ -194,6 +194,23 @@ class AppLocalizationsFa extends AppLocalizations {
   String get motionDetail => 'کوتاه کردن پویانمایی‌ها';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'مرحلهٔ $level کامل شد';
+  }
+
+  @override
+  String get nextLevel => 'مرحلهٔ بعد';
+
+  @override
+  String get playAgain => 'دوباره بازی کن';
+
+  @override
+  String get mainMenu => 'منوی اصلی';
+
+  @override
+  String get allLevelsComplete => 'همهٔ مراحل کامل شد';
+
+  @override
   String get breakableTutorial =>
       'برای شکستن سنگ ترک‌خورده و باز شدن راه، دو بار روی آن بزنید.';
 

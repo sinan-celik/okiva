@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "레벨 {level} 완료",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "다음 레벨",
+  "playAgain": "다시 플레이",
+  "mainMenu": "메인 메뉴",
+  "allLevelsComplete": "모든 레벨 완료",
   "breakableTutorial": "금이 간 돌을 두 번 눌러 부수고 길을 여세요.",
   "rotatingTutorial": "막힌 회전 화살표를 눌러 방향을 반대로 바꾸세요.",
   "achievementStoneBreaker": "돌 깨기 달인",

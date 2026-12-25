@@ -194,6 +194,23 @@ class AppLocalizationsPl extends AppLocalizations {
   String get motionDetail => 'Skróć animacje';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'Poziom $level ukończony';
+  }
+
+  @override
+  String get nextLevel => 'Następny poziom';
+
+  @override
+  String get playAgain => 'Zagraj ponownie';
+
+  @override
+  String get mainMenu => 'Menu główne';
+
+  @override
+  String get allLevelsComplete => 'Wszystkie poziomy ukończone';
+
+  @override
   String get breakableTutorial =>
       'Dotknij pękniętego kamienia dwa razy, aby go rozbić i otworzyć drogę.';
 

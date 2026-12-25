@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "స్థాయి {level} పూర్తయింది",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "తదుపరి స్థాయి",
+  "playAgain": "మళ్లీ ఆడండి",
+  "mainMenu": "ప్రధాన మెను",
+  "allLevelsComplete": "అన్ని స్థాయిలు పూర్తయ్యాయి",
   "breakableTutorial": "పగుళ్లు ఉన్న రాయిని రెండుసార్లు తట్టి దారిని తెరవండి.",
   "rotatingTutorial": "అడ్డుపడిన తిరిగే బాణాన్ని తట్టి దిశను మార్చండి.",
   "achievementStoneBreaker": "రాయి పగలగొట్టేవాడు",

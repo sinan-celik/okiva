@@ -194,6 +194,23 @@ class AppLocalizationsUk extends AppLocalizations {
   String get motionDetail => 'Скоротити анімації';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'Рівень $level пройдено';
+  }
+
+  @override
+  String get nextLevel => 'Наступний рівень';
+
+  @override
+  String get playAgain => 'Грати ще раз';
+
+  @override
+  String get mainMenu => 'Головне меню';
+
+  @override
+  String get allLevelsComplete => 'Усі рівні пройдено';
+
+  @override
   String get breakableTutorial =>
       'Двічі торкніться тріснутого каменя, щоб розбити його й відкрити шлях.';
 

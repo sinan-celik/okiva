@@ -194,6 +194,23 @@ class AppLocalizationsVi extends AppLocalizations {
   String get motionDetail => 'Rút ngắn hoạt ảnh';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'Hoàn thành màn $level';
+  }
+
+  @override
+  String get nextLevel => 'Màn tiếp theo';
+
+  @override
+  String get playAgain => 'Chơi lại';
+
+  @override
+  String get mainMenu => 'Menu chính';
+
+  @override
+  String get allLevelsComplete => 'Đã hoàn thành tất cả màn';
+
+  @override
   String get breakableTutorial =>
       'Chạm hai lần vào tảng đá nứt để phá và mở đường.';
 

@@ -193,6 +193,23 @@ class AppLocalizationsTh extends AppLocalizations {
   String get motionDetail => 'ลดระยะเวลาแอนิเมชัน';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'ผ่านด่าน $level แล้ว';
+  }
+
+  @override
+  String get nextLevel => 'ด่านถัดไป';
+
+  @override
+  String get playAgain => 'เล่นอีกครั้ง';
+
+  @override
+  String get mainMenu => 'เมนูหลัก';
+
+  @override
+  String get allLevelsComplete => 'ผ่านครบทุกด่านแล้ว';
+
+  @override
   String get breakableTutorial =>
       'แตะหินที่แตกร้าวสองครั้งเพื่อทำลายและเปิดทาง';
 

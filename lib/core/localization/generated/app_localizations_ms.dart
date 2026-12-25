@@ -195,6 +195,23 @@ class AppLocalizationsMs extends AppLocalizations {
   String get motionDetail => 'Pendekkan animasi';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'Tahap $level selesai';
+  }
+
+  @override
+  String get nextLevel => 'Tahap seterusnya';
+
+  @override
+  String get playAgain => 'Main lagi';
+
+  @override
+  String get mainMenu => 'Menu utama';
+
+  @override
+  String get allLevelsComplete => 'Semua tahap selesai';
+
+  @override
   String get breakableTutorial =>
       'Ketik batu retak dua kali untuk memecahkannya dan membuka laluan.';
 

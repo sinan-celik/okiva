@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "लेवल {level} पूरा हुआ",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "अगला लेवल",
+  "playAgain": "फिर से खेलें",
+  "mainMenu": "मुख्य मेन्यू",
+  "allLevelsComplete": "सभी लेवल पूरे हुए",
   "breakableTutorial": "दरार वाले पत्थर को दो बार टैप करके रास्ता खोलें।",
   "rotatingTutorial": "रुके हुए घूमने वाले तीर को टैप करके उसकी दिशा उलटें।",
   "achievementStoneBreaker": "पत्थर तोड़ने वाला",

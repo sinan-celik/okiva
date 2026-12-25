@@ -194,6 +194,23 @@ class AppLocalizationsUr extends AppLocalizations {
   String get motionDetail => 'حرکت مختصر کریں';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'لیول $level مکمل';
+  }
+
+  @override
+  String get nextLevel => 'اگلا لیول';
+
+  @override
+  String get playAgain => 'دوبارہ کھیلیں';
+
+  @override
+  String get mainMenu => 'مرکزی مینو';
+
+  @override
+  String get allLevelsComplete => 'تمام لیول مکمل';
+
+  @override
   String get breakableTutorial =>
       'دراڑ والے پتھر کو دو بار چھو کر توڑیں اور راستہ کھولیں۔';
 

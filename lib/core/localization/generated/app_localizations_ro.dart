@@ -195,6 +195,23 @@ class AppLocalizationsRo extends AppLocalizations {
   String get motionDetail => 'Scurtează animațiile';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'Nivelul $level finalizat';
+  }
+
+  @override
+  String get nextLevel => 'Nivelul următor';
+
+  @override
+  String get playAgain => 'Joacă din nou';
+
+  @override
+  String get mainMenu => 'Meniul principal';
+
+  @override
+  String get allLevelsComplete => 'Toate nivelurile finalizate';
+
+  @override
   String get breakableTutorial =>
       'Atinge de două ori piatra crăpată ca să o spargi și să deschizi drumul.';
 

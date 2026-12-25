@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "Kiwango cha {level} kimekamilika",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Kiwango kinachofuata",
+  "playAgain": "Cheza tena",
+  "mainMenu": "Menyu kuu",
+  "allLevelsComplete": "Viwango vyote vimekamilika",
   "breakableTutorial": "Gusa jiwe lenye ufa mara mbili kulivunja na kufungua njia.",
   "rotatingTutorial": "Gusa mshale unaozunguka uliokwama ili kubadili mwelekeo wake.",
   "achievementStoneBreaker": "Mvunja Mawe",

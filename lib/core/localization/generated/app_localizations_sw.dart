@@ -194,6 +194,23 @@ class AppLocalizationsSw extends AppLocalizations {
   String get motionDetail => 'Fupisha uhuishaji';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'Kiwango cha $level kimekamilika';
+  }
+
+  @override
+  String get nextLevel => 'Kiwango kinachofuata';
+
+  @override
+  String get playAgain => 'Cheza tena';
+
+  @override
+  String get mainMenu => 'Menyu kuu';
+
+  @override
+  String get allLevelsComplete => 'Viwango vyote vimekamilika';
+
+  @override
   String get breakableTutorial =>
       'Gusa jiwe lenye ufa mara mbili kulivunja na kufungua njia.';
 

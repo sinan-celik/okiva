@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "Kumpleto ang Level {level}",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Susunod na level",
+  "playAgain": "Maglaro muli",
+  "mainMenu": "Pangunahing menu",
+  "allLevelsComplete": "Kumpleto na ang lahat ng level",
   "breakableTutorial": "I-tap nang dalawang beses ang basag na bato para mabuksan ang daan.",
   "rotatingTutorial": "I-tap ang nakaharang na umiikot na palaso para baligtarin ang direksyon.",
   "achievementStoneBreaker": "Tagabasag ng Bato",

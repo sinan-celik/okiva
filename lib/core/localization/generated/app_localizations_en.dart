@@ -194,6 +194,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get motionDetail => 'Shorten animations';
 
   @override
+  String levelCompleteTitle(String level) {
+    return 'Level $level complete';
+  }
+
+  @override
+  String get nextLevel => 'Next level';
+
+  @override
+  String get playAgain => 'Play again';
+
+  @override
+  String get mainMenu => 'Main menu';
+
+  @override
+  String get allLevelsComplete => 'All levels complete';
+
+  @override
   String get breakableTutorial =>
       'Tap the cracked stone twice to break it and open the path.';
 

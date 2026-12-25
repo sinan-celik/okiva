@@ -12,11 +12,18 @@ class BoardPainter extends CustomPainter {
     this.blockedId,
     this.highlightId,
     this.animation,
-    this.revision,
-  ) : super(repaint: animation);
+    this.revision, {
+    this.arrivalAnimation,
+  }) : super(
+         repaint: Listenable.merge([
+           animation,
+           if (arrivalAnimation != null) arrivalAnimation,
+         ]),
+       );
   final PuzzleGame game;
   final int? movingId, blockedId, highlightId;
   final Animation<double> animation;
+  final Animation<double>? arrivalAnimation;
   double get progress => animation.value;
   final int revision;
 
@@ -105,7 +112,22 @@ class BoardPainter extends CustomPainter {
         if (b > a) canvas.drawLine(from + unit * a, from + unit * b, pen);
       }
     }
-    for (final p in game.remaining.values) {
+    final arrows = game.remaining.values.toList(growable: false);
+    for (var arrowIndex = 0; arrowIndex < arrows.length; arrowIndex++) {
+      final p = arrows[arrowIndex];
+      final arrival = arrivalAnimation;
+      if (arrival != null) {
+        final start = arrows.length <= 1
+            ? 0.0
+            : arrowIndex / arrows.length * .45;
+        final localProgress = ((arrival.value - start) / (1 - start)).clamp(
+          0.0,
+          1.0,
+        );
+        final drop = Curves.bounceOut.transform(localProgress);
+        canvas.save();
+        canvas.translate(0, -cell * 1.25 * (1 - drop));
+      }
       final groupIndex = game.level.chainGroups.indexWhere(
         (g) => g.contains(p.id),
       );
@@ -187,6 +209,7 @@ class BoardPainter extends CustomPainter {
             : a;
         _drawMarker(canvas, marker, markerCenter, cell);
       }
+      if (arrival != null) canvas.restore();
     }
     canvas.restore();
   }
@@ -213,6 +236,7 @@ class BoardPainter extends CustomPainter {
       old.blockedId != blockedId ||
       old.highlightId != highlightId ||
       old.animation != animation ||
+      old.arrivalAnimation != arrivalAnimation ||
       old.revision != revision;
 }
 

@@ -68,6 +68,19 @@
       }
     }
   },
+  "levelCompleteTitle": "Poziom {level} ukończony",
+  "@levelCompleteTitle": {
+    "description": "Title shown when a level is completed.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "nextLevel": "Następny poziom",
+  "playAgain": "Zagraj ponownie",
+  "mainMenu": "Menu główne",
+  "allLevelsComplete": "Wszystkie poziomy ukończone",
   "breakableTutorial": "Dotknij pękniętego kamienia dwa razy, aby go rozbić i otworzyć drogę.",
   "rotatingTutorial": "Dotknij zablokowanej obracanej strzałki, aby odwrócić jej kierunek.",
   "achievementStoneBreaker": "Łamacz kamieni",
