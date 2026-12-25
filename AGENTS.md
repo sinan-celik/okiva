@@ -1,4 +1,4 @@
-> **GÜNCEL DURUM (v0.41.8+51, 25 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. v0.41.7 release açılış çökmesi Room/R8 constructor kuralıyla giderildi ve Android 16 Samsung cihazında doğrulandı. RevenueCat kurulumu birinci öncelik; Play Games Console ve Firebase Messaging/bildirimler sonraki işler. Analytics/Crashlytics varsayılan açık hedefi seçildi ancak kamuya açık politika URL'si, yayıncı adı ve gizlilik iletişim adresi eksik; bu nedenle mevcut kapalı varsayılan korunuyor. Taslak `docs/privacy/PRIVACY_POLICY_DRAFT.md` yayımlanmaya hazır değil. Türkiye + AB/AEA gereklilikleri doğrulanmalı; kolay kapatma ve izinden bağımsız hediye ilkeleri korunmalı. Ayrıntı: `docs/development/CURRENT_STATUS.md`.
+> **GÜNCEL DURUM (v0.41.9+52, 25 Aralık 2026):** 1.500 bölüm, 30 locale, 84 ARB anahtarı ve 20 yerel başarım ödülü. Tüm bölümler Python ve Dart çözücülerinde geçti; 388 eski bağlantı iki oklu ayrık zincirlere dönüştürüldü (304 yerleşim korundu, 84 zincir oku yeniden konumlandı). İki zincir oku da `⛓` gösterir ve birlikte hareket eder. RevenueCat kurulumu önceliklidir; Play Games Console ve Firebase Messaging sonraki işler. Analytics/Crashlytics için kamuya açık politika URL'si, yayıncı adı ve gizlilik iletişim adresi eksik; mevcut kapalı varsayılan korunuyor. Taslak `docs/privacy/PRIVACY_POLICY_DRAFT.md` yayımlanmaya hazır değil. Türkiye + AB/AEA gereklilikleri doğrulanmalı; kolay kapatma ve izinden bağımsız hediye ilkeleri korunmalı. Ayrıntı: `docs/development/CURRENT_STATUS.md`.
 
 # OKIVA: Agent handoff and single-source project ledger
 
@@ -22,12 +22,12 @@
 - **30 locale choices** use Flutter ARB/gen_l10n with 84 keys. Key parity is checked; native linguistic review, RTL and small-screen QA remain required.
 - Market supports callback-gated rewarded helper-card grants and RevenueCat consumables. Purchases remain fail-closed until a RevenueCat public Android SDK key and matching products are configured; local claims do not provide cross-device recovery or refund reconciliation. Do not award fake ad rewards. Preserve performance, small memory footprint and first-tap arrow hit accuracy.
 
-## Current version and status (v0.41.8+51)
+## Current version and status (v0.41.9+52)
 - **1,500** level assets in 15 packs. Board-size ranges: 1-100 (6x6), 101-400 (7x7), 401-700 (8x8), 701-800 (9x9), 801-900 (10x10), 901-1250 (11x11), 1251-1500 (12x12).
-- Active mechanics include key/lock, ice, linked prerequisites, fixed and breakable stones, rotation, and synchronized two-arrow chains. Preserve all level IDs and progress/economy keys.
-- `assets/levels/validation_report.json` now summarizes all 1,500 levels. Independent Python solving passed 1,500/1,500 (24,034 states); Python replay proof also covers new levels 1001-1500.
+- Active mechanics include key/lock, ice, fixed and breakable stones, rotation, and synchronized two-arrow chains. Every chain group is exactly two distinct arrows, arrows occur in at most one group, and both members display `⛓`. No non-empty `linkedArrows` remain. Preserve all level IDs and progress/economy keys.
+- `assets/levels/validation_report.json` summarizes all 1,500 levels. After v0.41.9, independent Python solving passed 1,500/1,500 (23,546 states); Python replay proof also covers new levels 1001-1500.
 - `l10n/` and generated `lib/core/localization/generated/` contain 30 locales with 84 ARB keys. Runtime localization uses ARB/gen_l10n only.
-- Verified on Flutter 3.47.0 / Dart 3.13.0: `flutter gen-l10n`, `dart format lib test integration_test` (103 files, 0 remaining changes), `flutter analyze`, 72 Flutter tests and `flutter build apk --debug` passed after the `material_ui` migration and formatting alignment. The exact Flutter 3.50 SDK from the supplied analyzer output is not installed in this workspace. The build warns that `games_services` uses Kotlin Gradle Plugin, which Flutter plans to stop supporting in a future release. A physical-device integration smoke test tapped both members of the level 1001 synchronized group and verified both were removed. This does not verify broader gameplay/readability or production services.
+- Verified on Flutter 3.47.0 / Dart 3.13.0: `flutter gen-l10n`, `dart format lib test integration_test` (104 files, 0 remaining changes), `flutter analyze`, 80 Flutter tests and `flutter build apk --debug` passed after the `material_ui` migration, formatting alignment and v0.41.9 chain changes. The exact Flutter 3.50 SDK from the supplied analyzer output is not installed in this workspace. The build warns that `games_services` uses Kotlin Gradle Plugin, which Flutter plans to stop supporting in a future release. A physical-device integration smoke test tapped both members of the level 1001 synchronized group and verified both were removed. This does not verify broader gameplay/readability or production services.
 - RevenueCat `purchases_flutter` replaces direct `in_app_purchase`; product prices come from RevenueCat's non-subscription product query. No public key or live products are configured.
 - RevenueCat is configured without an app-supplied user ID, so its SDK uses an anonymous App User ID; no OKIVA membership is needed. Local consumable balances do not provide cross-device or reinstall recovery.
 - Firebase Analytics/Crashlytics are configured for the `okiva-game` Android project and gated by explicit, default-off consent. Live events and Crashlytics reports remain device-unverified.
@@ -35,10 +35,11 @@
 - A privacy-policy draft exists at `docs/privacy/PRIVACY_POLICY_DRAFT.md`; it has unresolved publisher/contact, retention, SDK and regional-review placeholders and is not for publication. Current telemetry remains disabled.
 - New installs already receive 3 of each helper card. This starter balance is for everyone and is not conditional on telemetry.
 - App and test Material imports use `material_ui`; localization delegates use the new package at runtime. Dart minimum is 3.13. The generated localization file's deprecation is narrowly suppressed because the current upstream `gen-l10n` template still emits legacy delegates.
-- Dart replay test solves all 334 packaged chain levels / 361 groups; painter and hit testing have focused regressions. Level 1001 was also verified on a connected Samsung device, tapping each group member in turn. Broader physical-device readability/gameplay QA remains open.
+- Dart replay now covers all 1,500 levels, including 722 chain-enabled levels / 849 groups; painter and hit testing have focused regressions. Level 1001 was also verified on a connected Samsung device, tapping each group member in turn. Broader physical-device readability/gameplay QA remains open.
 - Android scaffold uses AdMob app ID `ca-app-pub-9577898832448553~3100157549`; ignored `config/ads.prod.json` contains rewarded unit `ca-app-pub-9577898832448553/2638278065` and interstitial unit `ca-app-pub-9577898832448553/3794437901`. Debug uses Google's official test units. Interstitials are gated to every fifth unique completion after 100 and a shared five-minute full-screen cooldown; physical-device ad verification remains pending. No ad-free entitlement is configured. iOS scaffold is absent.
 - The v0.41.7+50 release crash was isolated to R8 removing a reflectively constructed Room database constructor. `android/app/proguard-rules.pro` now keeps Room database constructors. Version 0.41.8+51 release APK built and launched on Samsung SM A546E (Android 16 / API 36); WorkManager initialized and `MainActivity` remained resumed. App data was not cleared.
 - The first release build attempt exhausted native memory with the default 8 GB Gradle heap on this 7 GB host. Gradle heap/metaspace limits are now 4 GB/2 GB; a retry using JDK 17 built successfully. Flutter's global JDK selection was restored afterward. The APK is still debug-signed and is not ready for Play publication.
+- v0.41.9+52: all 1,500 levels are solved/replayed in Python and Dart. The 388 migrated legacy-linked levels produce 488 groups; 304 retained layout and 84 had chain-member positions adjusted. The full level-ID/group report is `assets/levels/chain_conversion_report.json`; 722 total levels contain 849 groups. The all-pack test and exact validation outcomes are recorded in `docs/development/CURRENT_STATUS.md`.
 
 ## Current work and exact next actions
 1. **Highest integration priority — RevenueCat:** configure its Android app,
@@ -107,7 +108,10 @@
 | `lib/features/settings/` | sound/theme/language preferences |
 | `assets/levels/difficulty_report.json` | score and dependency metrics |
 | `assets/levels/validation_report.json` | all 1,500 level solver/checksum summary |
+| `assets/levels/chain_conversion_report.json` | migrated level IDs, groups and repositioned layouts |
 | `tool/verify_all_levels.py` | reproducible full-corpus Python solver gate |
+| `tool/convert_linked_arrows_to_chains.py` | deterministic legacy link conversion |
+| `tool/test_chain_level_data.py` | all-pack chain invariants and solver gate |
 | `tool/generate_levels.py`, `tool/analyze_difficulty.py` | generation and analysis |
 | `test/` | Dart and widget regression tests |
 
@@ -128,6 +132,20 @@
   and tests were not run because no Dart behavior changed. The APK remains
   debug-signed; production signing and broader device QA are still pending.
 - Full record: `docs/releases/V0418_ANDROID_STARTUP_FIX.md`.
+
+## v0.41.9+52 synchronized chain migration — 25 December 2026
+- Converted 388 legacy-linked levels into disjoint two-arrow groups: 304
+  unchanged layouts, 84 repositioned chain arrows. The report lists all IDs
+  and selected pairs; the 1,500-level corpus now contains 849 groups and no
+  non-empty legacy link maps.
+- Both group members render `⛓`; chain connectors remain visible. Force removal,
+  Eraser and Path Clearer remove/animate both arrows; a card is spent once and
+  successful-arrow progress is counted once per removed member.
+- `python tool/verify_all_levels.py --write-report` solved 1,500/1,500
+  (23,546 states); Python unittest passed 13 tests; `flutter analyze` passed;
+  `flutter test` passed 80 tests; `dart format --output=none --set-exit-if-changed lib test integration_test` reported 104 files/0 changes; `python tool/analyze_difficulty.py`, `python tool/static_quality.py`, and `git diff --check` passed.
+- Physical-device QA for the newly repositioned layouts remains pending. Full
+  record: `docs/releases/V0419_SYNCHRONIZED_CHAINS.md`.
 
 ## v0.41.7+50 privacy policy draft — 24 December 2026
 - Added an implementation-based, explicitly unpublished privacy-policy draft with unresolved publisher, contact, retention, SDK and regional review details.

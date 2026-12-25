@@ -145,13 +145,15 @@
       "mechanics": {
         "keyArrow": 5,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "1": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            1,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -304,13 +306,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "2": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            2,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -463,13 +467,15 @@
       "mechanics": {
         "keyArrow": 5,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "3": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            3,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -622,13 +628,15 @@
       "mechanics": {
         "keyArrow": 5,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "4": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            4,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -781,13 +789,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "5": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            5,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -940,13 +950,15 @@
       "mechanics": {
         "keyArrow": 5,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "6": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            6,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -1099,13 +1111,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "7": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            7,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -1258,13 +1272,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "8": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            8,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -1417,13 +1433,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "9": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            9,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -1576,13 +1594,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "10": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            10,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -1735,13 +1755,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "11": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            11,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -1894,13 +1916,15 @@
       "mechanics": {
         "keyArrow": 5,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "12": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            12,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -2053,13 +2077,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "13": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            13,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -2212,13 +2238,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "14": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            14,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -2371,13 +2399,15 @@
       "mechanics": {
         "keyArrow": 9,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "15": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            15,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -2530,13 +2560,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "1": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            1,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -2689,13 +2721,15 @@
       "mechanics": {
         "keyArrow": 5,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "2": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            16,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -2848,13 +2882,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 3,
-        "linkedArrows": {
-          "3": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            3,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -3007,13 +3043,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "4": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            16,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -3166,16 +3204,18 @@
       "mechanics": {
         "keyArrow": 7,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "5": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
         ],
         "rotatableArrows": [
           2
+        ],
+        "chainGroups": [
+          [
+            5,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -3328,13 +3368,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "6": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            6,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -3487,13 +3529,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "7": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            16,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -3646,13 +3690,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "8": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            8,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -3805,13 +3851,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "9": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            9,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -3964,13 +4012,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "10": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            10,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -4123,13 +4173,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "11": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            11,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -4282,13 +4334,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "12": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            12,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -4441,13 +4495,15 @@
       "mechanics": {
         "keyArrow": 7,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "13": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            16,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -4600,13 +4656,15 @@
       "mechanics": {
         "keyArrow": 8,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "14": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            14,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -4759,13 +4817,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "15": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            15,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -4918,13 +4978,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "1": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            1,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -5077,13 +5139,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "2": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            2,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -5236,13 +5300,15 @@
       "mechanics": {
         "keyArrow": 6,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "3": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            3,
+            16
+          ]
         ]
       },
       "difficulty": {
@@ -5395,13 +5461,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "4": 16,
-          "16": 17
-        },
         "frozenArrows": [
           16,
           17
+        ],
+        "chainGroups": [
+          [
+            16,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -5562,13 +5630,15 @@
       "mechanics": {
         "keyArrow": 8,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "3": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            17,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -5729,13 +5799,15 @@
       "mechanics": {
         "keyArrow": 8,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "4": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            4,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -5896,13 +5968,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "5": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            17,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -6063,13 +6137,15 @@
       "mechanics": {
         "keyArrow": 8,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "6": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            6,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -6230,13 +6306,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "7": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            7,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -6397,13 +6475,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "8": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            8,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -6564,13 +6644,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "9": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            17,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -6731,13 +6813,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "10": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            10,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -6898,13 +6982,15 @@
       "mechanics": {
         "keyArrow": 7,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "11": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            17,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -7065,13 +7151,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "12": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            12,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -7232,13 +7320,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "13": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            13,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -7399,13 +7489,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "14": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            14,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -7566,13 +7658,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "15": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            15,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -7733,13 +7827,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "16": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            17,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -7900,13 +7996,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "1": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            1,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -8067,13 +8165,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "2": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            17,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -8234,13 +8334,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "3": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            17,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -8401,13 +8503,15 @@
       "mechanics": {
         "keyArrow": 8,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "4": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            4,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -8568,13 +8672,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "5": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            17,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -8735,13 +8841,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "6": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            6,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -8902,13 +9010,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "7": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            7,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -9069,13 +9179,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "8": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            8,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -9236,13 +9348,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "9": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            9,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -9403,13 +9517,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "10": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            17,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -9570,13 +9686,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "11": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            17,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -9737,13 +9855,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "12": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            17,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -9904,13 +10024,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "13": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            13,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -10071,13 +10193,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "14": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            14,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -10238,13 +10362,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "15": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            15,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -10405,13 +10531,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "16": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            16,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -10572,13 +10700,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "1": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            1,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -10739,13 +10869,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "2": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            2,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -10906,13 +11038,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "3": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            3,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -11073,13 +11207,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "4": 17,
-          "17": 18
-        },
         "frozenArrows": [
           17,
           18
+        ],
+        "chainGroups": [
+          [
+            4,
+            17
+          ]
         ]
       },
       "difficulty": {
@@ -11248,13 +11384,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "1": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            18,
+            19
+          ]
         ]
       },
       "difficulty": {
@@ -11423,13 +11561,15 @@
       "mechanics": {
         "keyArrow": 6,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "2": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            2,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -11598,13 +11738,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "3": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            3,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -11773,13 +11915,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "4": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            4,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -11948,13 +12092,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "5": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            18,
+            19
+          ]
         ]
       },
       "difficulty": {
@@ -12123,13 +12269,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "6": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            18,
+            19
+          ]
         ]
       },
       "difficulty": {
@@ -12298,13 +12446,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "7": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            7,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -12473,13 +12623,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "8": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            8,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -12648,13 +12800,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "9": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            18,
+            19
+          ]
         ]
       },
       "difficulty": {
@@ -12823,13 +12977,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "10": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            10,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -12998,13 +13154,15 @@
       "mechanics": {
         "keyArrow": 6,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "11": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            18,
+            19
+          ]
         ]
       },
       "difficulty": {
@@ -13173,13 +13331,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "12": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            12,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -13348,13 +13508,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "13": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            13,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -13523,13 +13685,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 4,
-        "linkedArrows": {
-          "14": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            18,
+            19
+          ]
         ]
       },
       "difficulty": {
@@ -13698,13 +13862,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "15": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            15,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -13873,13 +14039,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "16": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            18,
+            19
+          ]
         ]
       },
       "difficulty": {
@@ -14048,13 +14216,15 @@
       "mechanics": {
         "keyArrow": 8,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "17": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            17,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -14223,13 +14393,15 @@
       "mechanics": {
         "keyArrow": 6,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "1": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            1,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -14398,13 +14570,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "2": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            2,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -14573,13 +14747,15 @@
       "mechanics": {
         "keyArrow": 6,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "3": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            3,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -14748,13 +14924,15 @@
       "mechanics": {
         "keyArrow": 6,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "4": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            18,
+            19
+          ]
         ]
       },
       "difficulty": {
@@ -14923,13 +15101,15 @@
       "mechanics": {
         "keyArrow": 4,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "5": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            5,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -15098,13 +15278,15 @@
       "mechanics": {
         "keyArrow": 14,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "6": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            6,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -15273,13 +15455,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "7": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            7,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -15448,13 +15632,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "8": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            18,
+            19
+          ]
         ]
       },
       "difficulty": {
@@ -15623,13 +15809,15 @@
       "mechanics": {
         "keyArrow": 9,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "9": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            9,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -15798,13 +15986,15 @@
       "mechanics": {
         "keyArrow": 5,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "10": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            18,
+            19
+          ]
         ]
       },
       "difficulty": {
@@ -15973,13 +16163,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "11": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            18,
+            19
+          ]
         ]
       },
       "difficulty": {
@@ -16148,13 +16340,15 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "12": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            12,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -16323,13 +16517,15 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "13": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            13,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -16498,13 +16694,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "14": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            14,
+            18
+          ]
         ]
       },
       "difficulty": {
@@ -16673,13 +16871,15 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "15": 18,
-          "18": 19
-        },
         "frozenArrows": [
           18,
           19
+        ],
+        "chainGroups": [
+          [
+            15,
+            18
+          ]
         ]
       },
       "difficulty": {

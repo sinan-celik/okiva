@@ -167,6 +167,9 @@ class BoardPainter extends CustomPainter {
           tip.dy - wing * math.sin(angle + math.pi / 5),
         );
       canvas.drawPath(arrow, paint);
+      if (game.isChained(p.id)) {
+        _drawMarker(canvas, '⛓', a, cell);
+      }
       if (game.isFrozen(p.id) ||
           game.level.linkedArrows.containsKey(p.id) ||
           p.id == game.level.keyArrow ||
@@ -179,21 +182,28 @@ class BoardPainter extends CustomPainter {
             : game.level.linkedArrows.containsKey(p.id)
             ? '⛓'
             : '🔒';
-        final tp = TextPainter(
-          text: TextSpan(
-            text: marker,
-            style: TextStyle(
-              fontSize: cell * .36,
-              color: Colors.white,
-              shadows: const [Shadow(color: Colors.black87, blurRadius: 3)],
-            ),
-          ),
-          textDirection: TextDirection.ltr,
-        )..layout();
-        tp.paint(canvas, a - Offset(tp.width / 2, tp.height / 2));
+        final markerCenter = game.isChained(p.id)
+            ? a + Offset(cell * .24, cell * .24)
+            : a;
+        _drawMarker(canvas, marker, markerCenter, cell);
       }
     }
     canvas.restore();
+  }
+
+  void _drawMarker(Canvas canvas, String marker, Offset center, double cell) {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: marker,
+        style: TextStyle(
+          fontSize: cell * .36,
+          color: Colors.white,
+          shadows: const [Shadow(color: Colors.black87, blurRadius: 3)],
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
   }
 
   @override

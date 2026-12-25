@@ -9,7 +9,8 @@ class GameProgressService {
   const GameProgressService({this.repository = const ProgressRepository()});
   final ProgressRepository repository;
 
-  Future<void> recordMove() => repository.recordMove();
+  Future<void> recordMove({int count = 1}) =>
+      repository.recordMove(count: count);
   Future<void> recordHint() => repository.recordHint();
   Future<void> recordMechanic(int level, String mechanic) =>
       repository.recordMechanic(level, mechanic);

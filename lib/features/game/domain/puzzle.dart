@@ -296,6 +296,8 @@ class PuzzleGame {
     return [id];
   }
 
+  bool isChained(int id) => moveGroup(id).length > 1;
+
   bool _canExit(int id, Set<int> moving) {
     final piece = remaining[id];
     if (piece == null || isFrozen(id)) return false;
@@ -334,8 +336,13 @@ class PuzzleGame {
   }
 
   bool forceRemove(int id) {
-    thawed.remove(id);
-    return remaining.remove(id) != null;
+    if (!remaining.containsKey(id)) return false;
+    for (final member in moveGroup(id)) {
+      remaining.remove(member);
+      thawed.remove(member);
+      reversedArrows.remove(member);
+    }
+    return true;
   }
 
   int? firstMovable() {

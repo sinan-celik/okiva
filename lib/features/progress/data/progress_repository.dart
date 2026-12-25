@@ -74,11 +74,14 @@ class ProgressRepository {
     }
   }
 
-  Future<void> recordMove() async {
+  Future<void> recordMove({int count = 1}) async {
+    if (count < 1) {
+      throw ArgumentError.value(count, 'count', 'Must be positive');
+    }
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(
       'successful_moves',
-      (prefs.getInt('successful_moves') ?? 0) + 1,
+      (prefs.getInt('successful_moves') ?? 0) + count,
     );
   }
 

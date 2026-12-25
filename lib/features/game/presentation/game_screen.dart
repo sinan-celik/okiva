@@ -216,6 +216,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
       return;
     }
 
+    final removedArrowCount = game.moveGroup(id).length;
     GameAudio.instance.effect('move.wav');
     setState(() {
       _moving = id;
@@ -229,7 +230,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     if (!mounted) return;
     game.remove(id); // Atomic removal of all arrows in a synchronized chain.
     _revision++;
-    await _progress.recordMove();
+    await _progress.recordMove(count: removedArrowCount);
     if (!mounted) return;
     _movement.reset();
     setState(() => _moving = null);
@@ -290,15 +291,40 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
       final inventory = await HelpInventory.load();
       if (!mounted || _game != game) return;
       setState(() => _inventory = inventory);
-      final result = await HelpActionService.apply(game, inventory, card, id);
+      final result = await HelpActionService.apply(
+        game,
+        inventory,
+        card,
+        id,
+        beforeRemove: (removalId) async {
+          if (!mounted || _game != game) return;
+          GameAudio.instance.effect('move.wav');
+          setState(() => _moving = removalId);
+          await _movement.animateTo(
+            1,
+            duration: Duration(milliseconds: _reducedMotion ? 90 : 300),
+            curve: Curves.easeInCubic,
+          );
+        },
+      );
       if (!mounted || _game != game || !result.applied) return;
+      await _progress.recordMove(
+        count: game.moveGroup(result.targetId!).length,
+      );
+      if (!mounted || _game != game) return;
       setState(() {
         _revision++;
         _activeHelp = null;
         _highlight = null;
       });
     } finally {
-      if (mounted) setState(() => _helpBusy = false);
+      if (mounted) {
+        _movement.reset();
+        setState(() {
+          _moving = null;
+          _helpBusy = false;
+        });
+      }
     }
     if (mounted) await _checkComplete();
   }

@@ -3931,9 +3931,12 @@
         }
       ],
       "mechanics": {
-        "linkedArrows": {
-          "7": 2
-        }
+        "chainGroups": [
+          [
+            2,
+            7
+          ]
+        ]
       }
     },
     {
@@ -4237,9 +4240,12 @@
         "frozenArrows": [
           7
         ],
-        "linkedArrows": {
-          "8": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            8
+          ]
+        ]
       }
     },
     {
@@ -4540,9 +4546,12 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "7": 2
-        }
+        "chainGroups": [
+          [
+            2,
+            7
+          ]
+        ]
       }
     },
     {
@@ -4873,9 +4882,12 @@
         }
       ],
       "mechanics": {
-        "linkedArrows": {
-          "7": 2
-        }
+        "chainGroups": [
+          [
+            2,
+            7
+          ]
+        ]
       }
     },
     {
@@ -5217,9 +5229,12 @@
         "frozenArrows": [
           9
         ],
-        "linkedArrows": {
-          "6": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            6
+          ]
+        ]
       }
     },
     {
@@ -5552,9 +5567,12 @@
         }
       ],
       "mechanics": {
-        "linkedArrows": {
-          "9": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            9
+          ]
+        ]
       }
     },
     {
@@ -5887,9 +5905,12 @@
         }
       ],
       "mechanics": {
-        "linkedArrows": {
-          "9": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            9
+          ]
+        ]
       }
     },
     {
@@ -6225,9 +6246,12 @@
         "frozenArrows": [
           8
         ],
-        "linkedArrows": {
-          "9": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            9
+          ]
+        ]
       }
     },
     {
@@ -6558,9 +6582,12 @@
         }
       ],
       "mechanics": {
-        "linkedArrows": {
-          "9": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            9
+          ]
+        ]
       }
     },
     {
@@ -6893,9 +6920,12 @@
         }
       ],
       "mechanics": {
-        "linkedArrows": {
-          "9": 3
-        }
+        "chainGroups": [
+          [
+            3,
+            9
+          ]
+        ]
       }
     },
     {
@@ -7182,7 +7212,7 @@
           "id": 3
         },
         {
-          "x": 3,
+          "x": 2,
           "y": 6,
           "dx": 1,
           "dy": -1,
@@ -7234,9 +7264,12 @@
         "frozenArrows": [
           9
         ],
-        "linkedArrows": {
-          "4": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            4
+          ]
+        ]
       }
     },
     {
@@ -7560,8 +7593,8 @@
           "id": 8
         },
         {
-          "x": 2,
-          "y": 1,
+          "x": 5,
+          "y": 5,
           "dx": 1,
           "dy": 0,
           "length": 2,
@@ -7569,9 +7602,12 @@
         }
       ],
       "mechanics": {
-        "linkedArrows": {
-          "9": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            9
+          ]
+        ]
       }
     },
     {
@@ -7904,9 +7940,12 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "8": 3
-        }
+        "chainGroups": [
+          [
+            3,
+            8
+          ]
+        ]
       }
     }
   ]

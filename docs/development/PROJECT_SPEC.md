@@ -1,6 +1,6 @@
 # OKIVA | Fizosoft - living project specification
 
-**Current version:** `0.41.8+51`
+**Current version:** `0.41.9+52`
 **Package:** `okiva`  
 **Android ID:** `com.fizosoft.okiva`  
 **Current status and verification:** [CURRENT_STATUS.md](CURRENT_STATUS.md)
@@ -17,8 +17,11 @@
   after a verified SDK reward callback.
 - Help cards are activated and then targeted directly on the board. Card
   activation does not shift the board. Inventory persists locally.
-- Active mechanics include key/lock, thawable ice, linked prerequisites,
-  fixed/breakable stones, rotating arrows and synchronized two-arrow groups.
+- Active mechanics include key/lock, thawable ice, fixed/breakable stones,
+  rotating arrows and synchronized two-arrow groups.
+- Every synchronized chain group contains exactly two distinct arrows; an
+  arrow belongs to at most one group. Both members display `⛓` and move or are
+  removed together. Legacy `linkedArrows` data is not shipped.
 - Levels, settings, achievements and Market pages are separate routes. Progress
   and the EconomyStore remain local SharedPreferences data.
 - 30 selectable locales use 84 ARB keys. Key parity is checked; linguistic,
@@ -61,11 +64,15 @@
   103 Dart files, analyzer, all 72 tests and Android debug APK build passed
   after the Material UI migration. Flutter 3.50 itself was not available for
   validation in this workspace.
-- Independent Python solver solved all 1,500 packaged levels. This is not a
-  full Dart-solver parity proof or a real-device test.
-- Dart game rules and solver replay all 334 shipped chain-enabled levels / 361
-  synchronized groups; the painter connector and both-member hit path have
-  focused tests. Phone readability and physical touch QA are still pending.
+- Independent Python and Dart solvers now solve/replay all 1,500 packaged
+  levels. This is not a physical-device gameplay/readability test.
+- The v0.41.8 device smoke test covered level 1001 and both chain-member tap
+  targets. Phone readability and physical touch QA remain pending.
+- v0.41.9+52 converted 388 legacy-linked levels: 304 preserved their arrow
+  placement and 84 repositioned chain arrows. All 1,500 levels now pass both
+  Python and Dart solver replay; 722 levels contain 849 valid chain groups.
+  Exact changed IDs/groups are recorded in
+  [chain_conversion_report.json](../../assets/levels/chain_conversion_report.json).
 - Firebase event hooks, Crashlytics error handlers, and the consent setting
   have automated tests. The `okiva-game` Android Firebase app is configured,
   but live events and native crash uploads have not been verified.
@@ -254,6 +261,22 @@
   and tests were not run because no Dart behavior changed. Production signing
   and broader release QA remain pending.
 - See [the detailed release record](../releases/V0418_ANDROID_STARTUP_FIX.md).
+
+## v0.41.9+52 synchronized chain migration — 25 December 2026
+
+- Replaced all non-empty legacy `linkedArrows` with disjoint two-arrow groups.
+  The 304 levels that solved without layout changes retain their original
+  arrow geometry; the 84 regenerated layouts are listed in the conversion
+  report.
+- Both chain members now render `⛓`; connector rendering remains in place.
+  Forced removal, Eraser and Path Clearer remove/animate both members. Each
+  removed arrow is recorded once in successful-move progress; each card is
+  consumed once.
+- Python and Dart solver replay pass for all 1,500 levels. `flutter analyze`,
+  all 80 Flutter tests, all 13 Python tests, static quality, difficulty report
+  refresh, and the 104-file Dart format check passed.
+- Physical-device readability/gameplay QA for the repositioned layouts is
+  still pending. See [the release record](../releases/V0419_SYNCHRONIZED_CHAINS.md).
 
 ## v0.40.0 update
 

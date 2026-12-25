@@ -1,12 +1,34 @@
 # OKIVA: authoritative current project status
 
-**Source version:** `0.41.8+51` (25 December 2026). The package version is
+**Source version:** `0.41.9+52` (25 December 2026). The package version is
 defined in `pubspec.yaml`. Historical release notes describe their own versions;
 this file is the current status authority.
 
 ## Verified in this workspace
 
 - Flutter **3.47.0**, Dart **3.13.0**.
+- v0.41.9+52 converted all 388 non-empty legacy `linkedArrows` levels to
+  exclusive two-arrow groups. 304 levels retained their arrow positions;
+  84 repositioned only chain arrows. The exact level IDs and group membership
+  are in [chain_conversion_report.json](../../assets/levels/chain_conversion_report.json).
+- All 1,500 levels have no remaining legacy links, contain only valid
+  two-distinct-arrow groups, and solve/replay in both engines. Python solver:
+  1,500/1,500, 23,546 states. The corpus has 722 chain-enabled levels and 849
+  groups; [validation_report.json](../../assets/levels/validation_report.json)
+  was refreshed.
+- Eraser and Path Clearer now animate and remove an entire synchronized group,
+  consume one card, and record progress for each removed arrow. Painter pixel
+  tests verify both `⛓` markers and the connector remains intact.
+- Final validation: `flutter analyze` passed; `flutter test` passed all 80
+  tests; `python -m unittest discover -s tool -p "test_*.py"` passed all 13
+  tests; `python tool/static_quality.py` and `git diff --check` passed;
+  `dart format --output=none --set-exit-if-changed lib test integration_test`
+  reported 104 files and 0 changes. The full solver command
+  `python tool/verify_all_levels.py --write-report` passed.
+- Baseline comparison against `HEAD` confirmed only the 388 intended levels
+  changed semantically; all other level records, piece counts/IDs/shapes, and
+  all non-chain mechanics were preserved. Difficulty metrics were refreshed
+  with `python tool/analyze_difficulty.py`. No device settings were changed.
 - Migrated app/test Material imports to standalone `material_ui` and runtime
   localization delegates to its `GlobalMaterialLocalizations.delegates`.
   Minimum Dart SDK is now 3.13. `l10n.yaml` adds a generated-file-only
@@ -50,22 +72,23 @@ this file is the current status authority.
   generated APK is debug-signed, not production-signable.
 - `git diff --check` and `python tool/static_quality.py` passed. Dart analyzer
   and tests were not run because this change does not modify Dart behavior.
-- `dart format lib test integration_test` formatted 55 files. The required
-  read-only check then passed: **103 files, 0 changes**.
+- `dart format lib test integration_test` previously formatted 55 files. The
+  current read-only check passes: **104 files, 0 changes**.
 - A physical device integration smoke test passed on a Samsung SM A546E
   (Android 16 / API 36), including both tap targets in the level 1001
   synchronized pair. This is a focused gameplay test, not broad device QA.
-- The Dart game rules and `PuzzleSolver` replayed every shipped chain-enabled
-  level: **334 levels / 361 synchronized groups**. Painter pixel checks cover
-  blue/amber connectors; hit testing covers taps on either member. The
-  on-device test confirms either member tap removes both arrows together.
+- Before v0.41.9, the Dart game rules and `PuzzleSolver` replayed 334
+  chain-enabled levels / 361 groups; the v0.41.9 full-corpus regression now
+  covers all 1,500 levels. Existing device smoke coverage remains limited to
+  level 1001; newly repositioned layouts still need device readability and
+  gameplay QA.
 - Python gates passed: 30 locale files / 84 matching keys, translation checker
-  for its 25 non-beta locale set, static source/Markdown checks, 12 discovered
-  Python unit tests, 500 new-level replay validation, and 11 chain-solver tests.
-- The full 1,500-level solver check passed again for v0.41; the deterministic
-  `validation_report.json` was refreshed without changing level assets.
-- Independent Python solver: all **1,500/1,500** level assets solved across 15
-  packs (24,034 explored states). The deterministic summary is
+  for its 25 non-beta locale set, static source/Markdown checks, 13 discovered
+  Python unit tests (including the all-pack chain-data test), 500 new-level
+  replay validation, and 11 chain-solver tests.
+- After the v0.41.9 migration, the independent Python solver solved all
+  **1,500/1,500** level assets across 15 packs (23,546 explored states). The
+  deterministic summary is
   `assets/levels/validation_report.json`; 1001-1500 replay proofs are in
   `assets/levels/validation_1001_1500.json`.
 - Android manifest uses the registered OKIVA AdMob app ID

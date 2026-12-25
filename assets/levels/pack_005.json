@@ -576,7 +576,7 @@
         },
         {
           "x": 3,
-          "y": 6,
+          "y": 1,
           "dx": 0,
           "dy": -1,
           "length": 2,
@@ -591,9 +591,12 @@
       "mechanics": {
         "keyArrow": 3,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "13": 3
-        }
+        "chainGroups": [
+          [
+            3,
+            13
+          ]
+        ]
       }
     },
     {
@@ -705,7 +708,7 @@
           "id": 13
         },
         {
-          "x": 0,
+          "x": 6,
           "y": 5,
           "dx": 1,
           "dy": 1,
@@ -722,9 +725,12 @@
         "frozenArrows": [
           12
         ],
-        "linkedArrows": {
-          "14": 2
-        }
+        "chainGroups": [
+          [
+            2,
+            14
+          ]
+        ]
       }
     },
     {
@@ -985,9 +991,12 @@
         "blockingLinks": 21
       },
       "mechanics": {
-        "linkedArrows": {
-          "15": 2
-        }
+        "chainGroups": [
+          [
+            2,
+            15
+          ]
+        ]
       }
     },
     {
@@ -1091,8 +1100,8 @@
           "id": 12
         },
         {
-          "x": 6,
-          "y": 1,
+          "x": 0,
+          "y": 2,
           "dx": 0,
           "dy": 1,
           "length": 2,
@@ -1105,9 +1114,12 @@
         "blockingLinks": 20
       },
       "mechanics": {
-        "linkedArrows": {
-          "13": 2
-        }
+        "chainGroups": [
+          [
+            2,
+            13
+          ]
+        ]
       }
     },
     {
@@ -1357,8 +1369,8 @@
       "size": 8,
       "pieces": [
         {
-          "x": 4,
-          "y": 6,
+          "x": 6,
+          "y": 4,
           "dx": 1,
           "dy": 1,
           "length": 2,
@@ -1470,9 +1482,12 @@
         "frozenArrows": [
           13
         ],
-        "linkedArrows": {
-          "11": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            11
+          ]
+        ]
       }
     },
     {
@@ -2894,9 +2909,12 @@
         "blockingLinks": 19
       },
       "mechanics": {
-        "linkedArrows": {
-          "12": 3
-        }
+        "chainGroups": [
+          [
+            3,
+            12
+          ]
+        ]
       }
     },
     {
@@ -3788,9 +3806,12 @@
         "blockingLinks": 16
       },
       "mechanics": {
-        "linkedArrows": {
-          "12": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            12
+          ]
+        ]
       }
     },
     {
@@ -4219,7 +4240,7 @@
         },
         {
           "x": 5,
-          "y": 3,
+          "y": 1,
           "dx": -1,
           "dy": -1,
           "length": 2,
@@ -4240,9 +4261,12 @@
         "blockingLinks": 20
       },
       "mechanics": {
-        "linkedArrows": {
-          "12": 3
-        }
+        "chainGroups": [
+          [
+            3,
+            12
+          ]
+        ]
       }
     },
     {
@@ -4352,9 +4376,12 @@
         "blockingLinks": 16
       },
       "mechanics": {
-        "linkedArrows": {
-          "12": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            12
+          ]
+        ]
       }
     },
     {
@@ -5169,9 +5196,12 @@
         "frozenArrows": [
           7
         ],
-        "linkedArrows": {
-          "13": 3
-        }
+        "chainGroups": [
+          [
+            3,
+            13
+          ]
+        ]
       }
     },
     {
@@ -5636,9 +5666,12 @@
         "blockingLinks": 16
       },
       "mechanics": {
-        "linkedArrows": {
-          "13": 2
-        }
+        "chainGroups": [
+          [
+            2,
+            13
+          ]
+        ]
       }
     },
     {
@@ -5989,9 +6022,12 @@
         "blockingLinks": 15
       },
       "mechanics": {
-        "linkedArrows": {
-          "12": 4
-        }
+        "chainGroups": [
+          [
+            4,
+            12
+          ]
+        ]
       }
     },
     {
@@ -6117,9 +6153,12 @@
         "blockingLinks": 21
       },
       "mechanics": {
-        "linkedArrows": {
-          "13": 4
-        }
+        "chainGroups": [
+          [
+            4,
+            13
+          ]
+        ]
       }
     },
     {
@@ -6612,9 +6651,12 @@
         "frozenArrows": [
           14
         ],
-        "linkedArrows": {
-          "12": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            12
+          ]
+        ]
       }
     },
     {
@@ -7118,9 +7160,12 @@
       "mechanics": {
         "keyArrow": 1,
         "lockedArrow": 2,
-        "linkedArrows": {
-          "14": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            14
+          ]
+        ]
       }
     },
     {
@@ -7606,9 +7651,12 @@
         "blockingLinks": 22
       },
       "mechanics": {
-        "linkedArrows": {
-          "14": 4
-        }
+        "chainGroups": [
+          [
+            4,
+            14
+          ]
+        ]
       }
     },
     {
@@ -7812,8 +7860,8 @@
           "id": 11
         },
         {
-          "x": 7,
-          "y": 3,
+          "x": 0,
+          "y": 4,
           "dx": 0,
           "dy": 1,
           "length": 2,
@@ -7831,9 +7879,12 @@
         "frozenArrows": [
           5
         ],
-        "linkedArrows": {
-          "12": 3
-        }
+        "chainGroups": [
+          [
+            3,
+            12
+          ]
+        ]
       }
     },
     {
@@ -8572,7 +8623,7 @@
         },
         {
           "x": 7,
-          "y": 2,
+          "y": 6,
           "dx": 0,
           "dy": 1,
           "length": 2,
@@ -8585,9 +8636,12 @@
         "blockingLinks": 21
       },
       "mechanics": {
-        "linkedArrows": {
-          "14": 7
-        }
+        "chainGroups": [
+          [
+            7,
+            14
+          ]
+        ]
       }
     },
     {
@@ -9059,8 +9113,8 @@
           "id": 13
         },
         {
-          "x": 7,
-          "y": 6,
+          "x": 1,
+          "y": 7,
           "dx": -1,
           "dy": -1,
           "length": 2,
@@ -9081,9 +9135,12 @@
         "blockingLinks": 27
       },
       "mechanics": {
-        "linkedArrows": {
-          "14": 2
-        }
+        "chainGroups": [
+          [
+            2,
+            14
+          ]
+        ]
       }
     },
     {
@@ -9622,9 +9679,12 @@
         "frozenArrows": [
           14
         ],
-        "linkedArrows": {
-          "15": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            15
+          ]
+        ]
       }
     },
     {
@@ -10158,9 +10218,12 @@
         "blockingLinks": 23
       },
       "mechanics": {
-        "linkedArrows": {
-          "15": 2
-        }
+        "chainGroups": [
+          [
+            2,
+            15
+          ]
+        ]
       }
     },
     {
@@ -10683,8 +10746,8 @@
           "id": 14
         },
         {
-          "x": 3,
-          "y": 3,
+          "x": 4,
+          "y": 5,
           "dx": 1,
           "dy": 0,
           "length": 2,
@@ -10697,9 +10760,12 @@
         "blockingLinks": 22
       },
       "mechanics": {
-        "linkedArrows": {
-          "15": 7
-        }
+        "chainGroups": [
+          [
+            7,
+            15
+          ]
+        ]
       }
     },
     {
@@ -11239,9 +11305,12 @@
         "frozenArrows": [
           13
         ],
-        "linkedArrows": {
-          "15": 3
-        }
+        "chainGroups": [
+          [
+            3,
+            15
+          ]
+        ]
       }
     },
     {
@@ -11756,9 +11825,12 @@
         "frozenArrows": [
           10
         ],
-        "linkedArrows": {
-          "12": 1
-        }
+        "chainGroups": [
+          [
+            1,
+            12
+          ]
+        ]
       }
     },
     {
@@ -12278,8 +12350,8 @@
           "id": 14
         },
         {
-          "x": 3,
-          "y": 7,
+          "x": 7,
+          "y": 2,
           "dx": 0,
           "dy": -1,
           "length": 3,
@@ -12294,9 +12366,12 @@
       "mechanics": {
         "keyArrow": 2,
         "lockedArrow": 1,
-        "linkedArrows": {
-          "15": 2
-        }
+        "chainGroups": [
+          [
+            2,
+            15
+          ]
+        ]
       }
     }
   ]

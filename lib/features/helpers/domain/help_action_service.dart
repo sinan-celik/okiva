@@ -3,6 +3,8 @@ import 'help_inventory.dart';
 
 enum HelpActionStatus { applied, noTarget, noBalance }
 
+typedef BeforeHelpRemoval = Future<void> Function(int arrowId);
+
 class HelpActionResult {
   const HelpActionResult(this.status, {this.targetId});
   final HelpActionStatus status;
@@ -30,26 +32,29 @@ abstract final class HelpActionService {
     PuzzleGame game,
     HelpInventory inventory,
     HelpCard card,
-    int target,
-  ) async {
+    int target, {
+    BeforeHelpRemoval? beforeRemove,
+  }) async {
     if (!game.remaining.containsKey(target)) {
-      return const HelpActionResult(HelpActionStatus.noTarget);
-    }
-    if (card == HelpCard.pathClearer && game.firstBlocker(target) == null) {
       return const HelpActionResult(HelpActionStatus.noTarget);
     }
     if (card == HelpCard.hint) {
       return hint(game, inventory);
     }
+    final removalId = card == HelpCard.eraser
+        ? target
+        : game.firstBlocker(target);
+    if (removalId == null) {
+      return const HelpActionResult(HelpActionStatus.noTarget);
+    }
     if (!await inventory.consume(card)) {
       return const HelpActionResult(HelpActionStatus.noBalance);
     }
-    final removed = card == HelpCard.eraser
-        ? HelpLogic.erase(game, target)
-        : HelpLogic.clearPath(game, target) != null;
+    await beforeRemove?.call(removalId);
+    final removed = HelpLogic.erase(game, removalId);
     return HelpActionResult(
       removed ? HelpActionStatus.applied : HelpActionStatus.noTarget,
-      targetId: removed ? target : null,
+      targetId: removed ? removalId : null,
     );
   }
 }

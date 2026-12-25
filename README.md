@@ -1,13 +1,15 @@
-> **Current status (v0.41.8+51, 25 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. The v0.41.7 release startup crash is fixed and the v0.41.8 release APK launched on Samsung SM A546E (Android 16 / API 36). RevenueCat project/products are the first pending integration; Play Games Console setup and Firebase Messaging notifications follow. Analytics/Crashlytics are intended to default on after required disclosures, but remain disabled until the unpublished [privacy-policy draft](docs/privacy/PRIVACY_POLICY_DRAFT.md) is completed and Türkiye + EU/EEA requirements are verified.
+> **Current status (v0.41.9+52, 25 December 2026):** 1,500 levels, 30 locales, 20 achievement reward milestones. All 1,500 levels now pass Python and Dart solving; synchronized chains always contain two distinct arrows, and both members render `⛓`. RevenueCat project/products are the first pending integration; Play Games Console setup and Firebase Messaging notifications follow. Analytics/Crashlytics remain disabled until the unpublished [privacy-policy draft](docs/privacy/PRIVACY_POLICY_DRAFT.md) is completed and Türkiye + EU/EEA requirements are verified.
 
-# OKIVA v0.41.8 | Fizosoft
+# OKIVA v0.41.9 | Fizosoft
 
 Fizosoft's Android-first Flutter arrow puzzle. Package: `okiva`; Android ID:
-`com.fizosoft.okiva`. The current source version is `0.41.8+51`.
+`com.fizosoft.okiva`. The current source version is `0.41.9+52`.
 
 ## Current project snapshot
 
 - 1,500 levels in 15 asset packs, with 6x6 through 12x12 boards.
+- Chain groups always contain two distinct arrows; both show `⛓` and leave
+  together. No level retains a legacy `linkedArrows` prerequisite.
 - 30 selectable locales and 84 ARB keys; native-speaker QA is still required.
 - Material widgets use the standalone `material_ui` package; minimum Dart SDK
   is 3.13.
@@ -183,6 +185,20 @@ See [AGENTS.md](AGENTS.md) for handoff rules, [PROJECT_SPEC.md](docs/development
   analyzer/tests were run. The APK remains debug-signed; signing and broader
   release QA are still required.
 - See [the release record](docs/releases/V0418_ANDROID_STARTUP_FIX.md).
+
+## v0.41.9+52 (synchronized chain migration)
+
+- Converted all 388 legacy-linked levels into exclusive two-arrow
+  `chainGroups`; 304 kept their arrow layout and 84 had only chain-member
+  positions adjusted. Exact IDs and groups are in
+  [the conversion report](assets/levels/chain_conversion_report.json).
+- Updated the painter to show `⛓` on both members while preserving the
+  connector. Eraser and Path Clearer now animate/remove the full group, spend
+  one card, and count each removed arrow in progress.
+- All 1,500 levels solve in both Python and Dart; the refreshed Python
+  validation report records 23,546 explored states. Full test results and
+  remaining physical-device layout QA are in
+  [the release record](docs/releases/V0419_SYNCHRONIZED_CHAINS.md).
 
 ## Historical v0.10.0 package snapshot
 

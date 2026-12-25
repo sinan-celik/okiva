@@ -25,6 +25,26 @@ void main() {
     expect(game.remove(2), isTrue);
     expect(game.remaining, isEmpty);
   });
+  test('force removal clears both chain members from either target', () {
+    for (final id in [1, 2]) {
+      final game = PuzzleGame(
+        const PuzzleLevel(
+          1,
+          6,
+          [a, b],
+          chainGroups: [
+            [1, 2],
+          ],
+        ),
+      );
+
+      expect(game.isChained(1), isTrue);
+      expect(game.isChained(2), isTrue);
+      expect(game.forceRemove(id), isTrue);
+      expect(game.remaining, isEmpty);
+      expect(game.forceRemove(id), isFalse);
+    }
+  });
   test('tapping either rendered member resolves to the same atomic move', () {
     for (final tap in [const Offset(40, 60), const Offset(40, 140)]) {
       final game = PuzzleGame(

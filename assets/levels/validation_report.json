@@ -6,7 +6,7 @@
     "status": "solved",
     "solved": 1500,
     "inconclusive": 0,
-    "total_states": 24034
+    "total_states": 23546
   },
   "packs": [
     {
@@ -33,9 +33,9 @@
       "min_arrows": 8,
       "max_arrows": 9,
       "mechanic_levels": 93,
-      "solver_states": 1056,
+      "solver_states": 1043,
       "solvable": true,
-      "sha256": "93d47989b26e1823c606eb7689a96eebc8ffda7fe59f603596527ce228f95ec3"
+      "sha256": "9c8da82143f48ea1b23adcdec75ef701816a3f9dfa9c26525728c9e308a70c67"
     },
     {
       "pack": 3,
@@ -47,9 +47,9 @@
       "min_arrows": 9,
       "max_arrows": 11,
       "mechanic_levels": 100,
-      "solver_states": 1217,
+      "solver_states": 1192,
       "solvable": true,
-      "sha256": "4c5d06738c63f8b0cd64aa40101799ec595f405828450e23d0d0707f0744c955"
+      "sha256": "6ee6767201effa9fc4d7075b2f870b080cdd72a063aa80026cc05314af8911cf"
     },
     {
       "pack": 4,
@@ -61,9 +61,9 @@
       "min_arrows": 11,
       "max_arrows": 12,
       "mechanic_levels": 100,
-      "solver_states": 1372,
+      "solver_states": 1347,
       "solvable": true,
-      "sha256": "5106e20ad24b6ea60a6b3253cf9383317cc14011c8843bcfeb1b0672c2876576"
+      "sha256": "676e1d5448cf24cf68180d119e5cf82a1d507a55d850a9e08752b119d33cfc40"
     },
     {
       "pack": 5,
@@ -75,9 +75,9 @@
       "min_arrows": 12,
       "max_arrows": 15,
       "mechanic_levels": 60,
-      "solver_states": 1488,
+      "solver_states": 1463,
       "solvable": true,
-      "sha256": "d12d5c9276fa51086fb45355ad47759bc7f53c7efc10a6aa6bd88047f2000318"
+      "sha256": "c38730d97bb40cc6389398b01f4d07ff7dc4ba9fe3076386ef7db5a5c8be9c1e"
     },
     {
       "pack": 6,
@@ -117,9 +117,9 @@
       "min_arrows": 16,
       "max_arrows": 18,
       "mechanic_levels": 100,
-      "solver_states": 1900,
+      "solver_states": 1800,
       "solvable": true,
-      "sha256": "3b703e7541565c755677a6b366fe2d6e3030f21429de5427e156aeb8670d0b03"
+      "sha256": "2f01ef4536ca0b1d90db65e0e1503bb606c07851be0c26e31868e9ef8e961165"
     },
     {
       "pack": 9,
@@ -131,9 +131,9 @@
       "min_arrows": 17,
       "max_arrows": 19,
       "mechanic_levels": 100,
-      "solver_states": 2098,
+      "solver_states": 1998,
       "solvable": true,
-      "sha256": "f27c1d309e80e0d1a89d3ff8cf5af2d3e595febbeac3adbc89389315517434f2"
+      "sha256": "8cea61377a1dce890738ed5c62eb9e16e45cf43bab23e0e0ec3b3c423eca6a04"
     },
     {
       "pack": 10,
@@ -145,9 +145,9 @@
       "min_arrows": 18,
       "max_arrows": 20,
       "mechanic_levels": 100,
-      "solver_states": 2318,
+      "solver_states": 2118,
       "solvable": true,
-      "sha256": "6923957d4145c6d707a60d4056c7cd28258c34373223c752fe2d0039ac96cfe6"
+      "sha256": "b632388b9e08b67c570584cb5a967317d9a974e94eaf5761dc61f6dcfa56364d"
     },
     {
       "pack": 11,

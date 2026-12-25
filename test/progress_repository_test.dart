@@ -31,4 +31,11 @@ void main() {
     expect(snapshot.moves, 1);
     expect(snapshot.hintsUsed, 1);
   });
+
+  test('records one successful move per removed arrow', () async {
+    SharedPreferences.setMockInitialValues({'successful_moves': 4});
+    await const ProgressRepository().recordMove(count: 2);
+    final snapshot = await const ProgressRepository().load();
+    expect(snapshot.moves, 6);
+  });
 }
